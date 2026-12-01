@@ -12,8 +12,10 @@ export function SafarisFilterGrid({ baseSafaris, initialSeason, initialQuery = "
   const [searchQuery, setSearchQuery] = useState(initialQuery);
 
   useEffect(() => {
+    // ?q= is the WebSite SearchAction target (layout.jsx). Crawlers sometimes
+    // fetch the raw template "{search_term_string}": treat that as no query.
     const q = new URLSearchParams(window.location.search).get("q");
-    if (q) setSearchQuery(q);
+    if (q && !/[{}]/.test(q)) setSearchQuery(q.slice(0, 80));
   }, []);
 
   const filteredSafaris = useMemo(() => {

@@ -45,6 +45,29 @@ const CROPS = [
   { out: "masai-mara-leopard-walk", src: "cheater-safari.jpeg", rect: [0, 540, 720, 480], width: 1200 },
   { out: "nairobi-giraffe-sunset", src: "nairobi/giraffe-sunsut.jpeg", rect: [0, 450, 720, 480], width: 1200 },
   { out: "masai-mara-lion-cruiser", src: "nairobi/lion-safari-van.jpeg", rect: [0, 480, 720, 480], width: 1200 },
+
+  // Field set (December 2026): phone photos from our own drives, originals in
+  // src/assets/field. Each window keeps the animal's head AND feet in frame;
+  // where a subject is taller than a 3:2 window the head wins.
+  { out: "lion-land-cruiser", src: "field/lion-land-cruiser.jpg", rect: [0, 400, 720, 480], width: 1200 },
+  { out: "bush-sundowner", src: "field/bush-sundowner.jpg", rect: [0, 520, 720, 480], width: 1200 },
+  { out: "lioness-shade", src: "field/lioness-shade.jpg", rect: [0, 300, 720, 480], width: 1200 },
+  { out: "leopard-branch", src: "field/leopard-branch.jpg", rect: [0, 350, 720, 480], width: 1200 },
+  { out: "guest-window", src: "field/guest-window.jpg", rect: [0, 250, 960, 640], width: 1200 },
+  { out: "lion-termite-mound", src: "field/lion-termite-mound.jpg", rect: [0, 285, 960, 640], width: 1200 },
+  { out: "lionesses-greeting", src: "field/lionesses-greeting.jpg", rect: [0, 330, 1246, 830], width: 1246 },
+  { out: "cheetah-profile", src: "field/cheetah-profile.jpg", rect: [0, 430, 960, 640], width: 1200 },
+  { out: "lion-golden-grass", src: "field/lion-golden-grass.jpg", rect: [0, 450, 960, 640], width: 1200 },
+  { out: "leopard-grass", src: "field/leopard-grass.jpg", rect: [0, 440, 960, 640], width: 1200 },
+  { out: "elephants-acacia", src: "field/elephants-acacia.jpg", rect: [0, 630, 960, 640], width: 1200 },
+  { out: "elephant-ears-kilimanjaro", src: "field/elephant-ears-kilimanjaro.jpg", rect: [0, 330, 960, 640], width: 1200 },
+  { out: "cheetah-track", src: "field/cheetah-track.jpg", rect: [0, 490, 900, 640], width: 1200 },
+  { out: "cheetah-approach", src: "field/cheetah-approach.jpg", rect: [0, 330, 900, 640], width: 1200 },
+  { out: "van-sunset", src: "field/van-sunset.jpg", rect: [0, 420, 900, 640], width: 1200 },
+  { out: "cheetah-cubs-track", src: "field/cheetah-cubs-track.jpg", rect: [0, 380, 900, 600], width: 1200 },
+  { out: "giraffe-portrait", src: "field/giraffe-portrait.jpg", rect: [0, 270, 900, 600], width: 1200 },
+  { out: "giraffe-hillside", src: "field/giraffe-hillside.jpg", rect: [0, 230, 900, 600], width: 1200 },
+  { out: "young-lion-walk", src: "field/young-lion-walk.jpg", rect: [0, 400, 900, 600], width: 1200 },
 ];
 
 for (const { out, src, rect, width } of CROPS) {
@@ -101,7 +124,7 @@ fs.writeFileSync(
   "public/site.webmanifest",
   JSON.stringify(
     {
-      name: "Cima Brava Adventures",
+      name: "Cima Brava Adventures Safaris",
       short_name: "Cima Brava",
       description: "Kenya and Tanzania budget safaris from Nairobi",
       start_url: "/",

@@ -10,7 +10,7 @@
 // Rules for placing a photo:
 //   - wide slots (heroes, cards, itinerary thumbnails) take "wide" photos;
 //   - portrait or square slots take "tall" photos;
-//   - a photo is only used for a place it can honestly stand for (see `places`).
+//   - a photo is only used for a place it can honestly stand for (see PLACE_POOLS).
 import elephantKiliRightSrc from "../assets/plain_elefabt.jpeg";
 import elephantKiliLeftSrc from "../assets/elefpalin.jpeg";
 import tuskerKiliSrc from "../assets/elephtain.jpeg";
@@ -57,6 +57,48 @@ import lionessYawnSrc from "../assets/lioness_open.jpeg";
 import lionessLyingSrc from "../assets/lion-lonely.jpeg";
 import rhinosTallSrc from "../assets/rhino_plain.jpeg";
 import leopardVanSrc from "../assets/cheater-safari.jpeg";
+
+// Field set (December 2026): our own game-drive photos. Tall originals live in
+// src/assets/field; a wide 3:2 crop of each is cut by scripts/build-assets.mjs.
+import giraffeBrowsingSrc from "../assets/field/giraffe-browsing.jpg";
+import lionLandCruiserTallSrc from "../assets/field/lion-land-cruiser.jpg";
+import bushSundownerTallSrc from "../assets/field/bush-sundowner.jpg";
+import lionessShadeTallSrc from "../assets/field/lioness-shade.jpg";
+import leopardBranchTallSrc from "../assets/field/leopard-branch.jpg";
+import guestWindowTallSrc from "../assets/field/guest-window.jpg";
+import lionMoundTallSrc from "../assets/field/lion-termite-mound.jpg";
+import lionessesGreetingTallSrc from "../assets/field/lionesses-greeting.jpg";
+import cheetahProfileTallSrc from "../assets/field/cheetah-profile.jpg";
+import lionGoldenTallSrc from "../assets/field/lion-golden-grass.jpg";
+import leopardGrassTallSrc from "../assets/field/leopard-grass.jpg";
+import elephantsAcaciaTallSrc from "../assets/field/elephants-acacia.jpg";
+import elephantEarsKiliTallSrc from "../assets/field/elephant-ears-kilimanjaro.jpg";
+import cheetahTrackTallSrc from "../assets/field/cheetah-track.jpg";
+import cheetahApproachTallSrc from "../assets/field/cheetah-approach.jpg";
+import vanSunsetTallSrc from "../assets/field/van-sunset.jpg";
+import cheetahCubsTallSrc from "../assets/field/cheetah-cubs-track.jpg";
+import giraffePortraitTallSrc from "../assets/field/giraffe-portrait.jpg";
+import giraffeHillsideTallSrc from "../assets/field/giraffe-hillside.jpg";
+import youngLionTallSrc from "../assets/field/young-lion-walk.jpg";
+import lionLandCruiserSrc from "../assets/crops/lion-land-cruiser.jpg";
+import bushSundownerSrc from "../assets/crops/bush-sundowner.jpg";
+import lionessShadeSrc from "../assets/crops/lioness-shade.jpg";
+import leopardBranchSrc from "../assets/crops/leopard-branch.jpg";
+import guestWindowSrc from "../assets/crops/guest-window.jpg";
+import lionMoundSrc from "../assets/crops/lion-termite-mound.jpg";
+import lionessesGreetingSrc from "../assets/crops/lionesses-greeting.jpg";
+import cheetahProfileSrc from "../assets/crops/cheetah-profile.jpg";
+import lionGoldenSrc from "../assets/crops/lion-golden-grass.jpg";
+import leopardGrassSrc from "../assets/crops/leopard-grass.jpg";
+import elephantsAcaciaSrc from "../assets/crops/elephants-acacia.jpg";
+import elephantEarsKiliSrc from "../assets/crops/elephant-ears-kilimanjaro.jpg";
+import cheetahTrackSrc from "../assets/crops/cheetah-track.jpg";
+import cheetahApproachSrc from "../assets/crops/cheetah-approach.jpg";
+import vanSunsetSrc from "../assets/crops/van-sunset.jpg";
+import cheetahCubsSrc from "../assets/crops/cheetah-cubs-track.jpg";
+import giraffePortraitSrc from "../assets/crops/giraffe-portrait.jpg";
+import giraffeHillsideSrc from "../assets/crops/giraffe-hillside.jpg";
+import youngLionSrc from "../assets/crops/young-lion-walk.jpg";
 
 const wide = (img, alt, focus) => ({
   image: img,
@@ -303,6 +345,50 @@ export const PHOTOS = {
     "A leopard walks along a dirt track toward a safari vehicle full of guests",
     "50% 45%",
   ),
+
+  /* ---- field set, December 2026 (src/assets/field) ----
+     Each photo has a wide crop (cards, itinerary thumbs, wide panels) and its
+     tall original (`…Tall`: portrait panels, filmstrips, the gallery). Alt text
+     says only what is in the frame; a place is named only where it is visible. */
+  giraffeBrowsing: wide(giraffeBrowsingSrc, "A giraffe stretches its neck to browse the top of an acacia tree in green woodland", "62% 35%"),
+  lionMound: wide(lionMoundSrc, "A dark-maned male lion steps down a red termite mound, staring straight at the camera", "45% 40%"),
+  lionMoundTall: tall(lionMoundTallSrc, "A dark-maned male lion steps down a red termite mound, staring straight at the camera", "38% 42%"),
+  lionLandCruiser: wide(lionLandCruiserSrc, "A male lion walks across short green grass a few metres from a pop-top safari Land Cruiser", "45% 55%"),
+  lionLandCruiserTall: tall(lionLandCruiserTallSrc, "A male lion walks across short green grass a few metres from a pop-top safari Land Cruiser", "45% 42%"),
+  bushSundowner: wide(bushSundownerSrc, "Drinks and an ice bucket laid out on a table in the bush, with a safari vehicle parked by an acacia behind", "40% 60%"),
+  bushSundownerTall: tall(bushSundownerTallSrc, "Drinks and an ice bucket laid out on a table in the bush, with a safari vehicle parked by an acacia behind", "50% 55%"),
+  lionessShade: wide(lionessShadeSrc, "A lioness rests in the shade of a bush and looks back over her shoulder at the camera", "60% 45%"),
+  lionessShadeTall: tall(lionessShadeTallSrc, "A lioness rests in the shade of a bush and looks back over her shoulder at the camera", "60% 42%"),
+  leopardBranch: wide(leopardBranchSrc, "A leopard lies draped along a tree branch against a pale sky", "55% 50%"),
+  leopardBranchTall: tall(leopardBranchTallSrc, "A leopard lies draped along a tree branch against a pale sky", "60% 45%"),
+  guestWindow: wide(guestWindowSrc, "A smiling traveller in sunglasses leans out of a safari van window over open green plains", "40% 40%"),
+  guestWindowTall: tall(guestWindowTallSrc, "A smiling traveller in sunglasses leans out of a safari van window over open green plains", "45% 38%"),
+  lionessesGreeting: wide(lionessesGreetingSrc, "Two lionesses press their heads together in a close greeting", "40% 50%"),
+  lionessesGreetingTall: tall(lionessesGreetingTallSrc, "Two lionesses press their heads together in a close greeting", "45% 45%"),
+  cheetahProfile: wide(cheetahProfileSrc, "A cheetah stands side-on in short green grass, looking out across the plains", "45% 50%"),
+  cheetahProfileTall: tall(cheetahProfileTallSrc, "A cheetah stands side-on in short green grass, looking out across the plains", "45% 55%"),
+  lionGolden: wide(lionGoldenSrc, "A male lion walks straight toward the camera through golden grass in low sun", "50% 50%"),
+  lionGoldenTall: tall(lionGoldenTallSrc, "A male lion walks straight toward the camera through golden grass in low sun", "50% 60%"),
+  leopardGrass: wide(leopardGrassSrc, "A leopard sits upright in green grass, watching something off to the right", "62% 55%"),
+  leopardGrassTall: tall(leopardGrassTallSrc, "A leopard sits upright in green grass, watching something off to the right", "62% 62%"),
+  elephantsAcacia: wide(elephantsAcaciaSrc, "Two elephants shelter in the shade of a lone acacia on dry golden plains, a flat-topped mountain on the horizon", "50% 60%"),
+  elephantsAcaciaTall: tall(elephantsAcaciaTallSrc, "Two elephants shelter in the shade of a lone acacia on dry golden plains, a flat-topped mountain on the horizon", "50% 60%"),
+  elephantEarsKili: wide(elephantEarsKiliSrc, "An elephant spreads its ears toward the camera with snow-capped Mount Kilimanjaro rising behind", "55% 35%"),
+  elephantEarsKiliTall: tall(elephantEarsKiliTallSrc, "An elephant spreads its ears toward the camera with snow-capped Mount Kilimanjaro rising behind", "55% 50%"),
+  cheetahTrack: wide(cheetahTrackSrc, "A cheetah walks toward the camera along a dusty game-drive track", "50% 45%"),
+  cheetahTrackTall: tall(cheetahTrackTallSrc, "A cheetah walks toward the camera along a dusty game-drive track", "55% 48%"),
+  cheetahApproach: wide(cheetahApproachSrc, "A cheetah strides out of long grass onto a dirt track, head up", "50% 40%"),
+  cheetahApproachTall: tall(cheetahApproachTallSrc, "A cheetah strides out of long grass onto a dirt track, head up", "55% 38%"),
+  vanSunset: wide(vanSunsetSrc, "A pop-top safari vehicle parked beside an acacia silhouette as the sun sets over the plains", "55% 55%"),
+  vanSunsetTall: tall(vanSunsetTallSrc, "A pop-top safari vehicle parked beside an acacia silhouette as the sun sets over the plains", "55% 50%"),
+  cheetahCubs: wide(cheetahCubsSrc, "A cheetah mother leads two cubs down a twin-rut track, a game-drive vehicle waiting behind", "55% 50%"),
+  cheetahCubsTall: tall(cheetahCubsTallSrc, "A cheetah mother leads two cubs down a twin-rut track, a game-drive vehicle waiting behind", "45% 48%"),
+  giraffePortrait: wide(giraffePortraitSrc, "Close portrait of a giraffe's head and neck against a bush-covered hillside", "35% 45%"),
+  giraffePortraitTall: tall(giraffePortraitTallSrc, "Close portrait of a giraffe's head and neck against a bush-covered hillside", "40% 30%"),
+  giraffeHillside: wide(giraffeHillsideSrc, "A giraffe stands tall against a green hillside of low bush", "45% 30%"),
+  giraffeHillsideTall: tall(giraffeHillsideTallSrc, "A giraffe stands tall against a green hillside of low bush", "65% 40%"),
+  youngLion: wide(youngLionSrc, "A young male lion with a short mane walks across green grassland", "50% 55%"),
+  youngLionTall: tall(youngLionTallSrc, "A young male lion with a short mane walks across green grassland", "40% 45%"),
 };
 
 /** Meta for any imported photo URL or StaticImageData, so <Photo> can find its image, focus and alt. */
@@ -323,15 +409,16 @@ export const altOf = (src) => PHOTO_META.get(src)?.alt;
 /* ------------------------------------------------------------------ */
 const P = PHOTOS;
 export const PLACE_POOLS = {
-  mara: [P.lionPack, P.leopardRock, P.vanSunrise, P.wildebeest, P.cheetahMound, P.lionVehicle, P.lionessResting],
+  mara: [P.lionPack, P.lionMound, P.cheetahCubs, P.leopardRock, P.lionLandCruiser, P.vanSunset, P.lionessesGreeting, P.wildebeest, P.leopardGrass, P.cheetahMound, P.youngLion, P.lionVehicle, P.lionessResting],
   nakuru: [P.rhinosFlamingos, P.flamingoFlock, P.flamingoPair, P.giraffeSunset],
-  amboseli: [P.elephantKiliRight, P.tuskerKili, P.elephantKiliLeft, P.kilimanjaro, P.sunsetAcacia],
+  amboseli: [P.elephantKiliRight, P.elephantEarsKili, P.tuskerKili, P.elephantKiliLeft, P.kilimanjaro, P.sunsetAcacia],
   naivasha: [P.egretShore, P.giraffeSunset, P.francolin],
   hellsgate: [P.impala, P.sunsetAcacia, P.giraffeSunset],
-  serengeti: [P.leopardTree, P.wildebeest, P.cheetahMound, P.lionVehicle, P.lionessResting],
-  ngorongoro: [P.lionessResting, P.lionVehicle, P.wildebeest, P.lionPack],
-  tarangire: [P.elephantTrunkUp, P.sunsetAcacia],
-  manyara: [P.flamingoPair, P.giraffeSunset, P.elephantTrunkUp],
-  arusha: [P.kilimanjaro, P.sunsetAcacia],
-  nairobi: [P.nairobiGiraffes, P.rhinosSanctuary],
+  serengeti: [P.leopardTree, P.lionGolden, P.cheetahTrack, P.leopardBranch, P.wildebeest, P.cheetahProfile, P.cheetahApproach, P.cheetahMound, P.lionVehicle, P.lionessResting],
+  ngorongoro: [P.lionessResting, P.lionessShade, P.lionVehicle, P.wildebeest, P.lionPack],
+  tarangire: [P.elephantTrunkUp, P.elephantsAcacia, P.sunsetAcacia],
+  manyara: [P.flamingoPair, P.giraffeHillside, P.giraffePortrait, P.giraffeSunset, P.elephantTrunkUp],
+  arusha: [P.kilimanjaro, P.guestWindow, P.sunsetAcacia],
+  nairobi: [P.nairobiGiraffes, P.rhinosSanctuary, P.guestWindow],
 };
+

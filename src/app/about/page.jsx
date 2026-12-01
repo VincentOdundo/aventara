@@ -8,7 +8,14 @@ import { JsonLd } from "../../components/seo/JsonLd";
 import { Section, AnimatedSection, StaggerContainer, Breadcrumbs } from "../../components/ui";
 
 const heroImg = P.tuskerKili.src;
-const sideImg = P.leopardRock.src;
+const sideImg = P.guestWindowTall.src;
+
+// "On the road": three moments from our own drives, staggered like contact prints.
+const onTheRoad = [
+  { photo: P.lionLandCruiserTall, title: "Close, not crowded", text: "A male lion walks past a pop-top 4x4. With seven seats at most, everyone gets the view." },
+  { photo: P.vanSunsetTall, title: "Last light", text: "Days in the parks start early and run to gate closing, so the drive back often meets the sunset." },
+  { photo: P.cheetahCubsTall, title: "Room to watch", text: "A cheetah walks her cubs down the track. We keep our distance and let the animals set the pace." },
+];
 
 const title = "About Cima Brava Adventures Safaris — Nairobi Safari Operator";
 const description =
@@ -155,12 +162,12 @@ export default function AboutPage() {
             </div>
           </AnimatedSection>
 
-          <AnimatedSection animation="right">
-            <div className="relative">
-              <div className="rounded-2xl overflow-hidden shadow-lg relative h-96">
-                <Photo src={sideImg} fill sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-96" />
+          <AnimatedSection animation="right" className="lg:sticky lg:top-28 self-start">
+            <div className="relative max-w-lg mx-auto lg:ml-auto lg:mr-0">
+              <div className="rounded-2xl overflow-hidden relative aspect-[4/5] bg-safari-brown">
+                <Photo src={sideImg} fill sizes="(max-width: 1024px) 92vw, 40vw" className="w-full h-full" />
               </div>
-              <div className="mt-5 md:mt-0 md:absolute md:-bottom-6 md:-left-6 bg-safari-brown text-sand-cream rounded-xl px-6 py-4 shadow-lg">
+              <div className="mt-5 md:mt-0 md:absolute md:-bottom-6 md:-left-6 bg-safari-brown text-sand-cream rounded-xl px-6 py-4">
                 <p className="text-xl font-headline font-bold text-sunrise-yellow">
                   City Market, Nairobi
                 </p>
@@ -173,7 +180,46 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <section className="py-20 md:py-28 bg-sand-cream border-t border-safari-brown/12">
+      {/* ON THE ROAD: staggered contact prints from our own drives */}
+      <section aria-labelledby="on-the-road" className="bg-midnight-black text-sand-cream py-20 md:py-28">
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+          <AnimatedSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+            <div>
+              <span className="text-xs uppercase tracking-[0.35em] text-sunrise-yellow font-bold block mb-3">
+                On the road with us
+              </span>
+              <h2 id="on-the-road" className="text-3xl md:text-5xl font-headline font-bold tracking-[-0.02em]">
+                What a day looks like
+              </h2>
+            </div>
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 text-sm font-bold text-sunrise-yellow hover:gap-3 transition-all"
+            >
+              All field photographs <ArrowRight size={16} />
+            </Link>
+          </AnimatedSection>
+
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-12">
+            {onTheRoad.map(({ photo, title: t, text }, idx) => (
+              <figure key={t} className={idx === 1 ? "md:mt-24" : idx === 2 ? "md:mt-10" : ""}>
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-safari-brown">
+                  <Photo src={photo.src} fill sizes="(max-width: 768px) 92vw, 30vw" className="w-full h-full" />
+                </div>
+                <figcaption className="mt-5">
+                  <p className="font-label text-[11px] font-bold tracking-[0.25em] text-sunrise-yellow tabular-nums mb-1">
+                    {String(idx + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="text-xl font-headline font-bold mb-2">{t}</h3>
+                  <p className="text-sm text-sand-cream/75 leading-relaxed max-w-sm">{text}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-28 bg-sand-cream">
         <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
           <AnimatedSection className="text-center mb-16">
             <span className="text-xs uppercase tracking-[0.3em] text-sunset-orange font-bold mb-3 block">

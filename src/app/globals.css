@@ -234,6 +234,20 @@
 .stagger-children.visible > *:nth-child(13) { transition-delay: 1200ms; opacity: 1; transform: translateY(0); }
 .stagger-children.visible > *:nth-child(n+14) { transition-delay: 1300ms; opacity: 1; transform: translateY(0); }
 
+/* === FIELD STRIP (horizontal filmstrip of field photos) === */
+.field-strip {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-savannah-gold) 60%, transparent) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.field-strip::-webkit-scrollbar { height: 4px; }
+.field-strip::-webkit-scrollbar-track { background: transparent; }
+.field-strip::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--color-savannah-gold) 60%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .field-strip { scroll-behavior: auto; }
+  .field-strip img { transition: none !important; transform: none !important; }
+}
+
 .parallax-layer {
   will-change: transform;
 }

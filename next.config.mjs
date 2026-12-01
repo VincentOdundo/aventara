@@ -40,6 +40,7 @@ const markdownCanonicalRoutes = [
   { md: "/company-profile.md", canonical: "/company-profile" },
   { md: "/about.md", canonical: "/about" },
   { md: "/contact.md", canonical: "/contact" },
+  { md: "/sitemap.md", canonical: "/sitemap" },
 ];
 
 /** @type {import('next').NextConfig} */

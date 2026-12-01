@@ -33,6 +33,7 @@ import { TripAdvisorCard } from "../components/ui/TripAdvisorCard";
 import { JsonLd } from "../components/seo/JsonLd";
 import { HomeHeroPhotos } from "../components/home/HomeHeroPhotos";
 import { StatCounter } from "../components/home/StatCounter";
+import { FieldStrip } from "../components/ui/FieldStrip";
 
 const fromPrice = Math.min(
   ...safariPackages.filter((s) => s.days >= 1).map((s) => s.price.low),
@@ -54,8 +55,22 @@ export const metadata = buildMetadata({
 const heroPhotos = [
   { src: P.elephantKiliRight.src, alt: P.elephantKiliRight.alt, focus: P.elephantKiliRight.focus },
   { src: P.giraffeSunset.src, alt: P.giraffeSunset.alt, focus: P.giraffeSunset.focus },
-  { src: P.vanSunrise.src, alt: P.vanSunrise.alt, focus: P.vanSunrise.focus },
+  { src: P.vanSunsetTall.src, alt: P.vanSunsetTall.alt, focus: P.vanSunsetTall.focus },
   { src: P.sunsetAcacia.src, alt: P.sunsetAcacia.alt, focus: P.sunsetAcacia.focus },
+];
+
+// "Straight off the game drive": our own frames, tall originals, strongest first.
+const fieldFrames = [
+  { photo: P.lionMoundTall, caption: "Male lion coming off a termite mound" },
+  { photo: P.cheetahCubsTall, caption: "Cheetah mother walking two cubs down the track" },
+  { photo: P.leopardBranchTall, caption: "Leopard asleep in the fork of a tree" },
+  { photo: P.elephantEarsKiliTall, caption: "Bull elephant, ears out", place: "Amboseli" },
+  { photo: P.lionessesGreetingTall, caption: "Two lionesses greeting" },
+  { photo: P.giraffeHillsideTall, caption: "Giraffe on a green hillside" },
+  { photo: P.cheetahTrackTall, caption: "Cheetah walking the game-drive track" },
+  { photo: P.leopardGrassTall, caption: "Leopard watching from the grass" },
+  { photo: P.elephantsAcaciaTall, caption: "Elephants sharing one acacia's shade" },
+  { photo: P.lionLandCruiserTall, caption: "Lion passing the Land Cruiser, engine off" },
 ];
 
 const bentoSlots = [
@@ -254,6 +269,39 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ========== FIELD NOTES: our own photographs ========== */}
+      <section
+        aria-labelledby="field-notes-title"
+        className="relative bg-midnight-black text-sand-cream py-20 md:py-28 overflow-hidden"
+      >
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 mb-10 md:mb-14 grid md:grid-cols-12 gap-6 items-end">
+          <div className="md:col-span-7">
+            <span className="text-xs uppercase tracking-[0.35em] text-sunrise-yellow font-bold block mb-4">
+              Field notes · Our own photographs
+            </span>
+            <h2
+              id="field-notes-title"
+              className="text-4xl md:text-6xl font-headline font-bold tracking-[-0.02em] leading-[1.02]"
+            >
+              Straight off
+              <br />
+              <span className="text-sunrise-yellow">the game drive</span>
+            </h2>
+          </div>
+          <p className="md:col-span-4 md:col-start-9 text-sand-cream/75 leading-relaxed font-body md:pb-16">
+            Frames from recent Cima Brava drives: the cats, the elephants and
+            the light you can expect from a window seat in our 4x4s.{" "}
+            <Link
+              href="/gallery"
+              className="text-sunrise-yellow font-semibold underline decoration-sunrise-yellow/40 underline-offset-4 hover:decoration-sunrise-yellow"
+            >
+              See the full gallery
+            </Link>
+          </p>
+        </div>
+        <FieldStrip frames={fieldFrames} label="Photographs from recent Cima Brava game drives" />
+      </section>
+
       {/* ========== FEATURED SAFARIS ========== */}
       <Section className="min-h-[100svh] py-24 md:py-32 flex flex-col justify-center bg-sand-cream">
         <AnimatedSection>
@@ -375,7 +423,37 @@ export default function HomePage() {
             </p>
           </AnimatedSection>
 
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Photo pairing: the window seat, then where the day ends */}
+          <AnimatedSection animation="left" className="lg:col-span-5 lg:sticky lg:top-28">
+            <div className="relative pb-16 sm:pb-20 pr-10 sm:pr-16">
+              <figure className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-safari-brown">
+                <Photo
+                  src={P.guestWindowTall.src}
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 36vw"
+                  className="w-full h-full"
+                />
+                <figcaption className="absolute left-4 bottom-4 text-[11px] uppercase tracking-[0.2em] font-bold text-sand-cream bg-midnight-black/55 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                  A window seat for every guest
+                </figcaption>
+              </figure>
+              <figure className="absolute right-0 bottom-0 w-[48%] aspect-[3/4] rounded-2xl overflow-hidden ring-8 ring-sand-cream bg-safari-brown">
+                <Photo
+                  src={P.bushSundownerTall.src}
+                  fill
+                  sizes="(max-width: 1024px) 45vw, 17vw"
+                  className="w-full h-full"
+                />
+              </figure>
+            </div>
+            <p className="mt-5 text-sm text-safari-brown/75 font-body max-w-sm">
+              Seven seats at most, each with a window and a share of the
+              pop-up roof, from the first drive at dawn to the last light.
+            </p>
+          </AnimatedSection>
+
+          <StaggerContainer className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-12">
             {[
               {
                 icon: <Compass size={22} />,
@@ -424,6 +502,7 @@ export default function HomePage() {
               </div>
             ))}
           </StaggerContainer>
+          </div>
         </div>
       </section>
 
@@ -640,8 +719,27 @@ export default function HomePage() {
       </Section>
 
       {/* ========== FINAL CTA ========== */}
-      <Section className="min-h-[100svh] py-24 md:py-32 flex flex-col justify-center bg-sand-cream">
-        <AnimatedSection className="text-center max-w-4xl mx-auto">
+      <Section className="py-24 md:py-32 bg-sand-cream">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <AnimatedSection animation="left" className="lg:col-span-5">
+          <figure className="relative aspect-[4/5] max-h-[78svh] w-full rounded-[2rem] overflow-hidden bg-safari-brown">
+            <Photo
+              src={P.lionGoldenTall.src}
+              fill
+              sizes="(max-width: 1024px) 92vw, 40vw"
+              className="w-full h-full"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-midnight-black/60 to-transparent" />
+            <figcaption className="absolute left-6 bottom-5 right-6 text-sand-cream/90 text-sm font-body">
+              <span className="font-label text-[11px] font-bold uppercase tracking-[0.2em] text-sunrise-yellow mr-2">
+                Field note
+              </span>
+              Low sun, golden grass, and a male lion walking straight at the lens.
+            </figcaption>
+          </figure>
+        </AnimatedSection>
+
+        <AnimatedSection className="lg:col-span-7 text-center lg:text-left">
           <p className="font-script italic text-3xl md:text-4xl text-sunset-orange mb-3">
             Wild by Nature. Guided by Heart.
           </p>
@@ -652,13 +750,13 @@ export default function HomePage() {
               Story Awaits
             </span>
           </h2>
-          <p className="text-xl text-safari-brown/80 mb-12 leading-relaxed font-body max-w-2xl mx-auto">
+          <p className="text-xl text-safari-brown/80 mb-12 leading-relaxed font-body max-w-2xl mx-auto lg:mx-0">
             Whether you seek the thrill of the Great Migration, the serenity of
             the Ngorongoro Crater, or a family legacy trip — let us craft your
             narrative.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center lg:items-start justify-center lg:justify-start gap-4">
             <Link
               href="/safaris"
               className="btn-explore inline-flex items-center gap-3 bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black px-10 py-4 rounded-full font-bold text-lg shadow-lg hover:brightness-105 transition-all duration-300 active:scale-95"
@@ -684,6 +782,7 @@ export default function HomePage() {
             </a>
           </div>
         </AnimatedSection>
+        </div>
       </Section>
     </>
   );

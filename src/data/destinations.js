@@ -20,7 +20,7 @@ export const destinations = [
     ],
     bestTime: "July – October (Peak Migration season for river crossings)",
     image: P.lionPack.src,
-    gallery: [P.leopardRock.src, P.vanSunrise.src, P.wildebeest.src],
+    gallery: [P.cheetahCubs.src, P.lionLandCruiser.src, P.lionessesGreeting.src, P.leopardGrass.src, P.youngLion.src, P.leopardRock.src],
   },
   {
     id: "lake-nakuru",
@@ -101,7 +101,7 @@ export const destinations = [
     bestTime:
       "June – October (Dry season ensures the clearest views of Kilimanjaro)",
     image: P.elephantKiliRight.src,
-    gallery: [P.kilimanjaro.src, P.tuskerKili.src, P.elephantKiliLeft.src],
+    gallery: [P.elephantEarsKili.src, P.kilimanjaro.src, P.tuskerKili.src],
   },
   {
     id: "tsavo",
@@ -163,7 +163,7 @@ export const destinations = [
     bestTime:
       "June – October (Dry season), December – March (Wildebeest calving season)",
     image: P.leopardTree.src,
-    gallery: [P.wildebeest.src, P.cheetahMound.src, P.vanSunrise.src],
+    gallery: [P.lionGolden.src, P.leopardBranch.src, P.cheetahTrack.src, P.wildebeest.src, P.cheetahProfile.src, P.cheetahMound.src],
   },
   {
     id: "ngorongoro",
@@ -183,7 +183,7 @@ export const destinations = [
     ],
     bestTime: "Year-round (Wildlife is permanently enclosed within the crater)",
     image: P.lionVehicle.src,
-    gallery: [P.lionessResting.src, P.lionPack.src, P.wildebeest.src],
+    gallery: [P.lionessShade.src, P.lionessResting.src, P.lionPack.src],
   },
   {
     id: "tarangire",
@@ -204,7 +204,7 @@ export const destinations = [
     bestTime:
       "June – October (Dry season triggers massive wildlife migration to the river)",
     image: P.elephantTrunkUp.src,
-    gallery: [P.sunsetAcacia.src, P.giraffeSunset.src, P.lionessResting.src],
+    gallery: [P.elephantsAcacia.src, P.sunsetAcacia.src, P.giraffeSunset.src],
   },
   {
     id: "lake-manyara",
@@ -225,7 +225,7 @@ export const destinations = [
     bestTime:
       "June – October (Dry season ensures easier driving and active wildlife)",
     image: P.riftValleyFlamingo.src,
-    gallery: [P.flamingoFlock.src, P.giraffeSunset.src, P.elephantTrunkUp.src],
+    gallery: [P.giraffeHillside.src, P.flamingoFlock.src, P.giraffeSunset.src],
   },
   {
     id: "nairobi-np",
@@ -246,7 +246,7 @@ export const destinations = [
     bestTime:
       "Year-round (Exceptional convenience and year-round urban wildlife viewing)",
     image: P.nairobiGiraffes.src,
-    gallery: [P.rhinosSanctuary.src, P.impala.src, P.giraffeSunset.src],
+    gallery: [P.rhinosSanctuary.src, P.giraffeBrowsing.src, P.impala.src],
   },
 ];
 

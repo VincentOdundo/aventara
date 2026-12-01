@@ -1,89 +1,169 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import { Photo } from "../ui/Photo";
 
-export function GalleryGrid({ images }) {
-  const [lightbox, setLightbox] = useState(null);
+/**
+ * Masonry gallery that never crops: every frame renders at its own aspect
+ * ratio (tall phone frames stay tall). Subject filters, and a lightbox with
+ * keyboard control (Esc, ←, →), a counter, scroll lock and focus restore.
+ *
+ * images: [{ src, image, caption, tags: string[], fresh?: boolean }]
+ */
+export function GalleryGrid({ images, filters = [] }) {
+  const [filter, setFilter] = useState("all");
+  const [open, setOpen] = useState(null); // index into `shown`
+  const lastTrigger = useRef(null);
+  const closeBtn = useRef(null);
+
+  const shown = useMemo(
+    () => (filter === "all" ? images : images.filter((img) => img.tags?.includes(filter))),
+    [images, filter],
+  );
+
+  const close = useCallback(() => {
+    setOpen(null);
+    lastTrigger.current?.focus();
+  }, []);
+  const go = useCallback(
+    (dir) => setOpen((i) => (i === null ? i : (i + dir + shown.length) % shown.length)),
+    [shown.length],
+  );
+
+  useEffect(() => {
+    if (open === null) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    closeBtn.current?.focus();
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, close, go]);
+
+  const current = open === null ? null : shown[open];
 
   return (
     <>
-      <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
-        {images.map((img, idx) => (
-          <div
-            key={idx}
-            className="break-inside-avoid group cursor-pointer relative rounded-2xl overflow-hidden border border-savannah-gold/30 shadow-md"
-            onClick={() => setLightbox(idx)}
-          >
-            <div className={`relative w-full ${img.tall ? "h-96" : "h-64"}`}>
-              <Photo
-                alt={img.caption}
-                src={img.src}
+      {filters.length > 0 && (
+        <div role="group" aria-label="Filter photographs" className="flex flex-wrap gap-2 mb-10">
+          {[{ id: "all", label: "All" }, ...filters].map((f) => {
+            const count =
+              f.id === "all" ? images.length : images.filter((i) => i.tags?.includes(f.id)).length;
+            const active = filter === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(f.id)}
+                className={`px-4 py-2 rounded-full text-sm font-body font-semibold transition-colors ${
+                  active
+                    ? "bg-safari-brown text-sand-cream"
+                    : "text-safari-brown hover:bg-safari-brown/8 border border-safari-brown/20"
+                }`}
+              >
+                {f.label}
+                <span className={`ml-2 tabular-nums text-xs ${active ? "text-sunrise-yellow" : "text-safari-brown/55"}`}>
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <ul className="columns-2 md:columns-3 xl:columns-4 gap-3 md:gap-5 [&>li]:mb-3 md:[&>li]:mb-5">
+        {shown.map((img, idx) => (
+          <li key={img.src} className="break-inside-avoid">
+            <button
+              type="button"
+              onClick={(e) => {
+                lastTrigger.current = e.currentTarget;
+                setOpen(idx);
+              }}
+              className="group relative block w-full overflow-hidden rounded-xl bg-safari-brown/10 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunset-orange"
+              aria-label={`Open photo: ${img.caption}`}
+            >
+              <Image
+                src={img.image || img.src}
+                alt={img.alt || img.caption}
+                sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                placeholder={typeof img.image === "object" && img.image?.blurDataURL ? "blur" : "empty"}
+                className="w-full h-auto transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
+              />
+              {img.fresh && (
+                <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-[0.18em] bg-sunrise-yellow text-midnight-black px-2.5 py-1 rounded-full">
+                  New
+                </span>
+              )}
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 p-3 md:p-4 bg-gradient-to-t from-midnight-black/80 via-midnight-black/30 to-transparent text-sand-cream text-xs md:text-sm font-body leading-snug opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-300">
+                {img.caption}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      {current && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={current.caption}
+          className="fixed inset-0 z-[60] bg-midnight-black/95 backdrop-blur-sm flex flex-col"
+          onClick={close}
+        >
+          <div className="flex items-center justify-between px-5 md:px-8 py-4 text-sand-cream">
+            <span className="font-label text-xs font-bold tracking-[0.25em] tabular-nums text-sunrise-yellow">
+              {String(open + 1).padStart(2, "0")} / {String(shown.length).padStart(2, "0")}
+            </span>
+            <button
+              ref={closeBtn}
+              type="button"
+              onClick={close}
+              className="w-11 h-11 rounded-full border border-sand-cream/25 hover:bg-sand-cream hover:text-midnight-black flex items-center justify-center transition-colors"
+              aria-label="Close photo"
+            >
+              <X size={22} />
+            </button>
+          </div>
+
+          <div className="relative flex-1 min-h-0 px-4 md:px-24 pb-4" onClick={(e) => e.stopPropagation()}>
+            <div className="relative w-full h-full">
+              <Image
+                key={current.src}
+                src={current.image || current.src}
+                alt={current.alt || current.caption}
                 fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="w-full h-full group-hover:scale-105 transition-transform duration-700"
+                sizes="100vw"
+                className="object-contain"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end p-5">
-              <div>
-                <span className="text-[10px] uppercase tracking-widest text-sunrise-yellow font-bold block mb-1">
-                  East Africa
-                </span>
-                <p className="text-sand-cream text-base font-headline font-bold">
-                  {img.caption}
-                </p>
-              </div>
-            </div>
+            {[
+              { dir: -1, Icon: ChevronLeft, side: "left-2 md:left-6", label: "Previous photo" },
+              { dir: 1, Icon: ChevronRight, side: "right-2 md:right-6", label: "Next photo" },
+            ].map(({ dir, Icon, side, label }) => (
+              <button
+                key={dir}
+                type="button"
+                onClick={() => go(dir)}
+                aria-label={label}
+                className={`absolute ${side} top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-midnight-black/60 border border-sand-cream/20 text-sand-cream hover:bg-sunrise-yellow hover:text-midnight-black hover:border-sunrise-yellow flex items-center justify-center transition-colors`}
+              >
+                <Icon size={24} />
+              </button>
+            ))}
           </div>
-        ))}
-      </div>
 
-      {lightbox !== null && (
-        <div
-          className="fixed inset-0 z-50 bg-midnight-black/95 flex items-center justify-center p-4 backdrop-blur-sm"
-          onClick={() => setLightbox(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setLightbox(null)}
-            className="absolute top-6 right-6 w-11 h-11 rounded-full bg-safari-brown border border-savannah-gold/40 text-sand-cream hover:text-sunrise-yellow flex items-center justify-center z-50 transition-colors"
-            aria-label="Close lightbox"
-          >
-            <X size={24} />
-          </button>
-          <div className="max-w-5xl max-h-[85vh] relative" onClick={(e) => e.stopPropagation()}>
-            <Image
-              src={images[lightbox].image || images[lightbox].src}
-              alt={images[lightbox].caption}
-              className="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-2xl border border-savannah-gold/30 shadow-2xl"
-            />
-            <p className="text-sunrise-yellow text-center mt-4 font-headline text-lg">
-              {images[lightbox].caption}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightbox((lightbox - 1 + images.length) % images.length);
-            }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-safari-brown/90 border border-savannah-gold/40 text-sunrise-yellow hover:bg-savannah-gold hover:text-midnight-black flex items-center justify-center transition-colors"
-            aria-label="Previous image"
-          >
-            <ChevronLeft size={26} />
-          </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightbox((lightbox + 1) % images.length);
-            }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-safari-brown/90 border border-savannah-gold/40 text-sunrise-yellow hover:bg-savannah-gold hover:text-midnight-black flex items-center justify-center transition-colors"
-            aria-label="Next image"
-          >
-            <ChevronRight size={26} />
-          </button>
+          <p className="text-center text-sand-cream/90 font-body text-sm md:text-base px-6 pb-6" onClick={(e) => e.stopPropagation()}>
+            {current.caption}
+          </p>
         </div>
       )}
     </>

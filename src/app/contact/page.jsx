@@ -165,6 +165,15 @@ export default function ContactPage() {
                 </div>
               </div>
 
+              <div className="mt-10 grid grid-cols-2 gap-3">
+                <figure className="relative aspect-[3/4] rounded-xl overflow-hidden bg-safari-brown">
+                  <Photo src={P.giraffePortraitTall.src} fill sizes="(max-width: 1024px) 45vw, 18vw" className="w-full h-full" />
+                </figure>
+                <figure className="relative aspect-[3/4] rounded-xl overflow-hidden bg-safari-brown mt-8">
+                  <Photo src={P.cheetahApproachTall.src} fill sizes="(max-width: 1024px) 45vw, 18vw" className="w-full h-full" />
+                </figure>
+              </div>
+
               <div className="mt-10 pt-8 border-t border-savannah-gold/25">
                 <p className="text-xs uppercase tracking-widest text-safari-brown font-bold mb-4">
                   Follow Our Field Updates

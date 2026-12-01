@@ -1,6 +1,6 @@
 import { PHOTOS } from "../../photos";
 
-const heroImg = PHOTOS.vanSunrise.src;
+const heroImg = PHOTOS.lionLandCruiser.src;
 
 export const package3DayMara = {
   id: "3-day-mara",

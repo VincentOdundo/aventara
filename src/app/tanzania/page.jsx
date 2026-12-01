@@ -20,13 +20,13 @@ import { Breadcrumbs, FaqSection } from "../../components/ui";
 const heroImg = P.elephantKiliRight.src;
 const kiliImg = P.kilimanjaro.src;
 const migrationImg = P.wildebeest.src;
-const lionImg = P.lionessYawn.src;
+const lionImg = P.lionGoldenTall.src;
 const leopardImg = P.leopardRockTall.src;
-const elephantImg = P.elephantDust.src;
+const elephantImg = P.elephantsAcaciaTall.src;
 const rhinoImg = P.rhinosTall.src;
 const drySeasonImg = P.giraffeSunset.src;
 const greenSeasonImg = P.lionPack.src;
-const cultureImg1 = P.leopardVan.src;
+const cultureImg1 = P.lionLandCruiserTall.src;
 const cultureImg2 = P.egretShore.src;
 
 const title = "Tanzania Safari Guide: Serengeti, Ngorongoro & Budget Trips";
@@ -300,7 +300,7 @@ export default function TanzaniaPage() {
         <div className="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-16 items-center">
           <div className="relative">
             <div className="relative z-10 w-full aspect-[3/4] rounded-2xl overflow-hidden editorial-shadow rotate-3 scale-95 origin-bottom-right border border-savannah-gold/30">
-              <Photo className="w-full h-full" fill sizes="(max-width: 768px) 100vw, 45vw" src={cultureImg1} focus="50% 40%" />
+              <Photo className="w-full h-full" fill sizes="(max-width: 768px) 100vw, 45vw" src={cultureImg1} />
             </div>
             <div className="absolute -top-10 -right-10 w-2/3 aspect-square rounded-2xl overflow-hidden border-[10px] border-savannah-gold/30 -rotate-6 z-0">
               <Photo className="w-full h-full" fill sizes="30vw" src={cultureImg2} />

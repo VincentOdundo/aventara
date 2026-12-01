@@ -18,11 +18,11 @@ import { JsonLd } from "../../components/seo/JsonLd";
 import { Breadcrumbs, FaqSection } from "../../components/ui";
 
 const heroImg = P.sunsetAcacia.src;
-const maraImg = P.leopardRockTall.src;
-const amboseliImg = P.elephantDust.src;
+const maraImg = P.cheetahCubsTall.src;
+const amboseliImg = P.elephantEarsKiliTall.src;
 const tsavoImg = P.elephantMud.src;
 const olPejetaImg = P.rhinosTall.src;
-const bannerImg = P.vanSunrise.src;
+const bannerImg = P.vanSunset.src;
 
 const title = "Kenya Safari Guide: Parks, Seasons & Budget Trips";
 const description =
@@ -291,8 +291,8 @@ export default function KenyaPage() {
                 Naivasha and cycling among zebras in Hell&apos;s Gate.
               </p>
               <div className="flex -space-x-4 overflow-hidden">
-                <Photo alt="" className="inline-block h-16 w-16 rounded-full ring-4 ring-sand-cream" src={P.lionessFace.src} focus="50% 38%" />
-                <Photo alt="" className="inline-block h-16 w-16 rounded-full ring-4 ring-sand-cream" src={P.leopardRockTall.src} focus="40% 25%" />
+                <Photo alt="" className="inline-block h-16 w-16 rounded-full ring-4 ring-sand-cream" src={P.giraffePortraitTall.src} focus="35% 28%" />
+                <Photo alt="" className="inline-block h-16 w-16 rounded-full ring-4 ring-sand-cream" src={P.leopardGrassTall.src} focus="62% 58%" />
                 <Photo alt="" className="inline-block h-16 w-16 rounded-full ring-4 ring-sand-cream" src={P.elephantDust.src} focus="35% 55%" />
               </div>
             </div>
@@ -417,7 +417,7 @@ export default function KenyaPage() {
       </section>
 
       <section className="relative py-32 px-8 overflow-hidden bg-midnight-black">
-        <Photo className="w-full h-full" fill sizes="100vw" src={bannerImg} focus="70% 90%" />
+        <Photo className="w-full h-full" fill sizes="100vw" src={bannerImg} />
         <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/75 via-midnight-black/20 to-midnight-black/25"></div>
         <div className="relative z-10 text-center text-sand-cream max-w-3xl mx-auto">
           <p className="font-script text-3xl md:text-4xl text-sunrise-yellow italic mb-4">
