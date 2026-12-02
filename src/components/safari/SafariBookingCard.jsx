@@ -19,7 +19,7 @@ export function SafariBookingCard({ safari, initialSeason }) {
   return (
     <div
       id="booking"
-      className="sticky top-[120px] lg:top-[128px] bg-surface-container-lowest border border-safari-brown/12 rounded-2xl shadow-md p-7 md:p-8 scroll-mt-[120px] lg:scroll-mt-[136px]"
+      className="sticky under-header-tabs bg-surface-container-lowest border border-safari-brown/12 rounded-2xl shadow-md p-7 md:p-8 scroll-mt-[120px] lg:scroll-mt-[136px]"
     >
       <SeasonBadge className="mb-4" />
       <PriceDisplay

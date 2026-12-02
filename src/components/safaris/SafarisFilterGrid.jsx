@@ -67,6 +67,8 @@ export function SafarisFilterGrid({ baseSafaris, initialSeason, initialQuery = "
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search package or destination"
+              aria-label="Search safaris by package or destination"
+              type="search"
               className="bg-sand-cream text-midnight-black placeholder:text-safari-brown/50 rounded-full pl-9 pr-4 py-2 text-sm font-body font-medium border border-safari-brown/20 focus:outline-none focus:ring-2 focus:ring-savannah-gold w-64 max-w-[80vw]"
             />
           </div>
@@ -74,6 +76,7 @@ export function SafarisFilterGrid({ baseSafaris, initialSeason, initialQuery = "
             <Filter size={16} className="text-sunset-orange" />
             <select
               value={daysFilter}
+              aria-label="Filter by trip length"
               onChange={(e) => setDaysFilter(e.target.value)}
               className="bg-sand-cream text-midnight-black rounded-full px-4 py-2 text-sm font-body font-medium border border-safari-brown/20 focus:outline-none focus:ring-2 focus:ring-savannah-gold"
             >
@@ -86,6 +89,7 @@ export function SafarisFilterGrid({ baseSafaris, initialSeason, initialQuery = "
           </div>
           <select
             value={budgetFilter}
+            aria-label="Filter by budget per person"
             onChange={(e) => setBudgetFilter(e.target.value)}
             className="bg-sand-cream text-midnight-black rounded-full px-4 py-2 text-sm font-body font-medium border border-safari-brown/20 focus:outline-none focus:ring-2 focus:ring-savannah-gold"
           >

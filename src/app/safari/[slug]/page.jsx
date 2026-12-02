@@ -40,6 +40,7 @@ import {
 } from "../../../data/safaris";
 import { SAFARI_CONTENT } from "../../../data/safariContent";
 import { Photo } from "../../../components/ui/Photo";
+import { RouteTrace } from "../../../components/safari/RouteTrace";
 import { TripAdvisorCard } from "../../../components/ui/TripAdvisorCard";
 import { AnimatedSection, Breadcrumbs, FaqSection } from "../../../components/ui";
 import { JsonLd } from "../../../components/seo/JsonLd";
@@ -140,7 +141,7 @@ export default async function SafariDetailPage({ params }) {
       </section>
 
       {/* Sticky Nav Bar */}
-      <section className="bg-sand-cream sticky top-[64px] lg:top-[72px] z-30 border-b border-safari-brown/12">
+      <section className="bg-sand-cream sticky under-header z-30 border-b border-safari-brown/12">
         <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 flex items-center gap-8 overflow-x-auto py-3 text-sm font-body">
           <a href="#overview" className="font-bold text-sunset-orange whitespace-nowrap">
             Overview
@@ -346,6 +347,7 @@ export default async function SafariDetailPage({ params }) {
                 <h2 className="text-3xl font-headline font-bold text-safari-brown mb-8">
                   Day-by-Day Itinerary
                 </h2>
+                <RouteTrace>
                 <div className="border-t border-safari-brown/15 divide-y divide-safari-brown/15">
                   {safari.itinerary.map((day, idx) => (
                     <details
@@ -353,9 +355,13 @@ export default async function SafariDetailPage({ params }) {
                       open={idx === 0}
                       className="group"
                     >
-                      <summary className="flex items-center justify-between py-5 cursor-pointer list-none hover:text-sunset-orange transition-colors">
+                      <summary
+                        data-route-stop
+                        className="relative flex items-center justify-between py-5 cursor-pointer list-none hover:text-sunset-orange transition-colors"
+                      >
+                        <span className="route-dot" aria-hidden="true" />
                         <div className="flex items-center gap-5">
-                          <span className="text-2xl md:text-3xl font-headline font-bold text-savannah-gold w-12 shrink-0">
+                          <span className="text-2xl md:text-3xl font-headline font-bold text-sunset-orange w-12 shrink-0">
                             {String(day.day).padStart(2, "0")}
                           </span>
                           <div>
@@ -404,6 +410,7 @@ export default async function SafariDetailPage({ params }) {
                     </details>
                   ))}
                 </div>
+                </RouteTrace>
               </div>
 
               {/* Route & Practical Logistics */}

@@ -142,7 +142,7 @@
   gap: 0.625rem;
   border-radius: 9999px;
   background-color: transparent;
-  color: var(--color-midnight-black);
+  /* no fixed colour: links inherit (preflight) and text-* utilities apply — a fixed colour here beat them */
   font-family: var(--font-body);
   font-weight: 700;
   border: 1.5px solid var(--color-savannah-gold);
@@ -233,6 +233,118 @@
 .stagger-children.visible > *:nth-child(12) { transition-delay: 1100ms; opacity: 1; transform: translateY(0); }
 .stagger-children.visible > *:nth-child(13) { transition-delay: 1200ms; opacity: 1; transform: translateY(0); }
 .stagger-children.visible > *:nth-child(n+14) { transition-delay: 1300ms; opacity: 1; transform: translateY(0); }
+
+/* === RETRACTING HEADER OFFSET ===
+   --hdr is the fixed header's height, or 0 while it has slid away (Navbar sets
+   html[data-header="hidden"]). Sticky bars and panels sit under it with these. */
+:root { --hdr: 64px; }
+@media (min-width: 1024px) { :root { --hdr: 72px; } }
+html[data-header="hidden"] { --hdr: 0px; }
+.under-header { top: var(--hdr); transition: top 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.under-header-16 { top: calc(var(--hdr) + 16px); transition: top 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.under-header-tabs { top: calc(var(--hdr) + 56px); transition: top 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .under-header, .under-header-16, .under-header-tabs { transition: none; }
+}
+
+/* === FIELD MAP TEXTURE — faint topographic contours (public/textures/topo.svg, textures.mjs) === */
+.field-map { position: relative; isolation: isolate; }
+.field-map::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--color-safari-brown); opacity: 0.07;
+  -webkit-mask: url("/textures/topo.svg") center / cover no-repeat;
+  mask: url("/textures/topo.svg") center / cover no-repeat;
+}
+
+/* === PARK PRINTS (ParkPrints.jsx) — scattered prints with depth drift === */
+@media (min-width: 768px) {
+  .park-print { rotate: var(--rot); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .park-print {
+        animation: print-drift linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+}
+@keyframes print-drift {
+  from { translate: 0 calc(var(--depth) * -1); }
+  to { translate: 0 var(--depth); }
+}
+
+/* === ROUTE TRACE (RouteTrace.jsx) — itinerary margin route === */
+.route-trace { --p: 1; position: relative; }
+@media (min-width: 768px) {
+  .route-trace { padding-left: 2.25rem; }
+  .route-trace::before,
+  .route-trace::after {
+    content: ""; position: absolute; left: 0.6rem; top: 1.9rem; width: 2px; border-radius: 2px;
+  }
+  .route-trace::before { bottom: 1.9rem; background: color-mix(in srgb, var(--color-safari-brown) 14%, transparent); }
+  .route-trace::after {
+    height: calc((100% - 3.8rem) * var(--p));
+    background: linear-gradient(var(--color-sunrise-yellow), var(--color-sunset-orange));
+  }
+  .route-dot {
+    position: absolute; left: calc(0.6rem + 1px - 2.25rem); top: 50%; translate: -50% -50%;
+    width: 0.85rem; height: 0.85rem; border-radius: 9999px; z-index: 1;
+    background: var(--color-sand-cream); border: 2px solid var(--color-sunset-orange);
+    transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .route-trace:not([data-live]) .route-dot,
+  [data-route-stop][data-passed] .route-dot { background: var(--color-sunset-orange); scale: 1.15; }
+}
+@media (max-width: 767px) { .route-dot { display: none; } }
+
+/* === JOURNAL STATEMENT (JournalStatement.jsx) ===
+   --p (container, 0..1) lights words in reading order; --i is each word's
+   position. Unlit = 58% brown (≥ 3:1 on cream at display size). */
+.journal-statement { --p: 1; }
+.journal-statement__text {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 0.95rem + 2.6vw, 3.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.journal-statement__line { display: block; }
+@media (min-width: 640px) { .journal-statement__line { padding-left: calc(var(--step) * clamp(0.5rem, 1.5vw, 1.9rem)); } }
+.jw {
+  --lit: clamp(0, (var(--p) * 1.15 - var(--i)) * 7, 1);
+  color: color-mix(in srgb, var(--color-midnight-black) calc(58% + var(--lit) * 42%), var(--color-sand-cream));
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.jw--hl { color: color-mix(in srgb, var(--color-sunset-orange) calc(78% + var(--lit) * 22%), var(--color-sand-cream)); }
+.journal-statement__signoff {
+  margin-top: 1.25rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  color: var(--color-sunset-orange);
+}
+@media (prefers-reduced-motion: reduce) { .jw { transition: none; } }
+
+/* === SUNRISE REVEAL (SunriseReveal.jsx) ===
+   --sun 0..1: the disc rises from the horizon (82% down) and grows past the
+   corners (circle radius 150% covers any aspect ratio). Copy lands late. */
+.sunrise { --sun: 1; } /* no-JS / pre-hydration default: fully risen, copy visible */
+.sunrise__disc {
+  --r: calc(6% + var(--sun) * 150%);
+  --y: calc(82% - min(var(--sun) * 2, 1) * 32%);
+  clip-path: circle(var(--r) at 50% var(--y));
+  will-change: clip-path;
+}
+.sunrise__horizon { opacity: calc(1 - var(--sun) * 3); }
+.sunrise__copy {
+  opacity: clamp(0, (var(--sun) - 0.55) * 4, 1);
+  transform: translateY(calc((1 - clamp(0, (var(--sun) - 0.55) * 4, 1)) * -24px)); /* settles down from above (no overflow below the stage) */
+}
+@media (prefers-reduced-motion: reduce) {
+  .sunrise__disc { clip-path: none; will-change: auto; }
+  .sunrise__horizon { display: none; }
+  .sunrise__copy { opacity: 1; transform: none; padding-block: 8rem; }
+}
 
 /* === FIELD STRIP (horizontal filmstrip of field photos) === */
 .field-strip {

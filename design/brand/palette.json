@@ -1,0 +1,12 @@
+{
+  "name": "Cima Brava (official theme.png palette — not re-derived)",
+  "themes": {
+    "light": { "bg": "#FDF6E3", "ink": "#0A0906", "brand": "#2A1500", "accent": "#C2410C" },
+    "dark": { "bg": "#0A0906", "ink": "#FDF6E3", "brand": "#FFD34D", "accent": "#F59E0B" }
+  },
+  "ramps": {
+    "brand": [{ "step": 300, "hex": "#FFD34D" }, { "step": 800, "hex": "#2A1500" }],
+    "spark": [{ "step": 400, "hex": "#F59E0B" }]
+  },
+  "harmony": { "analogous-a": "#F59E0B" }
+}

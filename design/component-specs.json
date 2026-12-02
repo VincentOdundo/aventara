@@ -1,0 +1,61 @@
+{
+  "$comment": "Pixel specs for Cima Brava components. Verify: node <skill>/scripts/component-verify.mjs <base> --routes ... --specs design/component-specs.json",
+  "components": [
+    {
+      "id": "safari-panels", "slot": "cards / index (home signature)",
+      "sourceCrop": "research/teardowns/white-desert-com/sheets/desktop-1.jpg (trips strip)",
+      "transformation": "Pinned horizontal strip → unpinned row of tall field-photo spines opened by hover AND focus; price always shown",
+      "measurements": { "gap": "12px" },
+      "states": ["idle", "hover", "focus-visible"]
+    },
+    {
+      "id": "field-strip", "slot": "gallery / filmstrip",
+      "sourceCrop": "research/teardowns/tengilemalamala-com/sheets/desktop-1.jpg (image marquee)",
+      "transformation": "Auto marquee → user-driven contact-sheet strip with numbered captions, drag/keys/buttons",
+      "measurements": {},
+      "states": ["idle", "focus-visible", "mobile"]
+    },
+    {
+      "id": "journal-statement", "slot": "text reveal (about signature)",
+      "sourceCrop": "research/teardowns/casamomo-at/sheets/desktop-1.jpg (scrub statement)",
+      "transformation": "Light grotesk words 25%→100% → Cinzel words 58% brown→ink, highlights in sunset orange, stepped indent",
+      "measurements": {},
+      "states": ["idle", "mobile"]
+    },
+    {
+      "id": "sunrise-reveal", "slot": "media reveal (kenya signature)",
+      "sourceCrop": "research/teardowns/essentiasafari-com/sheets/desktop-1.jpg (paw mask)",
+      "transformation": "Paw-shaped scale mask → sun disc rising from a horizon line, CSS clip-path only",
+      "measurements": {},
+      "states": ["idle", "mobile"]
+    },
+    {
+      "id": "park-index", "slot": "index-as-hero (destinations)",
+      "sourceCrop": "component-catalog §7 index rows + preview",
+      "transformation": "Cursor-following preview → sticky preview frame swapped by hover/focus; thumbnails on phones",
+      "measurements": {},
+      "states": ["idle", "hover", "focus-visible", "mobile"]
+    },
+    {
+      "id": "route-trace", "slot": "timeline (safari detail signature)",
+      "sourceCrop": "research/teardowns/white-desert-com/sheets/page-itineraries-early-emperor-penguins.jpg (chapter bar)",
+      "transformation": "Bottom chapter bar → margin route line filling with scroll, lit day dots",
+      "measurements": {},
+      "states": ["idle", "mobile"]
+    },
+    {
+      "id": "park-prints", "slot": "gallery (destination signature)",
+      "sourceCrop": "research/teardowns/tengilemalamala-com/sheets/desktop-1.jpg (scattered frames)",
+      "transformation": "Flat scattered frames → rotated prints with white borders drifting at depth (CSS scroll timeline)",
+      "measurements": {},
+      "states": ["idle", "mobile"]
+    },
+    {
+      "id": "desk-card", "slot": "contact hero",
+      "sourceCrop": "research/teardowns/reveriesafaris-com/sheets/desktop-1.jpg (founder block)",
+      "transformation": "Founder selfie block → desk card: WhatsApp first, real address/hours, no invented person",
+      "measurements": { "borderRadius": "32px" },
+      "states": ["idle", "mobile"]
+    }
+  ]
+}

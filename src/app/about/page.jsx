@@ -6,6 +6,7 @@ import { PHOTOS as P } from "../../data/photos";
 import { Photo } from "../../components/ui/Photo";
 import { JsonLd } from "../../components/seo/JsonLd";
 import { Section, AnimatedSection, StaggerContainer, Breadcrumbs } from "../../components/ui";
+import { JournalStatement } from "../../components/ui/JournalStatement";
 
 const heroImg = P.tuskerKili.src;
 const sideImg = P.guestWindowTall.src;
@@ -48,59 +49,53 @@ export default function AboutPage() {
     <>
       <JsonLd id="page-jsonld" data={ld} />
 
-      <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden text-center bg-midnight-black">
-        <Photo src={heroImg} fill priority className="absolute inset-0 w-full h-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/75 via-midnight-black/20 to-midnight-black/30"></div>
-        <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12 w-full flex flex-col items-center justify-center pt-20">
-          <span className="text-xs uppercase tracking-[0.4em] text-sunrise-yellow font-bold mb-3 block">
-            City Market · Nairobi, Kenya
-          </span>
-          <h1 className="text-4xl md:text-6xl font-headline font-bold text-sand-cream tracking-[-0.02em]">
-            About Cima Brava Adventures
-          </h1>
-
-          <div className="mt-6 flex flex-col items-center">
-            <p className="font-script italic text-3xl md:text-5xl text-sand-cream">
-              Wild by Nature. Guided by Heart.
+      {/* Statement-first hero: the desk's journal entry, lit as you read, over a letterbox frame. */}
+      <section className="relative bg-sand-cream text-midnight-black pt-32 md:pt-40" aria-labelledby="about-title">
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-4">
+            <Breadcrumbs crumbs={crumbs} className="mb-8" />
+            <span className="text-xs uppercase tracking-[0.35em] text-sunset-orange font-bold block mb-3">
+              City Market · Nairobi, Kenya
+            </span>
+            <h1 id="about-title" className="text-3xl md:text-4xl font-headline font-bold text-safari-brown tracking-[-0.01em] leading-tight">
+              About Cima Brava Adventures
+            </h1>
+            <p className="mt-5 text-safari-brown/80 leading-relaxed max-w-sm">
+              An independent Kenyan safari operator running shared and private
+              4x4 trips across Kenya and Tanzania.
             </p>
-            <svg
-              viewBox="0 0 320 18"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-64 md:w-80 h-4 mt-1 text-sunrise-yellow"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 13C72 4 195 2 316 9C245 9 125 11 22 15"
-                stroke="currentColor"
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
-            </svg>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/safaris" className="btn-explore inline-flex items-center gap-3 px-7 py-3 rounded-full">
+                <span>Explore Trips</span>
+                <ArrowRight size={18} />
+              </Link>
+              <Link href="/gallery" className="btn-plan inline-flex items-center gap-2 px-6 py-3 rounded-full text-midnight-black">
+                <Play size={14} fill="currentColor" aria-hidden="true" />
+                <span>Field Gallery</span>
+              </Link>
+            </div>
           </div>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/safaris"
-              className="btn-explore inline-flex items-center gap-3 bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black font-bold px-8 py-3.5 rounded-full shadow-lg hover:brightness-105 transition-all"
-            >
-              <span>Explore Trips</span>
-              <ArrowRight size={18} />
-            </Link>
-            <Link
-              href="/gallery"
-              className="btn-story-play inline-flex items-center gap-3 px-4 py-2 rounded-full bg-sand-cream/10 hover:bg-sand-cream/20 border border-savannah-gold/40 backdrop-blur-sm transition-all"
-            >
-              <span className="w-10 h-10 rounded-full bg-gradient-to-br from-sunrise-yellow via-savannah-gold to-sunset-orange text-midnight-black flex items-center justify-center shadow-md">
-                <Play size={16} fill="currentColor" className="ml-0.5" />
-              </span>
-              <span className="text-sm font-bold text-sand-cream pr-2">
-                View Field Gallery
-              </span>
-            </Link>
+          <div className="lg:col-span-8 lg:pt-6">
+            <JournalStatement
+              lines={[
+                [{ t: "A Nairobi desk,", hl: true }],
+                [{ t: "not a booking portal." }],
+                [{ t: "Seventeen itineraries," }],
+                [{ t: "every price published,", hl: true }],
+                [{ t: "park fees already in it," }],
+                [{ t: "and a reply within a day.", hl: true }],
+              ]}
+              signoff="— the Cima Brava desk, City Market"
+            />
           </div>
-          <Breadcrumbs crumbs={crumbs} tone="light" className="mt-6" />
         </div>
+
+        <figure className="relative mt-16 md:mt-24 h-[52svh] md:h-[64svh] overflow-hidden bg-midnight-black">
+          <Photo src={heroImg} fill priority sizes="100vw" className="w-full h-full" />
+          <figcaption className="absolute left-6 lg:left-12 bottom-5 text-[11px] uppercase tracking-[0.2em] font-bold text-sand-cream bg-midnight-black/55 backdrop-blur-sm px-3 py-1.5 rounded-full">
+            Amboseli · a tusker under Kilimanjaro
+          </figcaption>
+        </figure>
       </section>
 
       <Section className="py-20 md:py-28 bg-sand-cream text-midnight-black font-body">

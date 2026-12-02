@@ -22,7 +22,7 @@ import {
   usd,
   webPageLd,
 } from "../lib/seo";
-import { safariPackages, allPackages, getCurrentSeason } from "../data/safaris";
+import { safariPackages, allPackages, getCurrentSeason, getSafarisByCountry } from "../data/safaris";
 import { destinations } from "../data/destinations";
 import { PHOTOS as P } from "../data/photos";
 import { Section, AnimatedSection, StaggerContainer, FaqSection } from "../components/ui";
@@ -34,6 +34,7 @@ import { JsonLd } from "../components/seo/JsonLd";
 import { HomeHeroPhotos } from "../components/home/HomeHeroPhotos";
 import { StatCounter } from "../components/home/StatCounter";
 import { FieldStrip } from "../components/ui/FieldStrip";
+import { SafariPanels } from "../components/home/SafariPanels";
 
 const fromPrice = Math.min(
   ...safariPackages.filter((s) => s.days >= 1).map((s) => s.price.low),
@@ -55,7 +56,8 @@ export const metadata = buildMetadata({
 const heroPhotos = [
   { src: P.elephantKiliRight.src, alt: P.elephantKiliRight.alt, focus: P.elephantKiliRight.focus },
   { src: P.giraffeSunset.src, alt: P.giraffeSunset.alt, focus: P.giraffeSunset.focus },
-  { src: P.vanSunsetTall.src, alt: P.vanSunsetTall.alt, focus: P.vanSunsetTall.focus },
+  // Atmosphere-only loop of this exact photo (clouds and light move; nothing else). See design/asset-ledger.md.
+  { src: P.vanSunsetTall.src, alt: P.vanSunsetTall.alt, focus: P.vanSunsetTall.focus, video: "/media/home/sunset-loop.mp4" },
   { src: P.sunsetAcacia.src, alt: P.sunsetAcacia.alt, focus: P.sunsetAcacia.focus },
 ];
 
@@ -63,8 +65,8 @@ const heroPhotos = [
 const fieldFrames = [
   { photo: P.lionMoundTall, caption: "Male lion coming off a termite mound" },
   { photo: P.cheetahCubsTall, caption: "Cheetah mother walking two cubs down the track" },
-  { photo: P.leopardBranchTall, caption: "Leopard asleep in the fork of a tree" },
-  { photo: P.elephantEarsKiliTall, caption: "Bull elephant, ears out", place: "Amboseli" },
+  { photo: P.leopardBranchTall, caption: "Leopard draped along a branch" },
+  { photo: P.elephantEarsKiliTall, caption: "Elephant, ears out, under Kilimanjaro", place: "Amboseli" },
   { photo: P.lionessesGreetingTall, caption: "Two lionesses greeting" },
   { photo: P.giraffeHillsideTall, caption: "Giraffe on a green hillside" },
   { photo: P.cheetahTrackTall, caption: "Cheetah walking the game-drive track" },
@@ -83,19 +85,32 @@ const bentoSlots = [
 export default function HomePage() {
   const faqs = generalFaqs();
   const season = getCurrentSeason();
-  const featuredSlugs = [
-    "3-day-masai-mara-budget",
-    "6-day-tanzania-safari",
-    "12-day-kenya-tanzania-complete",
-  ];
-  const featuredSafaris = safariPackages.filter((s) =>
-    featuredSlugs.includes(s.slug),
-  );
+  // Featured safaris: tall field frames chosen for each package's parks.
+  const featuredPanels = [
+    ["2-day-masai-mara-overnight-budget", P.lionMoundTall],
+    ["3-day-masai-mara-budget", P.cheetahCubsTall],
+    ["3-day-amboseli-budget", P.elephantEarsKiliTall],
+    ["6-day-tanzania-safari", P.lionGoldenTall],
+    ["12-day-kenya-tanzania-complete", P.leopardBranchTall],
+  ]
+    .map(([slug, photo]) => {
+      const s = safariPackages.find((x) => x.slug === slug);
+      return s && {
+        slug,
+        title: s.title,
+        days: s.days,
+        parks: s.destinations,
+        price: s.price[season],
+        photo,
+      };
+    })
+    .filter(Boolean);
   const safariCountsByCountry = {
     all: safariPackages.length,
-    kenya: safariPackages.filter((s) => s.country === "kenya").length,
-    tanzania: safariPackages.filter((s) => s.country === "tanzania").length,
-    combined: safariPackages.filter((s) => s.country === "combined").length,
+    // Same lists the /safaris/[country] pages show (the Nairobi half-day tour is its own collection).
+    kenya: getSafarisByCountry("kenya").length,
+    tanzania: getSafarisByCountry("tanzania").length,
+    combined: getSafarisByCountry("combined").length,
   };
   const featuredDestinations = bentoSlots.map(({ slug, photo }) => ({
     ...destinations.find((d) => d.slug === slug),
@@ -355,54 +370,10 @@ export default function HomePage() {
           </div>
         </AnimatedSection>
 
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {featuredSafaris.map((safari) => (
-            <Link key={safari.id} href={`/safari/${safari.slug}`} className="group">
-              <div className="bg-surface-container-lowest border border-safari-brown/10 rounded-2xl overflow-hidden hover:shadow-lg hover:border-safari-brown/25 transition-all duration-500">
-                <div className="relative h-64 overflow-hidden">
-                  <Photo
-                    src={safari.image}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="w-full h-full transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black px-3.5 py-1 rounded-full text-xs font-bold shadow">
-                      {safari.days} Days
-                    </span>
-                  </div>
-                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-midnight-black/35 to-transparent h-16"></div>
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-2 mb-2">
-                    <MapPin size={14} className="text-sunset-orange" />
-                    <span className="text-xs uppercase tracking-wider text-safari-brown/80 font-bold">
-                      {safari.destinations.slice(0, 3).join(" · ")}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-headline font-bold text-midnight-black group-hover:text-sunset-orange transition-colors mb-1 tracking-tight">
-                    {safari.title}
-                  </h3>
-                  <p className="text-sm text-safari-brown/80 mb-4 line-clamp-2 font-body">
-                    {safari.subtitle}
-                  </p>
-                  <div className="flex justify-between items-center pt-4 border-t border-safari-brown/10">
-                    <div>
-                      <span className="text-2xl font-headline font-bold text-safari-brown">
-                        ${safari.price[season].toLocaleString()}
-                      </span>
-                      <span className="text-xs text-safari-brown/70 ml-1">/person</span>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider group-hover:gap-2.5 transition-all">
-                      Explore
-                      <ArrowRight size={14} />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </StaggerContainer>
+        <SafariPanels
+          panels={featuredPanels}
+          seasonLabel={season === "high" ? "high season" : "low season"}
+        />
       </Section>
 
       {/* ========== WHY CHOOSE US ========== */}
@@ -434,7 +405,7 @@ export default function HomePage() {
                   sizes="(max-width: 1024px) 90vw, 36vw"
                   className="w-full h-full"
                 />
-                <figcaption className="absolute left-4 bottom-4 text-[11px] uppercase tracking-[0.2em] font-bold text-sand-cream bg-midnight-black/55 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                <figcaption className="absolute left-4 top-4 text-[11px] uppercase tracking-[0.2em] font-bold text-sand-cream bg-midnight-black/55 backdrop-blur-sm px-3 py-1.5 rounded-full">
                   A window seat for every guest
                 </figcaption>
               </figure>

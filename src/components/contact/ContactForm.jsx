@@ -31,24 +31,28 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div>
-          <label className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
+          <label htmlFor="cf-name" className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
             Full Name <span className="text-crane-red">*</span>
           </label>
           <input
             type="text"
+            id="cf-name"
             name="name"
+            autoComplete="name"
             required
             className="w-full bg-sand-cream border border-safari-brown/20 rounded-xl px-4 py-3 text-midnight-black focus:outline-none focus:ring-2 focus:ring-savannah-gold placeholder:text-safari-brown/40"
             placeholder="Your name"
           />
         </div>
         <div>
-          <label className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
+          <label htmlFor="cf-email" className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
             Email <span className="text-crane-red">*</span>
           </label>
           <input
             type="email"
+            id="cf-email"
             name="email"
+            autoComplete="email"
             required
             className="w-full bg-sand-cream border border-safari-brown/20 rounded-xl px-4 py-3 text-midnight-black focus:outline-none focus:ring-2 focus:ring-savannah-gold placeholder:text-safari-brown/40"
             placeholder="your@email.com"
@@ -57,10 +61,11 @@ export function ContactForm() {
       </div>
 
       <div className="mb-6">
-        <label className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
+        <label htmlFor="cf-subject" className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
           Subject
         </label>
         <select
+          id="cf-subject"
           name="subject"
           className="w-full bg-sand-cream border border-safari-brown/20 rounded-xl px-4 py-3 text-midnight-black focus:outline-none focus:ring-2 focus:ring-savannah-gold"
         >
@@ -73,10 +78,11 @@ export function ContactForm() {
       </div>
 
       <div className="mb-8">
-        <label className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
+        <label htmlFor="cf-message" className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
           Message <span className="text-crane-red">*</span>
         </label>
         <textarea
+          id="cf-message"
           name="message"
           required
           rows="5"
