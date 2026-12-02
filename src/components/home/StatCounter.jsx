@@ -5,7 +5,7 @@ export function StatCounter({ target, suffix = "", label }) {
   const { count, ref } = useCounter(target);
   return (
     <div ref={ref} className="text-center">
-      <span className="text-4xl md:text-5xl font-headline font-bold text-savannah-gold">
+      <span className="text-4xl md:text-5xl font-headline font-bold text-sunset-orange">
         {count.toLocaleString()}
         {suffix}
       </span>

@@ -66,7 +66,7 @@ export function FieldStrip({ frames, label = "Field photographs", tone = "dark",
   const dark = tone === "dark";
 
   return (
-    <div className={`relative ${className}`}>
+    <div data-component="field-strip" className={`relative ${className}`}>
       <ol
         ref={track}
         aria-label={label}
@@ -79,7 +79,7 @@ export function FieldStrip({ frames, label = "Field photographs", tone = "dark",
           if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
           if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
         }}
-        className="field-strip flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 lg:scroll-px-12 px-6 lg:px-12 pb-6 cursor-grab active:cursor-grabbing select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-savannah-gold"
+        className="field-strip flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 lg:scroll-px-12 px-6 lg:px-12 pb-6 cursor-grab active:cursor-grabbing select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-savannah-gold"
       >
         {frames.map(({ photo, caption, place }, idx) => (
           <li
@@ -125,13 +125,13 @@ export function FieldStrip({ frames, label = "Field photographs", tone = "dark",
           <button
             key={dir}
             type="button"
-            onClick={() => step(dir)}
-            disabled={disabled}
+            onClick={() => { if (!disabled) step(dir); }}
+            aria-disabled={disabled}
             aria-label={l}
-            className={`w-12 h-12 rounded-full flex items-center justify-center border transition-colors disabled:opacity-30 disabled:cursor-default ${
+            className={`w-12 h-12 rounded-full flex items-center justify-center border transition-colors aria-disabled:opacity-30 aria-disabled:cursor-default outline-offset-4 focus-visible:outline-2 focus-visible:outline-solid ${dark ? "focus-visible:outline-sunrise-yellow" : "focus-visible:outline-sunset-orange"} ${
               dark
-                ? "border-sand-cream/25 text-sand-cream hover:enabled:bg-sunrise-yellow hover:enabled:text-midnight-black hover:enabled:border-sunrise-yellow"
-                : "border-safari-brown/25 text-safari-brown hover:enabled:bg-safari-brown hover:enabled:text-sand-cream"
+                ? "border-sand-cream/25 text-sand-cream hover:not-aria-disabled:bg-sunrise-yellow hover:not-aria-disabled:text-midnight-black hover:not-aria-disabled:border-sunrise-yellow"
+                : "border-safari-brown/25 text-safari-brown hover:not-aria-disabled:bg-safari-brown hover:not-aria-disabled:text-sand-cream"
             }`}
           >
             <Icon size={18} />

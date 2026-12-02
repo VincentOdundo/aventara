@@ -422,3 +422,13 @@ export const PLACE_POOLS = {
   nairobi: [P.nairobiGiraffes, P.rhinosSanctuary, P.guestWindow],
 };
 
+
+/** Portrait (tall) field frames for parks where one honestly fits; others fall back to the park's wide image. */
+export const PARK_PORTRAITS = {
+  "masai-mara": P.lionMoundTall,
+  amboseli: P.elephantEarsKiliTall,
+  serengeti: P.lionGoldenTall,
+  ngorongoro: P.lionessShadeTall,
+  tarangire: P.elephantsAcaciaTall,
+  "lake-manyara": P.giraffeHillsideTall,
+};

@@ -14,6 +14,7 @@ import {
 import { allPackages } from "../../data/safaris";
 import { PHOTOS as P } from "../../data/photos";
 import { Photo } from "../../components/ui/Photo";
+import { SunriseReveal } from "../../components/ui/SunriseReveal";
 import { JsonLd } from "../../components/seo/JsonLd";
 import { Breadcrumbs, FaqSection } from "../../components/ui";
 
@@ -22,7 +23,6 @@ const maraImg = P.cheetahCubsTall.src;
 const amboseliImg = P.elephantEarsKiliTall.src;
 const tsavoImg = P.elephantMud.src;
 const olPejetaImg = P.rhinosTall.src;
-const bannerImg = P.vanSunset.src;
 
 const title = "Kenya Safari Guide: Parks, Seasons & Budget Trips";
 const description =
@@ -228,7 +228,7 @@ export default function KenyaPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 sticky top-[80px] space-y-12">
+          <div className="lg:col-span-5 sticky under-header-16 space-y-12">
             <div className="bg-surface-container-low/85 p-8 md:p-10 rounded-2xl">
               <span className="font-body font-bold text-xs uppercase tracking-widest text-sunset-orange mb-4 block">
                 Kenya Entry &amp; Park Fees
@@ -416,10 +416,8 @@ export default function KenyaPage() {
         </div>
       </section>
 
-      <section className="relative py-32 px-8 overflow-hidden bg-midnight-black">
-        <Photo className="w-full h-full" fill sizes="100vw" src={bannerImg} />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/75 via-midnight-black/20 to-midnight-black/25"></div>
-        <div className="relative z-10 text-center text-sand-cream max-w-3xl mx-auto">
+      <SunriseReveal photo={P.vanSunset}>
+        <div className="text-center text-sand-cream max-w-3xl mx-auto">
           <p className="font-script text-3xl md:text-4xl text-sunrise-yellow italic mb-4">
             Wild by Nature. Guided by Heart.
           </p>
@@ -441,7 +439,7 @@ export default function KenyaPage() {
             </Link>
           </div>
         </div>
-      </section>
+      </SunriseReveal>
     </div>
   );
 }

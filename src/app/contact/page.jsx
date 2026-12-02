@@ -67,21 +67,65 @@ export default function ContactPage() {
     <>
       <JsonLd id="page-jsonld" data={ld} />
 
-      <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden text-center bg-midnight-black">
-        <Photo src={heroImg} fill priority className="absolute inset-0 w-full h-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/75 via-midnight-black/20 to-midnight-black/30"></div>
-        <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12 w-full flex flex-col items-center justify-center pt-20">
-          <span className="text-xs uppercase tracking-[0.4em] text-sunrise-yellow font-bold mb-3 block">
-            City Market · Nairobi, Kenya
-          </span>
-          <h1 className="text-4xl md:text-6xl font-headline font-bold text-sand-cream tracking-[-0.02em]">
-            Contact Cima Brava Adventures
-          </h1>
-          <p className="text-sand-cream/90 font-body max-w-2xl mt-4 text-base md:text-lg">
-            Speak directly with our local safari dispatch team in Nairobi for shared
-            4x4 group seats, private departures, and custom Kenya or Tanzania quotes.
-          </p>
-          <Breadcrumbs crumbs={crumbs} tone="light" className="mt-6" />
+      {/* Desk-card hero: the desk's front page. WhatsApp first, then the real address and hours. */}
+      <section className="bg-sand-cream pt-24 md:pt-28 pb-10 px-4 md:px-6" aria-labelledby="contact-title">
+        <div className="max-w-screen-2xl mx-auto grid lg:grid-cols-12 gap-4 lg:min-h-[78svh]">
+          <div data-component="desk-card" className="lg:col-span-7 bg-midnight-black text-sand-cream rounded-[2rem] p-8 md:p-12 lg:p-16 flex flex-col justify-between gap-10">
+            <div>
+              <Breadcrumbs crumbs={crumbs} tone="light" className="mb-8" />
+              <span className="text-xs uppercase tracking-[0.35em] text-sunrise-yellow font-bold block mb-4">
+                City Market · Nairobi, Kenya
+              </span>
+              <h1 id="contact-title" className="text-4xl md:text-6xl font-headline font-bold tracking-[-0.02em] leading-[1.02]">
+                Contact Cima Brava Adventures
+              </h1>
+              <p className="text-sand-cream/80 font-body max-w-xl mt-5 text-base md:text-lg leading-relaxed">
+                Speak directly with our safari desk in Nairobi for shared 4x4
+                seats, private departures, and custom Kenya or Tanzania quotes.
+              </p>
+            </div>
+
+            <div>
+              <a
+                href={SOCIAL_LINKS.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 md:gap-4 rounded-full bg-sunrise-yellow text-midnight-black pl-3 pr-5 md:pr-7 py-3 font-bold text-base md:text-lg whitespace-nowrap hover:bg-savannah-gold transition-colors"
+              >
+                <span className="w-12 h-12 rounded-full bg-midnight-black text-sunrise-yellow flex items-center justify-center">
+                  <WhatsAppIcon size={22} />
+                </span>
+                <span className="sm:hidden">WhatsApp us</span>
+                <span className="hidden sm:inline">WhatsApp +254 112 346 049</span>
+                <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
+              </a>
+              <dl className="mt-10 grid sm:grid-cols-2 gap-6 border-t border-sand-cream/15 pt-6 text-sm">
+                <div>
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-sunrise-yellow font-bold mb-1">Reply time</dt>
+                  <dd className="text-sand-cream/85">Within 24 hours</dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-sunrise-yellow font-bold mb-1">Desk</dt>
+                  <dd className="text-sand-cream/85">City Market, Muindi Mbingu St</dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-sunrise-yellow font-bold mb-1">Email</dt>
+                  <dd className="text-sand-cream/85 break-words">
+                    <a href="mailto:cimabravaadventures@gmail.com" className="underline decoration-sand-cream/30 underline-offset-4 hover:decoration-sunrise-yellow">
+                      cimabravaadventures@gmail.com
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <figure className="lg:col-span-5 relative min-h-[46svh] rounded-[2rem] overflow-hidden bg-safari-brown">
+            <Photo src={heroImg} fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="w-full h-full" />
+            <figcaption className="absolute left-5 bottom-5 text-[11px] uppercase tracking-[0.2em] font-bold text-sand-cream bg-midnight-black/55 backdrop-blur-sm px-3 py-1.5 rounded-full">
+              Giraffe silhouette at sunset
+            </figcaption>
+          </figure>
         </div>
       </section>
 

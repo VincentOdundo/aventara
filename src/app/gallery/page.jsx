@@ -21,6 +21,16 @@ const item = (photo, caption, tags, fresh = false) => ({
   fresh,
 });
 
+// Six frames for the contact-sheet hero (decorative: the grid below carries the alt text).
+const heroSheet = [
+  P.lionMoundTall,
+  P.cheetahCubsTall,
+  P.elephantEarsKiliTall,
+  P.leopardBranchTall,
+  P.giraffeHillsideTall,
+  P.lionessesGreetingTall,
+];
+
 const GALLERY_FILTERS = [
   { id: "cats", label: "Big cats" },
   { id: "elephants", label: "Elephants" },
@@ -97,27 +107,51 @@ export default function GalleryPage() {
     <>
       <JsonLd id="page-jsonld" data={ld} />
 
-      <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden text-center bg-midnight-black">
-        <Photo
-          alt="Elephant walking across the plains below Mount Kilimanjaro"
-          src={heroImg}
-          fill
-          priority
-          className="absolute inset-0 w-full h-full"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/75 via-midnight-black/20 to-midnight-black/30"></div>
-        <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12 w-full flex flex-col items-center justify-center pt-20">
-          <span className="text-xs uppercase tracking-[0.4em] text-sunrise-yellow font-bold mb-3 block">
-            Our Moments
-          </span>
-          <h1 className="text-4xl md:text-6xl font-headline font-bold text-sand-cream tracking-[-0.02em]">
-            Safari Gallery
-          </h1>
-          <p className="font-script italic text-3xl md:text-4xl text-sunrise-yellow mt-4">
-            Wild by Nature. Guided by Heart.
+      {/* Contact-sheet hero: the gallery opens on many frames, not one. */}
+      <section className="relative overflow-hidden bg-midnight-black text-sand-cream pt-28 md:pt-36">
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 grid md:grid-cols-12 gap-6 items-end">
+          <div className="md:col-span-7">
+            <Breadcrumbs crumbs={crumbs} tone="light" className="mb-6" />
+            <span className="text-xs uppercase tracking-[0.4em] text-sunrise-yellow font-bold mb-3 block">
+              Our Moments
+            </span>
+            <h1 className="text-5xl md:text-7xl font-headline font-bold tracking-[-0.02em] leading-[0.98]">
+              Safari Gallery
+            </h1>
+            <p className="font-script italic text-3xl md:text-4xl text-sunrise-yellow mt-3">
+              Wild by Nature. Guided by Heart.
+            </p>
+          </div>
+          <p className="md:col-span-4 md:col-start-9 text-sand-cream/75 leading-relaxed md:pb-3">
+            Lions, cheetahs, leopards and elephants from the Masai Mara,
+            Amboseli, the Rift Valley lakes and Nairobi, shown whole, the way
+            they were shot.
           </p>
-          <Breadcrumbs crumbs={crumbs} tone="light" className="mt-6" />
         </div>
+
+        <ul
+          aria-hidden="true"
+          className="mt-12 md:mt-16 grid grid-cols-3 md:grid-cols-6 gap-3 md:gap-4 px-3 md:px-4 -mb-16 md:-mb-24"
+        >
+          {heroSheet.map((photo, i) => (
+            <li
+              key={photo.src}
+              className={`relative aspect-[3/4] rounded-xl overflow-hidden bg-safari-brown ${
+                i % 2 ? "translate-y-8 md:translate-y-12" : ""
+              } ${i > 2 ? "hidden md:block" : ""}`}
+            >
+              <Photo
+                src={photo.src}
+                alt=""
+                fill
+                priority={i < 3}
+                sizes="(max-width: 768px) 33vw, 17vw"
+                className="w-full h-full"
+              />
+            </li>
+          ))}
+        </ul>
+        <div className="relative h-16 md:h-24 bg-gradient-to-b from-transparent to-midnight-black" />
       </section>
 
       <Section className="py-16 md:py-24 bg-sand-cream text-midnight-black font-body">

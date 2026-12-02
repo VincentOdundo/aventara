@@ -53,3 +53,17 @@ coverage
 
 # Private SEO working notes
 seo-work/
+
+# local scratch scripts
+scripts/.tmp/
+
+# design research captures (large binaries; notes/reports stay tracked)
+research/teardowns/**/*.jpg
+research/teardowns/**/*.png
+research/teardowns/**/*.webm
+research/teardowns/**/teardown.json
+
+# QA captures (reports stay tracked)
+qa/**/*.jpg
+qa/**/*.png
+qa/**/*.json

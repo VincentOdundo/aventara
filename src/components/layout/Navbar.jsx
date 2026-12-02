@@ -38,15 +38,41 @@ const navLinks = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const pathname = usePathname();
 
+  // Retracting header: slides away while reading down, returns on any scroll up
+  // (and always near the top, or while a menu/dropdown is open).
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      if (Math.abs(y - lastY) > 6) {
+        setHidden(y > lastY && y > 320);
+        lastY = y;
+      }
+      ticking = false;
+    };
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const retracted = hidden && !mobileOpen && activeDropdown === null;
+
+  // Sticky bars below the header follow it (globals.css: --hdr / .under-header).
+  useEffect(() => {
+    document.documentElement.dataset.header = retracted ? "hidden" : "shown";
+  }, [retracted]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -56,7 +82,10 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 w-full z-50 transition-all duration-500 border-b border-savannah-gold/25 editorial-shadow ${
+        onFocusCapture={() => setHidden(false)}
+        className={`fixed top-0 w-full z-50 transition-[transform,background-color,padding] duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none border-b border-savannah-gold/25 editorial-shadow ${
+          retracted ? "-translate-y-full" : "translate-y-0"
+        } ${
           scrolled
             ? "bg-midnight-black/95 backdrop-blur-md py-2.5"
             : "bg-gradient-to-r from-midnight-black/95 via-safari-brown/90 to-midnight-black/95 backdrop-blur-md py-3"

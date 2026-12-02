@@ -13,7 +13,6 @@ import {
 import { safariPackages, getCurrentSeason, getSafarisByCountry } from "../../data/safaris";
 import { HUB_CONTENT } from "../../data/hubContent";
 import { PHOTOS as P } from "../../data/photos";
-import { Photo } from "../ui/Photo";
 import { JsonLd } from "../seo/JsonLd";
 import { SafarisFilterGrid } from "./SafarisFilterGrid";
 
@@ -55,6 +54,14 @@ export function SafarisHubView({ country = null }) {
   const pagePath = country ? `/safaris/${country}` : "/safaris";
   const breadcrumb = breadcrumbLd(crumbs, pagePath);
   const season = getCurrentSeason();
+  const fromPrice = (list) => Math.min(...list.map((x) => x.price[season]));
+  const ledger = [
+    { key: "all", label: "All safaris", to: "/safaris", list: safariPackages },
+    { key: "kenya", label: "Kenya", to: "/safaris/kenya", list: getSafarisByCountry("kenya") },
+    { key: "tanzania", label: "Tanzania", to: "/safaris/tanzania", list: getSafarisByCountry("tanzania") },
+    { key: "combined", label: "Kenya & Tanzania", to: "/safaris/combined", list: getSafarisByCountry("combined") },
+    { key: "half-day", label: "Nairobi half-day tour", to: "/safari/half-day-nairobi-tour", list: safariPackages.filter((x) => x.slug === "half-day-nairobi-tour") },
+  ].map((r) => ({ ...r, count: r.list.length, from: fromPrice(r.list) }));
 
   const pageTitle =
     country === "kenya"
@@ -92,60 +99,57 @@ export function SafarisHubView({ country = null }) {
     <>
       <JsonLd id="page-jsonld" data={ld} />
 
-      {/* Hero */}
-      <section className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden text-center bg-midnight-black">
-        <Photo
-          src={heroPhoto.src}
-          alt={heroPhoto.alt}
-          focus={heroPhoto.focus}
-          fill
-          priority
-          className="absolute inset-0 w-full h-full"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/70 via-transparent to-midnight-black/25"></div>
-        <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12 w-full flex flex-col items-center justify-center">
-          <span className="text-xs uppercase tracking-[0.4em] text-sunrise-yellow font-body font-bold mb-3 block drop-shadow-sm">
-            {country
-              ? country === "combined"
-                ? "Cross-Border"
-                : country.charAt(0).toUpperCase() + country.slice(1)
-              : "East Africa"}
-          </span>
-          <h1 className="text-4xl md:text-6xl font-headline font-bold text-sand-cream tracking-[-0.02em] drop-shadow-md">
-            {pageTitle}
-          </h1>
-          <p className="text-sand-cream/95 font-body mt-3 max-w-xl drop-shadow-sm">
-            {pageDesc}
-          </p>
-          <Breadcrumbs crumbs={crumbs} tone="light" className="mt-6" />
+      {/* Ledger hero: prices written plainly in the margin. */}
+      <section className="bg-sand-cream pt-32 md:pt-40 pb-14 md:pb-20" aria-labelledby="hub-title">
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
+          <div className="lg:col-span-6">
+            <Breadcrumbs crumbs={crumbs} className="mb-8" />
+            <span className="text-xs uppercase tracking-[0.35em] text-sunset-orange font-body font-bold mb-4 block">
+              {country
+                ? country === "combined"
+                  ? "Cross-Border"
+                  : country.charAt(0).toUpperCase() + country.slice(1)
+                : "East Africa"}{" "}
+              · {baseSafaris.length} package{baseSafaris.length === 1 ? "" : "s"}
+            </span>
+            <h1 id="hub-title" className="text-4xl md:text-6xl font-headline font-bold text-safari-brown tracking-[-0.02em] leading-[1.02]">
+              {pageTitle}
+            </h1>
+            <p className="text-safari-brown/80 font-body mt-5 max-w-xl leading-relaxed">{pageDesc}</p>
+          </div>
+
+          <div className="lg:col-span-6">
+            <p className="font-label text-[11px] font-bold uppercase tracking-[0.25em] text-safari-brown/80 mb-3">
+              Price ledger · per person · {season === "high" ? "high" : "low"} season
+            </p>
+            <ul className="border-t border-safari-brown/20">
+              {ledger.map((row) => {
+                const current = (row.key === "all" && !country) || row.key === country;
+                return (
+                  <li key={row.key} className="border-b border-safari-brown/20">
+                    <Link
+                      href={row.to}
+                      aria-current={current ? "page" : undefined}
+                      className={`group grid grid-cols-[1fr_auto_auto] items-baseline gap-4 py-4 transition-colors hover:text-sunset-orange ${
+                        current ? "text-sunset-orange" : "text-midnight-black"
+                      }`}
+                    >
+                      <span className="font-headline font-bold text-xl md:text-2xl">{row.label}</span>
+                      <span className="text-xs text-safari-brown/80 tabular-nums">
+                        {row.count} trip{row.count === 1 ? "" : "s"}
+                      </span>
+                      <span className="font-headline font-bold text-xl md:text-2xl tabular-nums text-right min-w-[6.5rem]">
+                        <span className="text-xs font-body font-semibold text-safari-brown/80 mr-1">from</span>${row.from.toLocaleString()}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* Country Tabs */}
-      <section className="bg-sand-cream border-b border-savannah-gold/25 sticky top-[64px] lg:top-[72px] z-30 editorial-shadow">
-        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 flex items-center gap-2 overflow-x-auto py-3">
-          {[
-            { label: "All Safaris", to: "/safaris" },
-            { label: "Kenya", to: "/safaris/kenya" },
-            { label: "Tanzania", to: "/safaris/tanzania" },
-            { label: "Kenya & Tanzania", to: "/safaris/combined" },
-            { label: "Nairobi Half-Day Tour", to: "/safari/half-day-nairobi-tour" },
-          ].map((tab) => (
-            <Link
-              key={tab.to}
-              href={tab.to}
-              className={`px-5 py-2.5 rounded-full text-sm font-body whitespace-nowrap transition-all ${
-                (tab.to === "/safaris" && !country) ||
-                tab.to === `/safaris/${country}`
-                  ? "bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black font-bold shadow-md"
-                  : "text-safari-brown font-medium hover:bg-savannah-gold/15 hover:text-sunset-orange border border-transparent hover:border-savannah-gold/40"
-              }`}
-            >
-              {tab.label}
-            </Link>
-          ))}
-        </div>
-      </section>
 
       {/* Unique Collection Editorial Guide */}
       <section className="bg-sand-cream border-b border-savannah-gold/20">

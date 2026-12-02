@@ -11,13 +11,15 @@ import {
   webPageLd,
 } from "../../lib/seo";
 import { destinations } from "../../data/destinations";
-import { PHOTOS as P } from "../../data/photos";
+import { PHOTOS as P, PARK_PORTRAITS } from "../../data/photos";
 import { Photo } from "../../components/ui/Photo";
 import { JsonLd } from "../../components/seo/JsonLd";
 import { Section, AnimatedSection, StaggerContainer, Breadcrumbs, FaqSection } from "../../components/ui";
+import { ParkIndex } from "../../components/destinations/ParkIndex";
 
 const heroImg = P.lionVehicle.src;
 const bannerImg = P.vanSunrise.src;
+
 
 const title = "Safari Destinations in Kenya & Tanzania";
 const description =
@@ -97,36 +99,43 @@ export default function DestinationsHubPage() {
     <>
       <JsonLd id="page-jsonld" data={ld} />
 
-      {/* Hero */}
-      <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden text-center bg-midnight-black">
-        <Photo src={heroImg} fill priority className="absolute inset-0 w-full h-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/75 via-midnight-black/20 to-midnight-black/25"></div>
-        <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12 w-full flex flex-col items-center justify-center">
-          <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.4em] text-sunrise-yellow font-body font-bold mb-4 px-4 py-1.5 rounded-full bg-safari-brown/75 border border-savannah-gold/40 backdrop-blur-sm">
-            <Compass size={14} className="text-savannah-gold" /> East Africa
-          </span>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-bold text-sand-cream tracking-[-0.02em]">
-            Safari Destinations in Kenya &amp; Tanzania
-          </h1>
-          <p className="text-sand-cream/85 font-body text-base md:text-lg mt-4 max-w-2xl leading-relaxed">
-            From Kenya&apos;s sweeping golden savannahs to Tanzania&apos;s ancient
-            volcanic craters — explore the untamed landscapes that make East Africa.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/safaris"
-              className="btn-explore bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black font-body font-bold rounded-full px-8 py-3.5 shadow-lg hover:brightness-105 transition-all inline-flex items-center gap-2"
-            >
-              Explore Trips <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/contact"
-              className="btn-plan border-2 border-savannah-gold text-sand-cream hover:bg-savannah-gold/15 font-body font-semibold rounded-full px-8 py-3.5 transition-all inline-flex items-center gap-2"
-            >
-              Plan Your Adventure
-            </Link>
+      {/* Index-as-hero: the journal's table of contents. */}
+      <section className="field-map bg-sand-cream pt-32 md:pt-40 pb-20 md:pb-28" aria-labelledby="destinations-title">
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+          <Breadcrumbs crumbs={crumbs} className="mb-8" />
+          <div className="grid lg:grid-cols-12 gap-6 items-end mb-12 md:mb-16">
+            <div className="lg:col-span-8">
+              <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.35em] text-sunset-orange font-body font-bold mb-4">
+                <Compass size={14} aria-hidden="true" /> {destinations.length} parks · 2 countries
+              </span>
+              <h1 id="destinations-title" className="text-4xl md:text-6xl lg:text-7xl font-headline font-bold text-safari-brown tracking-[-0.02em] leading-[1.02]">
+                Safari Destinations in Kenya &amp; Tanzania
+              </h1>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="text-safari-brown/80 font-body leading-relaxed">
+                Every park on our routes, with the months we rate best. Pick
+                one to see what lives there and which safaris go.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/safaris" className="btn-explore inline-flex items-center gap-2 rounded-full px-6 py-3">
+                  Explore Trips <ArrowRight size={16} />
+                </Link>
+                <Link href="/contact" className="btn-plan inline-flex items-center gap-2 rounded-full px-6 py-3 text-midnight-black">
+                  Plan Your Adventure
+                </Link>
+              </div>
+            </div>
           </div>
-          <Breadcrumbs crumbs={crumbs} tone="light" className="mt-6" />
+          <ParkIndex
+            parks={destinations.map((d) => ({
+              slug: d.slug,
+              name: d.name,
+              country: d.country,
+              bestTime: d.bestTime,
+              image: (PARK_PORTRAITS[d.slug] || { src: d.image }).src,
+            }))}
+          />
         </div>
       </section>
 

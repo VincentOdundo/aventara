@@ -1,0 +1,223 @@
+{
+  "$comment": "Page DNA — one row per page TYPE, describing what is BUILT. Validate: node <skill>/scripts/page-dna-check.mjs design/page-dna.json. Spine: a field journal from the Nairobi desk.",
+  "threshold": 6,
+  "constants": {
+    "typeFamilies": [
+      "Cinzel (display)",
+      "Inter (text/UI)",
+      "Caveat (script sign-offs)"
+    ],
+    "palette": "DESIGN.md / theme.png — 7 official colours (src/app/globals.css @theme)",
+    "chrome": "retracting header (returns on scroll-up/focus) + sticky bars via --hdr; WhatsApp float; footer with script band + partner logos",
+    "motionSignature": "cubic-bezier(.16,1,.3,1): media 0.9–1.2s, UI 0.3s; CSS-variable scroll effects, no smooth-scroll lib, no pin > 1.7vh; every effect has reduced-motion + no-JS path"
+  },
+  "navOrder": [
+    "/",
+    "/safaris",
+    "/safari/[slug]",
+    "/destinations",
+    "/destinations/[slug]",
+    "/kenya",
+    "/about",
+    "/gallery",
+    "/contact",
+    "/404"
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "name": "Home",
+      "purpose": "Prove it's real, then route to a priced trip in two clicks",
+      "dna": {
+        "layout": "bento",
+        "hero": "bento-rotating-field-stills-with-fact-tiles",
+        "scroll": "native-reveals",
+        "signature": "expanding-tall-field-panels-with-price",
+        "entrance": "rows-stagger-in",
+        "colorMode": "light",
+        "typeVoice": "editorial-serif-caps",
+        "media": "stills",
+        "texture": "none",
+        "density": "balanced",
+        "cursor": "default",
+        "transition": "none"
+      }
+    },
+    {
+      "route": "/safaris",
+      "name": "Safaris hub (+ /safaris/[country])",
+      "purpose": "Compare every package and price fast",
+      "template": true,
+      "dna": {
+        "layout": "index-list",
+        "hero": "price-ledger-index",
+        "scroll": "native-reveals",
+        "signature": "price-ledger-rows-per-collection",
+        "entrance": "fade-up",
+        "colorMode": "light-paper",
+        "typeVoice": "swiss-grotesk-tabular",
+        "media": "previews-on-hover",
+        "texture": "none",
+        "density": "dense",
+        "cursor": "default",
+        "transition": "none"
+      }
+    },
+    {
+      "route": "/safari/[slug]",
+      "name": "Safari detail",
+      "purpose": "Sell one itinerary: days, price, booking",
+      "template": true,
+      "dna": {
+        "layout": "split-sticky",
+        "hero": "full-bleed-cover-with-sticky-section-tabs",
+        "scroll": "sticky-stack",
+        "signature": "route-trace-fills-the-itinerary-margin",
+        "entrance": "line-draw",
+        "colorMode": "dark-photographic",
+        "typeVoice": "condensed-display-plus-mono-facts",
+        "media": "stills",
+        "texture": "none",
+        "density": "dense",
+        "cursor": "default",
+        "transition": "none"
+      }
+    },
+    {
+      "route": "/destinations",
+      "name": "Destinations index",
+      "purpose": "Pick a park",
+      "dna": {
+        "layout": "editorial-asymmetric-12col",
+        "hero": "index-as-hero-park-rows",
+        "scroll": "sticky-stack",
+        "signature": "park-rows-swap-the-sticky-preview-frame",
+        "entrance": "rows-stagger-in",
+        "colorMode": "light",
+        "typeVoice": "editorial-serif-caps",
+        "media": "previews-on-hover",
+        "texture": "topo",
+        "density": "balanced",
+        "cursor": "default",
+        "transition": "none"
+      }
+    },
+    {
+      "route": "/destinations/[slug]",
+      "name": "Destination detail",
+      "purpose": "What lives there, when to go, which trips",
+      "template": true,
+      "dna": {
+        "layout": "split-sticky",
+        "hero": "journal-page-split-name-facts-and-pinned-frame",
+        "scroll": "parallax-depth",
+        "signature": "scattered-prints-drift-at-depth",
+        "entrance": "none",
+        "colorMode": "light-paper",
+        "typeVoice": "editorial-serif-caps",
+        "media": "stills",
+        "texture": "topo",
+        "density": "balanced",
+        "cursor": "default",
+        "transition": "none"
+      }
+    },
+    {
+      "route": "/kenya",
+      "name": "Country guide (Kenya, Tanzania)",
+      "purpose": "Long-read planning guide",
+      "template": true,
+      "dna": {
+        "layout": "single-column-long-read",
+        "hero": "sunset-cover-guide-title",
+        "scroll": "scrub-sequence",
+        "signature": "rising-sun-mask-reveals-the-last-light",
+        "entrance": "fade-up",
+        "colorMode": "light",
+        "typeVoice": "editorial-serif-caps",
+        "media": "stills",
+        "texture": "none",
+        "density": "dense",
+        "cursor": "default",
+        "transition": "none"
+      }
+    },
+    {
+      "route": "/about",
+      "name": "About",
+      "purpose": "Trust: who, where, how we work",
+      "dna": {
+        "layout": "editorial-asymmetric-12col",
+        "hero": "serif-statement",
+        "scroll": "scrub-text-and-sticky-stack",
+        "signature": "journal-statement-lights-word-by-word",
+        "entrance": "blur-focus",
+        "colorMode": "light-paper",
+        "typeVoice": "editorial-serif-caps",
+        "media": "stills",
+        "texture": "none",
+        "density": "airy",
+        "cursor": "default",
+        "transition": "none"
+      }
+    },
+    {
+      "route": "/gallery",
+      "name": "Gallery",
+      "purpose": "Proof through photography",
+      "dna": {
+        "layout": "masonry-drift",
+        "hero": "contact-sheet-frames-row",
+        "scroll": "native-reveals",
+        "signature": "balanced-uncropped-masonry-with-numbered-lightbox",
+        "entrance": "none",
+        "colorMode": "dark",
+        "typeVoice": "editorial-serif-caps",
+        "media": "stills",
+        "texture": "none",
+        "density": "dense",
+        "cursor": "default",
+        "transition": "none"
+      }
+    },
+    {
+      "route": "/contact",
+      "name": "Contact",
+      "purpose": "One obvious next step: WhatsApp",
+      "dna": {
+        "layout": "split-sticky",
+        "hero": "desk-card-split-whatsapp-first",
+        "scroll": "single-screen-plus-form",
+        "signature": "desk-card-with-whatsapp-and-reply-time",
+        "entrance": "scale-clip-reveal",
+        "colorMode": "brand",
+        "typeVoice": "editorial-serif-caps",
+        "media": "stills",
+        "texture": "none",
+        "density": "airy",
+        "cursor": "default",
+        "transition": "none"
+      }
+    },
+    {
+      "route": "/404",
+      "name": "Not found",
+      "purpose": "Recover lost visitors",
+      "utility": true,
+      "dna": {
+        "layout": "split-sticky",
+        "hero": "leopard-looking-away-split",
+        "scroll": "single-screen",
+        "signature": "even-the-leopard-looks-elsewhere",
+        "entrance": "fade-up",
+        "colorMode": "light",
+        "typeVoice": "editorial-serif-caps",
+        "media": "stills",
+        "texture": "none",
+        "density": "airy",
+        "cursor": "default",
+        "transition": "none"
+      }
+    }
+  ]
+}

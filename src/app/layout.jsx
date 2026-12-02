@@ -214,8 +214,14 @@ export default function RootLayout({ children }) {
     >
       <body className="flex flex-col min-h-screen bg-sand-cream text-midnight-black font-body antialiased">
         <JsonLd id="org-jsonld" data={globalOrgGraph()} />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-sunrise-yellow focus:text-midnight-black focus:font-bold focus:px-5 focus:py-3 focus:rounded-full"
+        >
+          Skip to content
+        </a>
         <Navbar />
-        <main className="flex-grow">{children}</main>
+        <main id="main" tabIndex={-1} className="flex-grow focus:outline-none">{children}</main>
         <Footer />
         <WhatsAppFloat />
       </body>

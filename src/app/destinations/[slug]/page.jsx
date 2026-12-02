@@ -20,6 +20,8 @@ import { destinations, getDestinationBySlug } from "../../../data/destinations";
 import { DESTINATION_CONTENT } from "../../../data/destinationContent";
 import { getCurrentSeason } from "../../../data/safaris";
 import { Photo } from "../../../components/ui/Photo";
+import { PARK_PORTRAITS } from "../../../data/photos";
+import { ParkPrints } from "../../../components/destinations/ParkPrints";
 import { JsonLd } from "../../../components/seo/JsonLd";
 import { Section, AnimatedSection, StaggerContainer, Breadcrumbs, FaqSection } from "../../../components/ui";
 
@@ -96,47 +98,69 @@ export default async function DestinationDetailPage({ params }) {
     <>
       <JsonLd id="page-jsonld" data={ld} />
 
-      {/* Hero */}
-      <section className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden bg-midnight-black">
-        <Photo
-          src={dest.image}
-          fill
-          priority
-          className="absolute inset-0 w-full h-full"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/75 via-midnight-black/20 to-midnight-black/25"></div>
-        <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12 w-full">
-          <Breadcrumbs crumbs={crumbs} tone="light" className="mb-5" />
-          <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.35em] text-sunrise-yellow font-body font-bold mb-4 px-4 py-1.5 rounded-full bg-safari-brown/80 border border-savannah-gold/40 backdrop-blur-sm">
-            <MapPin size={14} className="text-savannah-gold" /> {dest.country}
-          </span>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-bold text-sand-cream tracking-[-0.02em] mb-3">
-            {dest.name}
-            {relatedSafaris.length > 0 ? " Safaris" : ""}
-          </h1>
-          <p className="text-sunrise-yellow/90 text-lg md:text-xl italic font-headline max-w-3xl">
-            {dest.tagline}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              href="/safaris"
-              className="btn-explore bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black font-body font-bold rounded-full px-8 py-3.5 shadow-lg hover:brightness-105 transition-all inline-flex items-center gap-2"
-            >
-              Explore Trips <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/destinations"
-              className="btn-destinations bg-gradient-to-r from-midnight-black via-safari-brown to-midnight-black text-sand-cream border border-savannah-gold/30 font-body font-semibold rounded-full px-8 py-3.5 hover:brightness-110 transition-all inline-flex items-center gap-2"
-            >
-              View Destinations <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/contact"
-              className="btn-plan border-2 border-savannah-gold text-sand-cream hover:bg-savannah-gold/15 font-body font-semibold rounded-full px-8 py-3.5 transition-all inline-flex items-center gap-2"
-            >
-              Plan Your Adventure
-            </Link>
+      {/* Journal-page hero: the park's name and facts on the page, its frame pinned beside them. */}
+      <section className="field-map bg-sand-cream pt-28 md:pt-36 pb-14 md:pb-20" aria-labelledby="park-title">
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div className="lg:col-span-7">
+            <Breadcrumbs crumbs={crumbs} className="mb-8" />
+            <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.35em] text-sunset-orange font-body font-bold mb-4">
+              <MapPin size={14} aria-hidden="true" /> {dest.country}
+            </span>
+            <h1 id="park-title" className="text-5xl md:text-7xl lg:text-8xl font-headline font-bold text-safari-brown tracking-[-0.02em] leading-[0.98]">
+              {dest.name}
+              {relatedSafaris.length > 0 ? " " : null}
+              {relatedSafaris.length > 0 ? <span className="block text-2xl md:text-3xl mt-3 text-sunset-orange tracking-normal">Safaris</span> : null}
+            </h1>
+            <p className="mt-6 text-lg md:text-xl text-safari-brown/85 font-body leading-relaxed max-w-2xl">
+              {dest.tagline}
+            </p>
+
+            <dl className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-safari-brown/20 pt-6 max-w-2xl">
+              <div>
+                <dt className="font-label text-[11px] uppercase tracking-[0.2em] font-bold text-safari-brown/80 mb-1">Best time</dt>
+                <dd className="font-headline font-bold text-lg text-midnight-black leading-snug">{(dest.bestTime || "").split("(")[0].trim()}</dd>
+              </div>
+              <div>
+                <dt className="font-label text-[11px] uppercase tracking-[0.2em] font-bold text-safari-brown/80 mb-1">Our trips here</dt>
+                <dd className="font-headline font-bold text-lg text-midnight-black">
+                  {relatedSafaris.length > 0 ? `${relatedSafaris.length} safari${relatedSafaris.length === 1 ? "" : "s"}` : "Custom routes"}
+                </dd>
+              </div>
+              {relatedSafaris.length > 0 && (
+                <div>
+                  <dt className="font-label text-[11px] uppercase tracking-[0.2em] font-bold text-safari-brown/80 mb-1">From, per person</dt>
+                  <dd className="font-headline font-bold text-lg text-sunset-orange">
+                    ${Math.min(...relatedSafaris.map((x) => x.price[season])).toLocaleString()}
+                  </dd>
+                </div>
+              )}
+            </dl>
+
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Link
+                href={relatedSafaris.length > 0 ? "#park-safaris" : "/safaris"}
+                className="btn-explore inline-flex items-center gap-2 rounded-full px-7 py-3"
+              >
+                {relatedSafaris.length > 0 ? `See the ${dest.name} safaris` : "Explore Trips"} <ArrowRight size={16} />
+              </Link>
+              <Link href="/contact" className="btn-plan inline-flex items-center gap-2 rounded-full px-7 py-3 text-midnight-black">
+                Plan Your Adventure
+              </Link>
+            </div>
           </div>
+
+          <figure className="order-first lg:order-none lg:col-span-5 relative aspect-[4/3] lg:aspect-[4/5] lg:max-h-[80svh] w-full rounded-[2rem] overflow-hidden bg-safari-brown lg:rotate-[0.6deg]">
+            <Photo
+              src={(PARK_PORTRAITS[dest.slug] || { src: dest.image }).src}
+              fill
+              priority
+              sizes="(max-width: 1024px) 92vw, 40vw"
+              className="w-full h-full"
+            />
+            <figcaption className="absolute left-5 bottom-5 text-[11px] uppercase tracking-[0.2em] font-bold text-sand-cream bg-midnight-black/55 backdrop-blur-sm px-3 py-1.5 rounded-full">
+              {dest.name} · field frame
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -237,21 +261,7 @@ export default async function DestinationDetailPage({ params }) {
                 <h2 className="text-2xl font-headline font-bold text-safari-brown mb-6">
                   Scenes from {dest.name}
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  {dest.gallery.map((img, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-xl overflow-hidden h-48 relative"
-                    >
-                      <Photo
-                        src={img}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 250px"
-                        className="w-full h-full hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  ))}
-                </div>
+                <ParkPrints images={dest.gallery} name={dest.name} />
               </AnimatedSection>
             )}
 
@@ -264,7 +274,7 @@ export default async function DestinationDetailPage({ params }) {
 
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <div className="sticky top-[80px] bg-surface-container-low/85 rounded-2xl p-7 divide-y divide-safari-brown/12">
+            <div className="sticky under-header-16 bg-surface-container-low/85 rounded-2xl p-7 divide-y divide-safari-brown/12">
               <div className="pb-6">
                 <h2 className="font-headline font-bold text-lg text-safari-brown mb-4">
                   Quick Facts
@@ -307,7 +317,7 @@ export default async function DestinationDetailPage({ params }) {
               </div>
 
               {relatedSafaris.length > 0 ? (
-                <div className="pt-6">
+                <div id="park-safaris" className="pt-6 scroll-mt-28">
                   <h2 className="font-headline font-bold text-lg text-safari-brown mb-4">
                     Safaris visiting {dest.name}
                   </h2>

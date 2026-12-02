@@ -1,0 +1,31 @@
+{
+  "$comment": "Run: node <skill>/scripts/hf-batch.mjs design/asset-plan.json (dry run) → --cost → --run --budget N. Atmosphere-only: animals and people are never animated (that would fabricate wildlife footage on a site that promises 'this is what you'll see'). Textures come from textures.mjs (free), not generation.",
+  "project": "Cima Brava Adventures Safaris",
+  "styleLock": "Keep the source photograph exactly: same framing, same colours (warm sunset orange #C2410C, savannah gold #F59E0B, deep brown #2A1500 shadows), same objects in the same places; natural phone-camera look, no added objects, no stylisation",
+  "negative": "no text, no letters, no logos, no watermarks, no new animals, no people, no camera shake, no zoom, no cuts",
+  "outDir": "public/media",
+  "assets": [
+    {
+      "id": "home-hero-sunset-loop",
+      "purpose": "Ambient loop for the home hero slideshow slot (replaces the still van-sunset frame; still stays as poster/LCP)",
+      "page": "/",
+      "model": "seedance_2_5",
+      "prompt": "Locked-off tripod shot. Clouds drift very slowly from left to right across the sunset sky, the sun glows and shimmers gently on the horizon, the acacia tree's finest twigs barely sway. The safari vehicle stays completely still. Seamless calm loop, constant slow speed.",
+      "params": { "mode": "omni_reference", "duration": 6, "resolution": "720p", "aspect_ratio": "9:16" },
+      "inputs": { "start-image": "src/assets/field/van-sunset.jpg" },
+      "out": "home/sunset-loop.mp4",
+      "post": ["loop"]
+    },
+    {
+      "id": "kenya-hero-sunset-loop",
+      "purpose": "Ambient full-bleed loop behind the Kenya guide hero (still stays as poster/LCP; mobile keeps the still)",
+      "page": "/kenya",
+      "model": "seedance_2_5",
+      "prompt": "Locked-off wide shot. The orange sky slowly breathes, thin clouds drift right, faint heat shimmer above the horizon; the acacia silhouette stays still. Seamless calm loop, constant slow speed.",
+      "params": { "mode": "omni_reference", "duration": 6, "resolution": "1080p", "aspect_ratio": "16:9" },
+      "inputs": { "start-image": "src/assets/nairobi/sunset-exotic.jpeg" },
+      "out": "kenya/sunset-loop.mp4",
+      "post": ["loop"]
+    }
+  ]
+}
