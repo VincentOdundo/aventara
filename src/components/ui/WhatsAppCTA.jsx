@@ -10,7 +10,7 @@ export function WhatsAppFloat() {
       href={generateInquiry()}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-40 w-14 h-14 bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black rounded-full flex items-center justify-center whatsapp-float hover:scale-110 transition-transform duration-300 editorial-shadow border-2 border-safari-brown"
+      className="fixed bottom-6 right-6 z-40 w-14 h-14 bg-sunrise-yellow text-midnight-black rounded-full flex items-center justify-center whatsapp-float hover:scale-110 transition-transform duration-300"
       aria-label="Chat on WhatsApp"
     >
       <WhatsAppIcon size={28} className="text-midnight-black" />
@@ -47,7 +47,7 @@ export function WhatsAppBookButton({
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-3 btn-explore bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black font-bold rounded-full hover:brightness-105 transition-all duration-300 active:scale-95 ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-3 btn-explore bg-sunrise-yellow text-midnight-black font-bold rounded-full  transition-all duration-300 active:scale-95 ${sizes[size]} ${className}`}
     >
       <WhatsAppIcon size={20} className="text-midnight-black" />
       {children || "Book via WhatsApp"}

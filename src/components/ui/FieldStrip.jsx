@@ -88,7 +88,7 @@ export function FieldStrip({ frames, label = "Field photographs", tone = "dark",
             className="snap-start shrink-0 w-[68vw] sm:w-[40vw] md:w-[30vw] lg:w-[22vw] xl:w-[19rem]"
           >
             <figure className="group">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-safari-brown">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-sm bg-safari-brown">
                 <Photo
                   src={photo.src}
                   fill
@@ -98,13 +98,6 @@ export function FieldStrip({ frames, label = "Field photographs", tone = "dark",
                 />
               </div>
               <figcaption className="mt-3 flex items-baseline gap-3">
-                <span
-                  className={`font-label text-[11px] font-bold tabular-nums tracking-[0.2em] ${
-                    dark ? "text-sunrise-yellow" : "text-sunset-orange"
-                  }`}
-                >
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
                 <span className={`text-sm leading-snug ${dark ? "text-sand-cream/85" : "text-safari-brown/85"}`}>
                   {caption}
                   {place && (

@@ -45,6 +45,10 @@ import { TripAdvisorCard } from "../../../components/ui/TripAdvisorCard";
 import { AnimatedSection, Breadcrumbs, FaqSection } from "../../../components/ui";
 import { JsonLd } from "../../../components/seo/JsonLd";
 import { SafariBookingCard } from "../../../components/safari/SafariBookingCard";
+import { PageHero } from "../../../components/ui/PageHero";
+import { SectionHead } from "../../../components/ui/SectionHead";
+import { SafariMap } from "../../../components/map/SafariMap";
+import { routeFor } from "../../../data/geo";
 
 export const dynamicParams = false;
 
@@ -92,6 +96,12 @@ export default async function SafariDetailPage({ params }) {
       ? "As listed"
       : "Full Board";
   const parks = destinationsForSafari(safari);
+  const route = routeFor(safari);
+  const mapRoute = route && { id: safari.slug, title: safari.title, stops: route.stops };
+  const routeLine = route
+    ? route.stops.filter((st, i, a) => i === 0 || st.slug !== "hub-return").map((st) => st.name).join(" → ") +
+      (route.stops.at(-1).slug === "hub-return" ? ` → ${route.hub}` : "")
+    : null;
   const related = similarSafaris(safari);
 
   const ld = graph(
@@ -112,38 +122,44 @@ export default async function SafariDetailPage({ params }) {
     <>
       <JsonLd id="page-jsonld" data={ld} />
 
-      {/* Hero Banner */}
-      <section className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden bg-midnight-black">
-        <Photo
-          src={safari.image}
-          fill
-          priority
-          className="absolute inset-0 w-full h-full"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/70 via-transparent to-midnight-black/25"></div>
-        <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12 w-full">
-          <Breadcrumbs crumbs={crumbs} tone="light" className="mb-5" />
-          <div className="flex items-center gap-3 mb-4">
-            <span className="bg-safari-brown/90 text-sand-cream border border-savannah-gold/40 px-4 py-1.5 rounded-full text-xs font-body font-bold capitalize">
-              {safari.country === "combined" ? "Kenya & Tanzania" : safari.country}
-            </span>
-            <span className="bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black px-4 py-1.5 rounded-full text-xs font-body font-bold shadow-md">
-              {durationLabel}
-            </span>
+      <PageHero
+        id="safari-title"
+        photo={{ src: safari.image }}
+        top={<Breadcrumbs crumbs={crumbs} tone="light" />}
+        eyebrow={`${safari.country === "combined" ? "Kenya & Tanzania" : safari.country === "nairobi" ? "Nairobi" : safari.country[0].toUpperCase() + safari.country.slice(1)} · ${durationLabel}`}
+        title={safari.title}
+        ledger={[
+          { label: "From", value: usd(safari.price[season]), note: "/person" },
+          { label: "Group", value: maxGroupLabel },
+          { label: "Meals", value: mealsLabel },
+        ]}
+        lead={safari.subtitle}
+        actions={
+          <>
+            <a href="#booking" className="btn-explore px-6 py-3 text-sm">Check dates &amp; book</a>
+            {route && <a href="#route" className="btn-plan px-6 py-3 text-sm text-sand-cream">See the route</a>}
+          </>
+        }
+      />
+
+      {route && (
+        <section id="route" className="bg-midnight-black text-sand-cream py-20 md:py-28 pat pat-topo-dark scroll-mt-24" aria-labelledby="route-title">
+          <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+            <SectionHead label="The route" title={`From ${route.hub}`} tone="dark" id="route-title">
+              <p className="hz-num text-sand-cream/85">{routeLine}</p>
+              <p className="mt-3 text-sm text-sand-cream/60">
+                {[...new Set(safari.destinations)].length} {[...new Set(safari.destinations)].length === 1 ? "park" : "parks"} · {durationLabel.toLowerCase()} · road transfers in a pop-top 4x4
+              </p>
+            </SectionHead>
+            <SafariMap routes={[mapRoute]} chooser={false} aspect="aspect-[4/5] md:aspect-[21/9]" />
           </div>
-          <h1 className="text-4xl md:text-6xl font-headline font-bold text-sand-cream tracking-[-0.02em] mb-2 drop-shadow-md">
-            {safari.title}
-          </h1>
-          <p className="text-sand-cream/95 font-body text-lg max-w-xl drop-shadow-sm">
-            {safari.subtitle}
-          </p>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Sticky Nav Bar */}
-      <section className="bg-sand-cream sticky under-header z-30 border-b border-safari-brown/12">
+      <nav aria-label="On this page" className="bg-sand-cream/90 backdrop-blur-md sticky under-header z-30 border-b border-[var(--line)]">
         <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 flex items-center gap-8 overflow-x-auto py-3 text-sm font-body">
-          <a href="#overview" className="font-bold text-sunset-orange whitespace-nowrap">
+          <a href="#overview" className="font-semibold text-midnight-black whitespace-nowrap">
             Overview
           </a>
           <a href="#itinerary" className="font-medium text-safari-brown hover:text-sunset-orange transition-colors whitespace-nowrap">
@@ -162,66 +178,17 @@ export default async function SafariDetailPage({ params }) {
             Questions
           </a>
         </div>
-      </section>
+      </nav>
 
       <div className="bg-sand-cream">
-        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 py-16 md:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-20">
             {/* Main Content */}
             <div className="lg:col-span-2">
               <AnimatedSection id="overview" className="mb-14 scroll-mt-[120px]">
-                <h2 className="text-3xl font-headline font-bold text-safari-brown mb-6">
-                  Why Choose This Route
-                </h2>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 border-y border-safari-brown/15 py-5 mb-8">
-                  <div className="flex items-center gap-3">
-                    <Calendar size={20} className="text-sunset-orange shrink-0" />
-                    <div>
-                      <p className="text-[11px] font-body text-safari-brown/70 font-bold uppercase tracking-wider">
-                        Duration
-                      </p>
-                      <p className="font-headline font-bold text-lg text-safari-brown">
-                        {durationLabel}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <MapPin size={20} className="text-sunset-orange shrink-0" />
-                    <div>
-                      <p className="text-[11px] font-body text-safari-brown/70 font-bold uppercase tracking-wider">
-                        Parks
-                      </p>
-                      <p className="font-headline font-bold text-lg text-safari-brown">
-                        {[...new Set(safari.destinations)].length}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Utensils size={20} className="text-sunset-orange shrink-0" />
-                    <div>
-                      <p className="text-[11px] font-body text-safari-brown/70 font-bold uppercase tracking-wider">
-                        Meals
-                      </p>
-                      <p className="font-headline font-bold text-lg text-safari-brown">
-                        {mealsLabel}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Users size={20} className="text-sunset-orange shrink-0" />
-                    <div>
-                      <p className="text-[11px] font-body text-safari-brown/70 font-bold uppercase tracking-wider">
-                        Group
-                      </p>
-                      <p className="font-headline font-bold text-lg text-safari-brown">
-                        {maxGroupLabel}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
+                <h2 className="hz-display text-4xl md:text-5xl mb-8">Why this route</h2>
                 {editorial?.overviewParagraphs && (
-                  <div className="space-y-4 mb-8 text-safari-brown/90 font-body text-[15px] leading-relaxed">
+                  <div className="space-y-5 mb-10 text-safari-brown/90 text-lg leading-relaxed max-w-3xl">
                     {editorial.overviewParagraphs.map((para, i) => (
                       <p key={i} data-speakable={i === 0 ? "true" : undefined}>
                         {para}
@@ -236,7 +203,7 @@ export default async function SafariDetailPage({ params }) {
                     <p className="text-xs text-safari-brown/85 flex flex-wrap items-center gap-x-2 gap-y-1">
                       {parks.length > 0 && (
                         <>
-                          <span className="font-bold uppercase tracking-wider text-sunset-orange">
+                          <span className="hz-eyebrow text-sunset-orange">
                             Park guides:
                           </span>
                           {parks.map((park, idx) => (
@@ -254,7 +221,7 @@ export default async function SafariDetailPage({ params }) {
                       )}
                       {related.length > 0 && (
                         <>
-                          <span className="font-bold uppercase tracking-wider text-sunset-orange ml-1">
+                          <span className="hz-eyebrow text-sunset-orange ml-1">
                             Compare routes:
                           </span>
                           {related.map((other, idx) => (
@@ -289,11 +256,9 @@ export default async function SafariDetailPage({ params }) {
               {/* Always-Visible Seasonal Pricing Table */}
               <div
                 id="seasonal-rates"
-                className="mb-14 scroll-mt-[120px] bg-surface-container-low/80 rounded-xl p-6 md:p-8"
+                className="mb-16 scroll-mt-[120px] border-t border-[var(--line)] pt-10"
               >
-                <h2 className="text-2xl font-headline font-bold text-safari-brown mb-2">
-                  Per-Person Rates by Season (USD)
-                </h2>
+                <h2 className="hz-display text-3xl md:text-4xl mb-3">Rates by season</h2>
                 <p className="text-sm font-body text-safari-brown/80 mb-5">
                   All rates below are per person in US dollars for {safari.title}.
                   Multi-day sharing rates apply when two or more travellers share a
@@ -302,7 +267,7 @@ export default async function SafariDetailPage({ params }) {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-sm font-body">
                     <thead>
-                      <tr className="border-b border-safari-brown/15 text-xs uppercase tracking-wider text-safari-brown/80">
+                      <tr className="border-b border-[var(--line)] text-xs uppercase tracking-wider text-safari-brown/80">
                         <th className="py-3 pr-4 font-bold">Season</th>
                         <th className="py-3 pr-4 font-bold">Travel Dates</th>
                         <th className="py-3 pr-4 font-bold">2+ Sharing (per person)</th>
@@ -313,7 +278,7 @@ export default async function SafariDetailPage({ params }) {
                       <tr>
                         <td className="py-3 pr-4 font-bold">Low Season</td>
                         <td className="py-3 pr-4">{SEASONS.low.dates}</td>
-                        <td className="py-3 pr-4 font-bold text-sunset-orange">
+                        <td className="py-3 pr-4 font-bold text-sunset-orange hz-num text-lg">
                           {usd(safari.price.low)}
                         </td>
                         <td className="py-3 font-semibold">
@@ -325,7 +290,7 @@ export default async function SafariDetailPage({ params }) {
                       <tr>
                         <td className="py-3 pr-4 font-bold">High Season</td>
                         <td className="py-3 pr-4">{SEASONS.high.dates}</td>
-                        <td className="py-3 pr-4 font-bold text-sunset-orange">
+                        <td className="py-3 pr-4 font-bold text-sunset-orange hz-num text-lg">
                           {usd(safari.price.high)}
                         </td>
                         <td className="py-3 font-semibold">
@@ -344,11 +309,9 @@ export default async function SafariDetailPage({ params }) {
                 id="itinerary"
                 className="mb-14 scroll-mt-[120px] md:scroll-mt-[136px] lg:scroll-mt-[150px]"
               >
-                <h2 className="text-3xl font-headline font-bold text-safari-brown mb-8">
-                  Day-by-Day Itinerary
-                </h2>
+                <h2 className="hz-display text-4xl md:text-5xl mb-10">Day by day</h2>
                 <RouteTrace>
-                <div className="border-t border-safari-brown/15 divide-y divide-safari-brown/15">
+                <div className="border-t border-[var(--line)] divide-y divide-[var(--line)]">
                   {safari.itinerary.map((day, idx) => (
                     <details
                       key={day.day}
@@ -361,11 +324,9 @@ export default async function SafariDetailPage({ params }) {
                       >
                         <span className="route-dot" aria-hidden="true" />
                         <div className="flex items-center gap-5">
-                          <span className="text-2xl md:text-3xl font-headline font-bold text-sunset-orange w-12 shrink-0">
-                            {String(day.day).padStart(2, "0")}
-                          </span>
+                          <span className="hz-eyebrow text-sunset-orange w-14 shrink-0">Day {day.day}</span>
                           <div>
-                            <h3 className="text-lg font-headline font-bold text-safari-brown group-hover:text-sunset-orange transition-colors">
+                            <h3 className="text-xl font-headline font-semibold text-midnight-black group-hover:text-sunset-orange transition-colors">
                               {day.title}
                             </h3>
                             <p className="text-xs font-body text-sunset-orange font-semibold mt-0.5 flex items-center gap-1.5">
@@ -380,7 +341,7 @@ export default async function SafariDetailPage({ params }) {
                       </summary>
                       <div className="pb-6 flex flex-col md:flex-row gap-6">
                         {day.image && (
-                          <div className="md:w-1/3 shrink-0 rounded-xl overflow-hidden h-48 relative">
+                          <div className="md:w-1/3 shrink-0 rounded-sm overflow-hidden aspect-[4/3] relative">
                             <Photo
                               src={day.image}
                               fill
@@ -415,10 +376,8 @@ export default async function SafariDetailPage({ params }) {
 
               {/* Route & Practical Logistics */}
               {editorial?.logistics && (
-                <div className="mb-14 border-t border-safari-brown/15 pt-10">
-                  <h2 className="text-2xl font-headline font-bold text-safari-brown mb-5">
-                    Route Logistics, Vehicle &amp; Packing Notes
-                  </h2>
+                <div className="mb-14 border-t border-[var(--line)] pt-10">
+                  <h2 className="hz-display text-3xl md:text-4xl mb-8">On the road</h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm font-body text-safari-brown/85">
                     <div className="flex items-start gap-3">
                       <Clock size={18} className="text-sunset-orange mt-0.5 shrink-0" />
@@ -465,9 +424,7 @@ export default async function SafariDetailPage({ params }) {
                 id="included"
                 className="scroll-mt-[120px] md:scroll-mt-[136px] lg:scroll-mt-[150px]"
               >
-                <h2 className="text-3xl font-headline font-bold text-safari-brown mb-8">
-                  What&apos;s Included
-                </h2>
+                <h2 className="hz-display text-4xl md:text-5xl mb-10">What&apos;s included</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                   <div className="border-t-2 border-safari-brown/20 pt-5">
                     <h3 className="font-headline font-bold text-lg mb-4 text-safari-brown">
@@ -498,7 +455,7 @@ export default async function SafariDetailPage({ params }) {
                 </div>
 
                 {safari.optionalActivities && safari.optionalActivities.length > 0 && (
-                  <div className="mt-10 border-t border-safari-brown/15 pt-8">
+                  <div className="mt-10 border-t border-[var(--line)] pt-8">
                     <h3 className="font-headline font-bold text-lg mb-4 text-safari-brown">
                       Optional Add-On Experiences
                     </h3>
@@ -506,7 +463,7 @@ export default async function SafariDetailPage({ params }) {
                       {safari.optionalActivities.map((act, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center justify-between gap-4 px-4 py-3 rounded-lg bg-surface-container-low/75 text-sm font-body"
+                          className="flex items-center justify-between gap-4 py-3 border-b border-[var(--line)] text-sm"
                         >
                           <span className="font-medium text-safari-brown">{act.name}</span>
                           <span className="font-bold text-sunset-orange shrink-0">
@@ -528,7 +485,7 @@ export default async function SafariDetailPage({ params }) {
               {/* Park guides and similar trips */}
               <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-10">
                 {parks.length > 0 && (
-                  <div className="border-t border-safari-brown/15 pt-6">
+                  <div className="border-t border-[var(--line)] pt-6">
                     <h2 className="font-headline font-bold text-lg mb-4 text-safari-brown">
                       Parks on this safari
                     </h2>
@@ -548,7 +505,7 @@ export default async function SafariDetailPage({ params }) {
                   </div>
                 )}
                 {related.length > 0 && (
-                  <div className="border-t border-safari-brown/15 pt-6">
+                  <div className="border-t border-[var(--line)] pt-6">
                     <h2 className="font-headline font-bold text-lg mb-4 text-safari-brown">
                       Related itineraries
                     </h2>

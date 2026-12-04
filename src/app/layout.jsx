@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Cinzel, Inter, Montserrat, Caveat } from "next/font/google";
+import { Cinzel, Inter, Caveat } from "next/font/google";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import { WhatsAppFloat } from "../components/ui/WhatsAppCTA";
@@ -19,13 +19,6 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-inter",
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -210,10 +203,23 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${cinzel.variable} ${inter.variable} ${montserrat.variable} ${caveat.variable}`}
+      className={`${cinzel.variable} ${inter.variable} ${caveat.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* First visit per session sees the sunrise intro; later pages skip it before first paint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{var d=document.documentElement;if(sessionStorage.getItem('hz-seen'))d.classList.add('hz-seen');else sessionStorage.setItem('hz-seen','1')}catch(e){document.documentElement.classList.add('hz-seen')}",
+          }}
+        />
+      </head>
       <body className="flex flex-col min-h-screen bg-sand-cream text-midnight-black font-body antialiased">
         <JsonLd id="org-jsonld" data={globalOrgGraph()} />
+        <div className="hz-intro" aria-hidden="true">
+          <div className="hz-intro__line" />
+          <div className="hz-intro__sun" />
+        </div>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-sunrise-yellow focus:text-midnight-black focus:font-bold focus:px-5 focus:py-3 focus:rounded-full"

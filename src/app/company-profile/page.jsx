@@ -319,7 +319,7 @@ function RateCollection({ title: colTitle, note, packages, season }) {
               {seasonKeys.map((s) => (
                 <div
                   key={s}
-                  className={`rounded-xl px-3.5 py-2.5 border ${
+                  className={`rounded-md px-3.5 py-2.5 border ${
                     s === season
                       ? "border-savannah-gold bg-savannah-gold/12"
                       : "border-safari-brown/15"
@@ -374,7 +374,7 @@ export default function CompanyProfilePage() {
       <JsonLd id="page-jsonld" data={ld} />
 
       {/* Cover */}
-      <section className="relative isolate overflow-hidden bg-midnight-black text-sand-cream min-h-[min(100svh,980px)] print:min-h-0 print:h-[297mm] print:bg-black flex flex-col break-after-page">
+      <section className="relative isolate overflow-hidden bg-midnight-black text-sand-cream min-h-[100svh] lg:h-[100svh] print:min-h-0 print:h-[297mm] print:bg-black flex flex-col break-after-page">
         <div className="absolute inset-0 -z-10 print:relative print:inset-auto print:z-0 print:shrink-0 print:h-[118mm] print:w-full">
           <Image
             src={coverImg}
@@ -388,18 +388,18 @@ export default function CompanyProfilePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-midnight-black/80 via-midnight-black/30 to-transparent print:hidden" />
         </div>
 
-        <div className="flex-1 flex items-center w-full max-w-screen-xl mx-auto px-5 sm:px-8 lg:px-12 print:px-[14mm] pt-28 md:pt-32 print:pt-[9mm] pb-10 print:pb-[6mm]">
+        <div className="flex-1 flex items-center w-full max-w-screen-xl mx-auto px-5 sm:px-8 lg:px-12 print:px-[14mm] pt-28 md:pt-32 lg:pt-24 print:pt-[9mm] pb-10 lg:pb-[3vh] print:pb-[6mm]">
           <div className="max-w-3xl">
             <Breadcrumbs crumbs={crumbs} tone="light" className="mb-5 print:hidden" />
-            <div className="mb-8 inline-block overflow-hidden">
-              <Image src={logo} alt="Cima Brava Adventures" className="h-14 md:h-16 w-auto -mt-[3px]" />
+            <div className="mb-8 lg:mb-[2.5vh] inline-block overflow-hidden">
+              <Image src={logo} alt="Cima Brava Adventures" className="h-14 md:h-16 lg:h-[min(4rem,6vh)] w-auto -mt-[3px]" />
             </div>
             <Eyebrow dark>Company profile · 2026–2027 rates</Eyebrow>
-            <h1 className="mt-5 font-headline font-bold text-[2.5rem] sm:text-6xl lg:text-7xl print:text-[44px] leading-[1.04] text-sand-cream text-balance">
+            <h1 className="mt-5 font-headline font-bold text-[2.5rem] sm:text-6xl lg:text-[clamp(2.5rem,7.5vh,4.5rem)] print:text-[44px] leading-[1.04] text-sand-cream text-balance">
               Kenya &amp; Tanzania safaris, priced in full.
             </h1>
-            <div className="mt-6 inline-block">
-              <p className="font-script text-3xl md:text-4xl text-sunrise-yellow leading-none">
+            <div className="mt-6 lg:mt-[2vh] inline-block">
+              <p className="font-script text-3xl md:text-4xl lg:text-[min(2.25rem,4.4vh)] text-sunrise-yellow leading-none">
                 Wild by Nature. Guided by Heart.
               </p>
               <svg
@@ -416,14 +416,14 @@ export default function CompanyProfilePage() {
                 />
               </svg>
             </div>
-            <p className="mt-7 max-w-xl text-base md:text-lg leading-relaxed text-sand-cream/90" data-speakable="true">
+            <p className="mt-7 lg:mt-[2.4vh] max-w-xl text-base md:text-lg leading-relaxed text-sand-cream/90" data-speakable="true">
               Cima Brava Adventures is a Nairobi-based safari operator. We run
               shared and private 4x4 safaris across Kenya and Tanzania, and the
               price we publish already covers park fees, accommodation, meals, and
               transfers.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-9 lg:mt-[3vh] flex flex-wrap items-center gap-3">
               <a
                 href={quoteLink}
                 target="_blank"
@@ -452,18 +452,18 @@ export default function CompanyProfilePage() {
           </div>
         </div>
 
-        <div className="w-full border-t border-savannah-gold/35 bg-midnight-black/55 print:bg-transparent backdrop-blur-sm print:backdrop-blur-none">
+        <div className="w-full border-t border-current/15 bg-midnight-black/55 print:bg-transparent backdrop-blur-sm print:backdrop-blur-none">
           <dl className="max-w-screen-xl mx-auto px-5 sm:px-8 lg:px-12 print:px-[14mm] grid grid-cols-2 md:grid-cols-4 print:grid-cols-4">
             {facts.map((f, i) => (
               <div
                 key={f.label}
-                className={`py-5 md:py-7 pr-4 ${
+                className={`py-5 md:py-7 lg:py-[2.2vh] pr-4 ${
                   i > 0
-                    ? "md:pl-8 md:border-l md:border-savannah-gold/25 print:pl-6 print:border-l print:border-savannah-gold/25"
+                    ? "md:pl-8 md:border-l md:border-current/15 print:pl-6 print:border-l print:border-current/15"
                     : ""
-                } ${i % 2 === 1 ? "pl-5 border-l border-savannah-gold/25" : ""} ${
+                } ${i % 2 === 1 ? "pl-5 border-l border-current/15" : ""} ${
                   i > 1
-                    ? "border-t border-savannah-gold/25 md:border-t-0 print:border-t-0"
+                    ? "border-t border-current/15 md:border-t-0 print:border-t-0"
                     : ""
                 }`}
               >
@@ -491,7 +491,7 @@ export default function CompanyProfilePage() {
         <tbody>
           <tr>
             <td>
-              <nav aria-label="In this profile" className="border-b border-savannah-gold/35 print:hidden">
+              <nav aria-label="In this profile" className="border-b border-current/15 print:hidden">
                 <div className="max-w-screen-xl mx-auto px-5 sm:px-8 lg:px-12 flex gap-x-7 gap-y-2 overflow-x-auto py-4 text-sm font-semibold text-safari-brown whitespace-nowrap">
                   {CONTENTS.map((c, i) => (
                     <a
@@ -539,7 +539,7 @@ export default function CompanyProfilePage() {
                         {group.parks.map((park) => (
                           <li
                             key={park}
-                            className="rounded-full border border-savannah-gold/70 px-3.5 py-1.5 text-[13px] font-medium text-safari-brown"
+                            className="rounded-full border border-current/15 px-3.5 py-1.5 text-[13px] font-medium text-safari-brown"
                           >
                             {park}
                           </li>
@@ -587,7 +587,7 @@ export default function CompanyProfilePage() {
                     <h2 className="mt-4 print:mt-2 font-headline font-bold text-3xl md:text-4xl print:text-2xl leading-tight text-sand-cream">
                       Built for game drives.
                     </h2>
-                    <ul className="mt-7 print:mt-3 divide-y divide-savannah-gold/25 border-y border-savannah-gold/25">
+                    <ul className="mt-7 print:mt-3 divide-y divide-current/15 border-y border-current/15">
                       {VEHICLE_SPECS.map((spec) => (
                         <li
                           key={spec}
@@ -649,7 +649,7 @@ export default function CompanyProfilePage() {
                   </div>
                 </div>
 
-                <div className="mt-12 print:mt-[8mm] rounded-2xl border border-savannah-gold/60 bg-savannah-gold/8 p-6 md:p-8 break-inside-avoid">
+                <div className="mt-12 print:mt-[8mm] rounded-md border border-current/15 bg-savannah-gold/8 p-6 md:p-8 break-inside-avoid">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
                     <h3 className="font-headline font-bold text-lg text-safari-brown">
                       Optional extras
@@ -678,7 +678,7 @@ export default function CompanyProfilePage() {
                 label="Rates"
                 title="2026–2027 rate card."
                 intro="Prices are per person in US dollars. The main figure applies when two or more travellers share a room; the single figure is for one traveller in their own room."
-                className="bg-savannah-gold/6 border-y border-savannah-gold/30 print:bg-transparent print:border-0 print:break-before-page print:pb-0"
+                className="bg-savannah-gold/6 border-y border-current/15 print:bg-transparent print:border-0 print:break-before-page print:pb-0"
               >
                 <div className="mb-10 flex flex-wrap gap-3 break-inside-avoid">
                   {["low", "high"].map((s) => (
@@ -711,7 +711,7 @@ export default function CompanyProfilePage() {
                   />
                 ))}
 
-                <div className="mt-10 print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-5 rounded-2xl bg-safari-brown text-sand-cream p-6 md:p-7 break-inside-avoid">
+                <div className="mt-10 print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-5 rounded-md bg-safari-brown text-sand-cream p-6 md:p-7 break-inside-avoid">
                   <div>
                     <p className="font-headline font-bold text-lg text-sand-cream">
                       Different dates, parks or group size?
@@ -774,7 +774,7 @@ export default function CompanyProfilePage() {
                 <Image
                   src={lionsImg}
                   alt="A lion and lioness resting in the grass, photographed from a safari vehicle"
-                  className="h-[96mm] w-full rounded-2xl object-cover object-top"
+                  className="h-[96mm] w-full rounded-md object-cover object-top"
                 />
               </div>
 
@@ -789,7 +789,7 @@ export default function CompanyProfilePage() {
               >
                 <ol className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-4 gap-x-10 print:gap-x-6">
                   {STEPS.map((step, i) => (
-                    <li key={step.title} className="py-6 print:py-4 border-t border-savannah-gold/30 break-inside-avoid">
+                    <li key={step.title} className="py-6 print:py-4 border-t border-current/15 break-inside-avoid">
                       <span className="font-headline font-bold text-4xl text-savannah-gold tabular-nums leading-none">
                         {i + 1}
                       </span>
@@ -861,7 +861,7 @@ export default function CompanyProfilePage() {
                       </div>
                     </div>
 
-                    <address className="lg:col-span-5 not-italic border-t border-savannah-gold/35 print:grid print:grid-cols-2 print:gap-x-10">
+                    <address className="lg:col-span-5 not-italic border-t border-current/15 print:grid print:grid-cols-2 print:gap-x-10">
                       {[
                         {
                           icon: <Phone size={15} />,
@@ -892,7 +892,7 @@ export default function CompanyProfilePage() {
                           key={row.label}
                           className={`${
                             row.printOnly ? "hidden print:flex" : "flex"
-                          } items-center justify-between gap-4 py-4 border-b border-savannah-gold/35`}
+                          } items-center justify-between gap-4 py-4 border-b border-current/15`}
                         >
                           <span className="flex items-center gap-2.5 whitespace-nowrap text-xs uppercase tracking-[0.16em] font-label font-bold text-sunrise-yellow">
                             {row.icon}

@@ -14,17 +14,17 @@ export function Button({
 
   const variants = {
     primary:
-      "btn-explore bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black font-bold hover:brightness-105",
+      "btn-explore bg-sunrise-yellow text-midnight-black font-bold ",
     secondary:
-      "btn-destinations bg-gradient-to-r from-midnight-black to-safari-brown text-sand-cream font-semibold border border-savannah-gold/30 hover:border-sunrise-yellow/60 hover:brightness-110",
+      "btn-destinations bg-midnight-black text-sand-cream font-semibold border border-current/15 hover:border-sunrise-yellow/60 ",
     dark:
-      "btn-destinations bg-gradient-to-r from-midnight-black to-safari-brown text-sand-cream font-semibold border border-savannah-gold/30 hover:border-sunrise-yellow/60 hover:brightness-110",
+      "btn-destinations bg-midnight-black text-sand-cream font-semibold border border-current/15 hover:border-sunrise-yellow/60 ",
     outline:
       "btn-plan bg-transparent border-2 border-savannah-gold text-midnight-black font-bold hover:bg-savannah-gold/15 hover:border-sunset-orange",
     danger:
-      "bg-crane-red text-sand-cream font-bold editorial-shadow hover:brightness-110",
+      "bg-crane-red text-sand-cream font-bold editorial-shadow ",
     crane:
-      "bg-crane-red text-sand-cream font-bold editorial-shadow hover:brightness-110",
+      "bg-crane-red text-sand-cream font-bold editorial-shadow ",
     ghost:
       "text-safari-brown font-semibold hover:text-sunset-orange hover:bg-savannah-gold/15",
   };

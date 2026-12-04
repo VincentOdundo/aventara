@@ -32,7 +32,7 @@ function Tile({ img, onOpen }) {
     <button
       type="button"
       onClick={(e) => onOpen(e.currentTarget)}
-      className="group relative block w-full overflow-hidden rounded-xl bg-safari-brown/10 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunset-orange"
+      className="group relative block w-full overflow-hidden rounded-sm bg-safari-brown/10 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunset-orange"
       aria-label={`Open photo: ${img.caption}`}
     >
       <Image
@@ -43,7 +43,7 @@ function Tile({ img, onOpen }) {
         className="w-full h-auto transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
       />
       {img.fresh && (
-        <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-[0.18em] bg-sunrise-yellow text-midnight-black px-2.5 py-1 rounded-full">
+        <span className="absolute top-3 left-3 hz-eyebrow !text-[10px] bg-sunrise-yellow text-midnight-black px-2 py-1 rounded-sm">
           New
         </span>
       )}
@@ -96,7 +96,7 @@ export function GalleryGrid({ images, filters = [] }) {
   return (
     <>
       {filters.length > 0 && (
-        <div role="group" aria-label="Filter photographs" className="flex flex-wrap gap-2 mb-10">
+        <div role="group" aria-label="Filter photographs" className="flex flex-wrap gap-x-8 gap-y-3 mb-12 border-b border-[var(--line)]">
           {[{ id: "all", label: "All" }, ...filters].map((f) => {
             const count =
               f.id === "all" ? images.length : images.filter((i) => i.tags?.includes(f.id)).length;
@@ -107,14 +107,12 @@ export function GalleryGrid({ images, filters = [] }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(f.id)}
-                className={`px-4 py-2 rounded-full text-sm font-body font-semibold transition-colors ${
-                  active
-                    ? "bg-safari-brown text-sand-cream"
-                    : "text-safari-brown hover:bg-safari-brown/8 border border-safari-brown/20"
+                className={`-mb-px pb-3 text-sm font-medium border-b-2 transition-colors ${
+                  active ? "border-sunset-orange text-midnight-black" : "border-transparent text-safari-brown/70 hover:text-midnight-black"
                 }`}
               >
                 {f.label}
-                <span className={`ml-2 tabular-nums text-xs ${active ? "text-sunrise-yellow" : "text-safari-brown/80"}`}>
+                <span className={`ml-1.5 hz-num text-[0.7em] align-super ${active ? "text-sunset-orange" : "text-safari-brown/55"}`}>
                   {count}
                 </span>
               </button>
@@ -154,8 +152,8 @@ export function GalleryGrid({ images, filters = [] }) {
           onClick={close}
         >
           <div className="flex items-center justify-between px-5 md:px-8 py-4 text-sand-cream">
-            <span className="font-label text-xs font-bold tracking-[0.25em] tabular-nums text-sunrise-yellow">
-              {String(open + 1).padStart(2, "0")} / {String(shown.length).padStart(2, "0")}
+            <span className="hz-eyebrow hz-num text-sand-cream/70">
+              {open + 1} of {shown.length}
             </span>
             <button
               ref={closeBtn}

@@ -23,15 +23,15 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-surface-container-lowest border border-safari-brown/12 rounded-2xl shadow-sm p-8 md:p-10"
+      className="border-t-2 border-midnight-black pt-8"
     >
       <h2 className="text-2xl font-headline font-bold text-safari-brown mb-8">
         Send Us a Safari Inquiry
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
         <div>
-          <label htmlFor="cf-name" className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
+          <label htmlFor="cf-name" className="block hz-eyebrow text-safari-brown/65 mb-1">
             Full Name <span className="text-crane-red">*</span>
           </label>
           <input
@@ -40,12 +40,12 @@ export function ContactForm() {
             name="name"
             autoComplete="name"
             required
-            className="w-full bg-sand-cream border border-safari-brown/20 rounded-xl px-4 py-3 text-midnight-black focus:outline-none focus:ring-2 focus:ring-savannah-gold placeholder:text-safari-brown/40"
+            className="w-full bg-transparent border-0 border-b border-midnight-black/25 rounded-none px-0 py-3 text-lg text-midnight-black focus:outline-none focus:border-sunset-orange focus-visible:ring-0 transition-colors placeholder:text-safari-brown/40"
             placeholder="Your name"
           />
         </div>
         <div>
-          <label htmlFor="cf-email" className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
+          <label htmlFor="cf-email" className="block hz-eyebrow text-safari-brown/65 mb-1">
             Email <span className="text-crane-red">*</span>
           </label>
           <input
@@ -54,20 +54,20 @@ export function ContactForm() {
             name="email"
             autoComplete="email"
             required
-            className="w-full bg-sand-cream border border-safari-brown/20 rounded-xl px-4 py-3 text-midnight-black focus:outline-none focus:ring-2 focus:ring-savannah-gold placeholder:text-safari-brown/40"
+            className="w-full bg-transparent border-0 border-b border-midnight-black/25 rounded-none px-0 py-3 text-lg text-midnight-black focus:outline-none focus:border-sunset-orange focus-visible:ring-0 transition-colors placeholder:text-safari-brown/40"
             placeholder="your@email.com"
           />
         </div>
       </div>
 
-      <div className="mb-6">
-        <label htmlFor="cf-subject" className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
+      <div className="mb-8">
+        <label htmlFor="cf-subject" className="block hz-eyebrow text-safari-brown/65 mb-1">
           Subject
         </label>
         <select
           id="cf-subject"
           name="subject"
-          className="w-full bg-sand-cream border border-safari-brown/20 rounded-xl px-4 py-3 text-midnight-black focus:outline-none focus:ring-2 focus:ring-savannah-gold"
+          className="w-full bg-transparent border-0 border-b border-midnight-black/25 rounded-none px-0 py-3 text-lg text-midnight-black focus:outline-none focus:border-sunset-orange focus-visible:ring-0 transition-colors"
         >
           <option>Safari Booking</option>
           <option>Custom Itinerary (Tsavo / Ol Pejeta / Private)</option>
@@ -78,7 +78,7 @@ export function ContactForm() {
       </div>
 
       <div className="mb-8">
-        <label htmlFor="cf-message" className="block text-xs uppercase tracking-wider text-safari-brown font-bold mb-2">
+        <label htmlFor="cf-message" className="block hz-eyebrow text-safari-brown/65 mb-1">
           Message <span className="text-crane-red">*</span>
         </label>
         <textarea
@@ -86,14 +86,14 @@ export function ContactForm() {
           name="message"
           required
           rows="5"
-          className="w-full bg-sand-cream border border-safari-brown/20 rounded-xl px-4 py-3 text-midnight-black focus:outline-none focus:ring-2 focus:ring-savannah-gold resize-none placeholder:text-safari-brown/40"
+          className="w-full bg-transparent border-0 border-b border-midnight-black/25 rounded-none px-0 py-3 text-lg text-midnight-black focus:outline-none focus:border-sunset-orange focus-visible:ring-0 transition-colors resize-none placeholder:text-safari-brown/40"
           placeholder="Share your travel dates, number of travellers, shared or private 4x4 preference, and parks you want to visit..."
         ></textarea>
       </div>
 
       <button
         type="submit"
-        className="btn-explore inline-flex items-center justify-center gap-3 bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black px-10 py-4 rounded-full font-bold text-lg shadow-lg hover:brightness-105 transition-all active:scale-95 w-full md:w-auto"
+        className="btn-destinations px-9 py-4 text-base w-full md:w-auto"
       >
         <Send size={18} />
         <span>Send via WhatsApp</span>
@@ -109,7 +109,7 @@ export function ContactForm() {
         .
       </p>
       {submitted && (
-        <div className="mt-5 rounded-xl border border-savannah-gold/40 bg-savannah-gold/10 p-4 text-xs text-safari-brown leading-relaxed">
+        <div className="mt-6 border-l-2 border-sunset-orange pl-4 py-1 text-sm text-safari-brown leading-relaxed">
           <p className="font-bold text-midnight-black mb-1">
             WhatsApp inquiry ready — thank you!
           </p>

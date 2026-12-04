@@ -14,9 +14,15 @@ import {
 import { allPackages } from "../../data/safaris";
 import { PHOTOS as P } from "../../data/photos";
 import { Photo } from "../../components/ui/Photo";
-import { SunriseReveal } from "../../components/ui/SunriseReveal";
 import { JsonLd } from "../../components/seo/JsonLd";
 import { Breadcrumbs, FaqSection } from "../../components/ui";
+import { PageHero } from "../../components/ui/PageHero";
+import { SectionHead } from "../../components/ui/SectionHead";
+import { ClosingCta } from "../../components/ui/ClosingCta";
+import { SafariIndex } from "../../components/home/SafariIndex";
+import { SafariMap } from "../../components/map/SafariMap";
+import { mapRoutes } from "../../lib/routes";
+import { getCurrentSeason } from "../../data/safaris";
 
 const heroImg = P.sunsetAcacia.src;
 const maraImg = P.cheetahCubsTall.src;
@@ -40,6 +46,9 @@ export default function KenyaPage() {
   const breadcrumb = breadcrumbLd(crumbs, "/kenya");
   const faqs = countryFaqs("kenya");
   const kenyaPackages = allPackages.kenya;
+  const season = getCurrentSeason();
+  const rows = kenyaPackages.map((pkg) => ({ slug: pkg.slug, title: pkg.title, days: pkg.days, parks: pkg.destinations, price: pkg.price[season], photo: { src: pkg.image } }));
+  const routes = mapRoutes(kenyaPackages);
 
   const ld = graph(
     webPageLd({
@@ -55,57 +64,34 @@ export default function KenyaPage() {
   );
 
   return (
-    <div className="pt-24 lg:pt-0 bg-sand-cream text-midnight-black font-body">
+    <div className="bg-sand-cream text-midnight-black font-body">
       <JsonLd id="page-jsonld" data={ld} />
 
-      <section className="relative min-h-[100svh] flex flex-col justify-center items-center overflow-hidden bg-midnight-black">
-        <Photo className="w-full h-full scale-105" fill priority src={heroImg} />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/75 via-midnight-black/20 to-midnight-black/25"></div>
-        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
-          <span className="font-body font-bold uppercase tracking-[0.4em] text-xs leading-normal mb-6 inline-block text-sunrise-yellow bg-safari-brown/80 border border-savannah-gold/40 rounded-full px-5 py-1.5">
-            East Africa Field Guide
-          </span>
-          <h1 className="font-headline font-bold text-5xl md:text-7xl lg:text-8xl text-sand-cream leading-none tracking-tight mb-8">
-            Kenya Safari Guide
-          </h1>
-          <p className="font-body text-lg md:text-xl text-sand-cream/90 max-w-2xl mx-auto leading-relaxed mb-10">
-            How to plan a 4x4 overland safari from Nairobi — comparing the Masai
-            Mara, Amboseli, Lake Nakuru, Lake Naivasha, Tsavo, and Ol Pejeta
-            across dry and green seasons.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/safaris/kenya"
-              className="btn-explore bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black font-body font-bold rounded-full px-8 py-4 shadow-lg hover:brightness-105 transition-all inline-flex items-center gap-2"
-            >
-              Kenya Safari Packages <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/destinations"
-              className="btn-destinations bg-gradient-to-r from-midnight-black via-safari-brown to-midnight-black text-sand-cream border border-savannah-gold/30 font-body font-semibold rounded-full px-8 py-4 hover:brightness-110 transition-all inline-flex items-center gap-2"
-            >
-              All Park Guides <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/contact"
-              className="btn-plan border-2 border-savannah-gold text-sand-cream hover:bg-savannah-gold/15 font-body font-semibold rounded-full px-8 py-4 transition-all inline-flex items-center gap-2"
-            >
-              Request a Quote
-            </Link>
-          </div>
-          <div className="mt-6 flex justify-center">
-            <Breadcrumbs crumbs={crumbs} tone="light" />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        photo={P.sunsetAcacia}
+        top={<Breadcrumbs crumbs={crumbs} tone="light" />}
+        eyebrow="East Africa field guide"
+        title="Kenya safari guide"
+        ledger={[
+          { label: "Packages", value: kenyaPackages.length },
+          { label: "From", value: usd(Math.min(...kenyaPackages.map((k) => k.price.low))), note: "/person" },
+        ]}
+        lead="How to plan a 4x4 overland safari from Nairobi: the Masai Mara, Amboseli, Lake Nakuru, Lake Naivasha, Tsavo and Ol Pejeta, across dry and green seasons."
+        actions={
+          <>
+            <Link href="/safaris/kenya" className="btn-explore px-6 py-3 text-sm">Kenya safaris <ArrowRight size={16} /></Link>
+            <Link href="/contact" className="btn-plan px-6 py-3 text-sm text-sand-cream">Request a quote</Link>
+          </>
+        }
+      />
 
       {/* Planning Overview */}
-      <section className="px-8 md:px-16 lg:px-24 pt-20 pb-8 bg-sand-cream">
+      <section className="px-6 lg:px-12 pt-20 pb-8 bg-sand-cream">
         <div className="max-w-5xl mx-auto">
-          <span className="font-body font-bold text-xs uppercase tracking-widest text-sunset-orange mb-3 block">
+          <span className="hz-eyebrow text-sunset-orange mb-3 block">
             Practical Kenya Safari Planning
           </span>
-          <h2 className="font-headline font-bold text-3xl md:text-4xl text-safari-brown mb-6">
+          <h2 className="hz-display text-3xl md:text-4xl text-midnight-black mb-6">
             Why Kenya Works So Well for Overland 4x4 Safaris
           </h2>
           <div className="space-y-4 text-safari-brown/90 font-body leading-relaxed text-[15px] md:text-base">
@@ -160,18 +146,18 @@ export default function KenyaPage() {
         </div>
       </section>
 
-      <section className="px-8 md:px-16 lg:px-24 py-16 bg-sand-cream">
+      <section className="px-6 lg:px-12 py-16 bg-sand-cream">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           <div className="lg:col-span-7">
-            <span className="font-body font-bold text-xs uppercase tracking-widest text-sunset-orange mb-4 block">
+            <span className="hz-eyebrow text-sunset-orange mb-4 block">
               Signature Parks &amp; Conservancies
             </span>
-            <h2 className="font-headline font-bold text-4xl md:text-5xl text-safari-brown mb-12">
+            <h2 className="hz-display text-4xl md:text-5xl text-midnight-black mb-12">
               Kenya&apos;s Key Wildlife Areas
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Link href="/destinations/masai-mara" className="group cursor-pointer block">
-                <div className="aspect-[4/5] relative overflow-hidden rounded-2xl bg-surface-container-low mb-4">
+                <div className="aspect-[4/5] relative overflow-hidden rounded-md bg-surface-container-low mb-4">
                   <Photo className="w-full h-full group-hover:scale-110 transition-transform duration-700" fill sizes="(max-width: 768px) 100vw, 25vw" src={maraImg} />
                 </div>
                 <h3 className="font-headline font-bold text-2xl text-safari-brown group-hover:text-sunset-orange transition-colors mb-2">
@@ -185,7 +171,7 @@ export default function KenyaPage() {
               </Link>
 
               <Link href="/destinations/amboseli" className="group cursor-pointer pt-12 block">
-                <div className="aspect-[4/5] relative overflow-hidden rounded-2xl bg-surface-container-low mb-4">
+                <div className="aspect-[4/5] relative overflow-hidden rounded-md bg-surface-container-low mb-4">
                   <Photo className="w-full h-full group-hover:scale-110 transition-transform duration-700" fill sizes="(max-width: 768px) 100vw, 25vw" src={amboseliImg} />
                 </div>
                 <h3 className="font-headline font-bold text-2xl text-safari-brown group-hover:text-sunset-orange transition-colors mb-2">
@@ -199,7 +185,7 @@ export default function KenyaPage() {
               </Link>
 
               <Link href="/destinations/tsavo" className="group cursor-pointer block">
-                <div className="aspect-[4/5] relative overflow-hidden rounded-2xl bg-surface-container-low mb-4">
+                <div className="aspect-[4/5] relative overflow-hidden rounded-md bg-surface-container-low mb-4">
                   <Photo className="w-full h-full group-hover:scale-110 transition-transform duration-700" fill sizes="(max-width: 768px) 100vw, 25vw" src={tsavoImg} />
                 </div>
                 <h3 className="font-headline font-bold text-2xl text-safari-brown group-hover:text-sunset-orange transition-colors mb-2">
@@ -213,7 +199,7 @@ export default function KenyaPage() {
               </Link>
 
               <Link href="/destinations/ol-pejeta" className="group cursor-pointer pt-12 block">
-                <div className="aspect-[4/5] relative overflow-hidden rounded-2xl bg-surface-container-low mb-4">
+                <div className="aspect-[4/5] relative overflow-hidden rounded-md bg-surface-container-low mb-4">
                   <Photo className="w-full h-full group-hover:scale-110 transition-transform duration-700" fill sizes="(max-width: 768px) 100vw, 25vw" src={olPejetaImg} />
                 </div>
                 <h3 className="font-headline font-bold text-2xl text-safari-brown group-hover:text-sunset-orange transition-colors mb-2">
@@ -229,11 +215,11 @@ export default function KenyaPage() {
           </div>
 
           <div className="lg:col-span-5 sticky under-header-16 space-y-12">
-            <div className="bg-surface-container-low/85 p-8 md:p-10 rounded-2xl">
-              <span className="font-body font-bold text-xs uppercase tracking-widest text-sunset-orange mb-4 block">
+            <div className="border-t border-[var(--line)] pt-8">
+              <span className="hz-eyebrow text-sunset-orange mb-4 block">
                 Kenya Entry &amp; Park Fees
               </span>
-              <h2 className="font-headline font-bold text-3xl text-safari-brown mb-6">
+              <h2 className="hz-display text-3xl text-midnight-black mb-6">
                 Essential Logistics Before You Fly
               </h2>
               <ul className="space-y-5 font-body text-sm text-safari-brown/85">
@@ -278,10 +264,10 @@ export default function KenyaPage() {
             </div>
 
             <div>
-              <span className="font-body font-bold text-xs uppercase tracking-widest text-sunset-orange mb-4 block">
+              <span className="hz-eyebrow text-sunset-orange mb-4 block">
                 People &amp; Landscapes
               </span>
-              <h2 className="font-headline font-bold text-3xl text-safari-brown mb-6">
+              <h2 className="hz-display text-3xl text-midnight-black mb-6">
                 Maasai Cultural Visits &amp; Rift Valley Lakes
               </h2>
               <p className="text-safari-brown/85 font-body leading-relaxed mb-6">
@@ -300,14 +286,23 @@ export default function KenyaPage() {
         </div>
       </section>
 
-      <section className="bg-surface-container-low/70 border-y border-safari-brown/12 py-24 px-8 md:px-16 lg:px-24">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-midnight-black text-sand-cream py-24 md:py-32 pat pat-topo-dark" aria-labelledby="kenya-map-title">
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+          <SectionHead label="Routes from Nairobi" title="Every Kenya trip, traced" tone="dark" id="kenya-map-title">
+            <p>Nairobi sits at the centre of Kenya&apos;s wildlife network. Pick a package to see how it moves between the parks.</p>
+          </SectionHead>
+          <SafariMap routes={routes} initial={1} />
+        </div>
+      </section>
+
+      <section className="bg-surface-container-low py-24 md:py-32 px-6 lg:px-12">
+        <div className="max-w-screen-2xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
             <div className="max-w-2xl">
-              <span className="font-body font-bold text-xs uppercase tracking-widest text-sunset-orange mb-4 block">
+              <span className="hz-eyebrow text-sunset-orange mb-4 block">
                 Timing Your Kenya Trip
               </span>
-              <h2 className="font-headline font-bold text-4xl md:text-5xl text-safari-brown">
+              <h2 className="hz-display text-4xl md:text-5xl text-midnight-black">
                 Best Seasons to Visit Kenya
               </h2>
             </div>
@@ -319,7 +314,7 @@ export default function KenyaPage() {
                 <h3 className="font-headline font-bold text-2xl text-safari-brown">
                   Dry &amp; Migration Peak
                 </h3>
-                <span className="font-body font-bold text-xs px-4 py-1.5 bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black rounded-full uppercase tracking-wider">
+                <span className="font-body font-bold text-xs px-4 py-1.5 bg-sunrise-yellow text-midnight-black rounded-full uppercase tracking-wider">
                   July – October
                 </span>
               </div>
@@ -350,14 +345,14 @@ export default function KenyaPage() {
         </div>
       </section>
 
-      <section className="py-20 px-8 md:px-16 lg:px-24 bg-sand-cream">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-20 px-6 lg:px-12 bg-sand-cream">
+        <div className="max-w-screen-2xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
             <div>
-              <span className="font-body font-bold text-xs uppercase tracking-widest text-sunset-orange mb-2 block">
+              <span className="hz-eyebrow text-sunset-orange mb-2 block">
                 Kenya Safari Packages &amp; Parks
               </span>
-              <h2 className="font-headline font-bold text-3xl md:text-4xl text-safari-brown">
+              <h2 className="hz-display text-3xl md:text-4xl text-midnight-black">
                 Published Kenya Safaris from Nairobi
               </h2>
             </div>
@@ -383,30 +378,8 @@ export default function KenyaPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
-            {kenyaPackages.map((pkg) => (
-              <Link
-                key={pkg.slug}
-                href={`/safari/${pkg.slug}`}
-                className="bg-surface-container-lowest border border-safari-brown/10 rounded-xl p-5 hover:border-safari-brown/30 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-sunset-orange mb-1">
-                    {pkg.days} Days
-                  </p>
-                  <h3 className="font-headline font-bold text-base text-safari-brown mb-2">
-                    {pkg.title}
-                  </h3>
-                  <p className="text-xs text-safari-brown/75 mb-3">
-                    {pkg.destinations.join(" · ")}
-                  </p>
-                </div>
-                <p className="text-sm font-bold text-safari-brown pt-3 border-t border-safari-brown/10">
-                  From {usd(pkg.price.low)} low / {usd(pkg.price.high)} high
-                </p>
-              </Link>
-            ))}
-          </div>
+          <SafariIndex rows={rows} seasonLabel={season === "high" ? "high season" : "low season"} />
+          <div className="h-20" />
 
           <FaqSection
             faqs={faqs}
@@ -416,30 +389,7 @@ export default function KenyaPage() {
         </div>
       </section>
 
-      <SunriseReveal photo={P.vanSunset}>
-        <div className="text-center text-sand-cream max-w-3xl mx-auto">
-          <p className="font-script text-3xl md:text-4xl text-sunrise-yellow italic mb-4">
-            Wild by Nature. Guided by Heart.
-          </p>
-          <h2 className="font-headline font-bold text-4xl md:text-6xl mb-10 leading-tight text-sand-cream">
-            Start Your Kenya Safari From Nairobi
-          </h2>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/safaris/kenya"
-              className="btn-explore bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black px-10 py-4 rounded-full font-body font-bold text-sm uppercase tracking-wider hover:brightness-105 transition-all shadow-xl inline-flex items-center gap-2"
-            >
-              Explore Kenya Trips <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/contact"
-              className="btn-plan border-2 border-savannah-gold text-sand-cream hover:bg-savannah-gold/15 px-10 py-4 rounded-full font-body font-semibold text-sm uppercase tracking-wider transition-all inline-flex items-center gap-2"
-            >
-              Request a Quote
-            </Link>
-          </div>
-        </div>
-      </SunriseReveal>
+      <ClosingCta title={<>Start your Kenya<br />safari from Nairobi</>} primary={{ href: "/safaris/kenya", label: "Explore Kenya trips" }} />
     </div>
   );
 }

@@ -12,7 +12,7 @@ export function ItineraryDay({
 }) {
   return (
     <details
-      className="group bg-sand-cream rounded-2xl overflow-hidden border border-savannah-gold/30 editorial-shadow"
+      className="group bg-sand-cream rounded-md overflow-hidden border border-current/15 editorial-shadow"
       open={defaultOpen}
     >
       <summary className="flex items-center justify-between p-6 md:p-8 cursor-pointer list-none hover:bg-savannah-gold/10 transition-colors">
@@ -33,9 +33,9 @@ export function ItineraryDay({
           expand_more
         </span>
       </summary>
-      <div className="px-6 md:px-8 pb-8 pt-2 flex flex-col md:flex-row gap-8 items-start border-t border-savannah-gold/20">
+      <div className="px-6 md:px-8 pb-8 pt-2 flex flex-col md:flex-row gap-8 items-start border-t border-current/15">
         {image && (
-          <div className="md:w-1/3 shrink-0 rounded-xl overflow-hidden h-48 border border-savannah-gold/30">
+          <div className="md:w-1/3 shrink-0 rounded-md overflow-hidden h-48 border border-current/15">
             <Photo
               className="w-full h-full"
               src={image} loading="lazy" decoding="async" />
@@ -50,7 +50,7 @@ export function ItineraryDay({
               {tags.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="px-3.5 py-1 bg-savannah-gold/15 border border-savannah-gold/30 text-safari-brown rounded-full text-xs uppercase font-bold tracking-wider"
+                  className="px-3.5 py-1 bg-savannah-gold/15 border border-current/15 text-safari-brown rounded-full text-xs uppercase font-bold tracking-wider"
                 >
                   {tag}
                 </span>

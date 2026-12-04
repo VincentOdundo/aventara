@@ -35,7 +35,7 @@ export function SafariPanels({ panels, seasonLabel }) {
               <Link
                 href={`/safari/${p.slug}`}
                 onFocus={() => setOpen(i)}
-                className="group absolute inset-0 overflow-hidden rounded-2xl bg-safari-brown text-sand-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sunset-orange"
+                className="group absolute inset-0 overflow-hidden rounded-md bg-safari-brown text-sand-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sunset-orange"
                 aria-label={`${p.title}, ${p.days} days, from $${p.price.toLocaleString()} per person`}
               >
                 <Photo
@@ -74,7 +74,7 @@ export function SafariPanels({ panels, seasonLabel }) {
                     active ? "opacity-100 translate-y-0 delay-150" : "opacity-0 translate-y-4 pointer-events-none"
                   }`}
                 >
-                  <p className="font-label text-[11px] font-bold uppercase tracking-[0.25em] text-sunrise-yellow mb-3">
+                  <p className="font-label text-[11px] hz-eyebrow text-sunrise-yellow mb-3">
                     {String(i + 1).padStart(2, "0")} · {p.days} days · {p.parks.slice(0, 3).join(" · ")}
                   </p>
                   <h3 className="font-headline font-bold text-3xl xl:text-4xl leading-[1.05] max-w-md">
@@ -102,12 +102,12 @@ export function SafariPanels({ panels, seasonLabel }) {
           <li key={p.slug} className="snap-start shrink-0 w-[78vw] sm:w-[46vw]">
             <Link
               href={`/safari/${p.slug}`}
-              className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-safari-brown text-sand-cream"
+              className="group relative block aspect-[3/4] overflow-hidden rounded-md bg-safari-brown text-sand-cream"
             >
               <Photo src={p.photo.src} fill sizes="(max-width: 640px) 78vw, 46vw" className="w-full h-full" />
               <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/85 via-midnight-black/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="font-label text-[10px] font-bold uppercase tracking-[0.22em] text-sunrise-yellow mb-2">
+                <p className="font-label text-[10px] hz-eyebrow text-sunrise-yellow mb-2">
                   {String(i + 1).padStart(2, "0")} · {p.days} days
                 </p>
                 <h3 className="font-headline font-bold text-xl leading-tight">{p.title}</h3>

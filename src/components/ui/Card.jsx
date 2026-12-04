@@ -3,7 +3,7 @@ import React from "react";
 export function Card({ children, className = "" }) {
   return (
     <div
-      className={`bg-sand-cream border border-savannah-gold/30 rounded-2xl overflow-hidden editorial-shadow hover:border-savannah-gold/60 transition-all duration-300 ${className}`}
+      className={`bg-sand-cream border border-current/15 rounded-md overflow-hidden editorial-shadow hover:border-current/15 transition-all duration-300 ${className}`}
     >
       {children}
     </div>
@@ -27,9 +27,9 @@ export function DestinationCard({ image, title, desc, link, price }) {
         <p className="text-safari-brown/80 font-medium text-sm flex-grow mb-4">
           {desc}
         </p>
-        <div className="flex justify-between items-center mt-auto pt-4 border-t border-savannah-gold/25">
+        <div className="flex justify-between items-center mt-auto pt-4 border-t border-current/15">
           {price && <span className="font-bold text-sunset-orange">{price}</span>}
-          <span className="text-safari-brown group-hover:text-sunset-orange font-bold text-xs uppercase tracking-widest flex items-center group-hover:gap-2 transition-all">
+          <span className="text-safari-brown group-hover:text-sunset-orange hz-eyebrow flex items-center group-hover:gap-2 transition-all">
             Explore{" "}
             <span className="material-symbols-outlined text-sm ml-1 text-savannah-gold">
               arrow_forward

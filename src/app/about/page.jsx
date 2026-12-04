@@ -7,6 +7,9 @@ import { Photo } from "../../components/ui/Photo";
 import { JsonLd } from "../../components/seo/JsonLd";
 import { Section, AnimatedSection, StaggerContainer, Breadcrumbs } from "../../components/ui";
 import { JournalStatement } from "../../components/ui/JournalStatement";
+import { PageHero } from "../../components/ui/PageHero";
+import { SectionHead } from "../../components/ui/SectionHead";
+import { ClosingCta } from "../../components/ui/ClosingCta";
 
 const heroImg = P.tuskerKili.src;
 const sideImg = P.guestWindowTall.src;
@@ -49,33 +52,30 @@ export default function AboutPage() {
     <>
       <JsonLd id="page-jsonld" data={ld} />
 
-      {/* Statement-first hero: the desk's journal entry, lit as you read, over a letterbox frame. */}
-      <section className="relative bg-sand-cream text-midnight-black pt-32 md:pt-40" aria-labelledby="about-title">
-        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          <div className="lg:col-span-4">
-            <Breadcrumbs crumbs={crumbs} className="mb-8" />
-            <span className="text-xs uppercase tracking-[0.35em] text-sunset-orange font-bold block mb-3">
-              City Market · Nairobi, Kenya
-            </span>
-            <h1 id="about-title" className="text-3xl md:text-4xl font-headline font-bold text-safari-brown tracking-[-0.01em] leading-tight">
-              About Cima Brava Adventures
-            </h1>
-            <p className="mt-5 text-safari-brown/80 leading-relaxed max-w-sm">
-              An independent Kenyan safari operator running shared and private
-              4x4 trips across Kenya and Tanzania.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/safaris" className="btn-explore inline-flex items-center gap-3 px-7 py-3 rounded-full">
-                <span>Explore Trips</span>
-                <ArrowRight size={18} />
-              </Link>
-              <Link href="/gallery" className="btn-plan inline-flex items-center gap-2 px-6 py-3 rounded-full text-midnight-black">
-                <Play size={14} fill="currentColor" aria-hidden="true" />
-                <span>Field Gallery</span>
-              </Link>
-            </div>
-          </div>
-          <div className="lg:col-span-8 lg:pt-6">
+      <PageHero
+        id="about-title"
+        photo={P.tuskerKili}
+        top={<Breadcrumbs crumbs={crumbs} tone="light" />}
+        eyebrow="City Market · Nairobi, Kenya"
+        title="About Cima Brava Adventures"
+        ledger={[
+          { label: "Itineraries", value: 17 },
+          { label: "Per 4x4", value: "Max 7" },
+        ]}
+        lead="An independent Kenyan safari operator running shared and private 4x4 trips across Kenya and Tanzania."
+        actions={
+          <>
+            <Link href="/safaris" className="btn-explore px-6 py-3 text-sm">Explore trips <ArrowRight size={16} /></Link>
+            <Link href="/gallery" className="btn-plan px-6 py-3 text-sm text-sand-cream">Field gallery</Link>
+          </>
+        }
+      />
+
+      {/* The desk's statement, lit word by word as you read */}
+      <section className="bg-sand-cream text-midnight-black py-24 md:py-36 pat pat-topo" aria-label="Our statement">
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-x-6">
+          <p className="lg:col-span-2 hz-eyebrow text-safari-brown/65 mb-8 lg:pt-4">The desk</p>
+          <div className="lg:col-span-10">
             <JournalStatement
               lines={[
                 [{ t: "A Nairobi desk,", hl: true }],
@@ -89,22 +89,15 @@ export default function AboutPage() {
             />
           </div>
         </div>
-
-        <figure className="relative mt-16 md:mt-24 h-[52svh] md:h-[64svh] overflow-hidden bg-midnight-black">
-          <Photo src={heroImg} fill priority sizes="100vw" className="w-full h-full" />
-          <figcaption className="absolute left-6 lg:left-12 bottom-5 text-[11px] uppercase tracking-[0.2em] font-bold text-sand-cream bg-midnight-black/55 backdrop-blur-sm px-3 py-1.5 rounded-full">
-            Amboseli · a tusker under Kilimanjaro
-          </figcaption>
-        </figure>
       </section>
 
       <Section className="py-20 md:py-28 bg-sand-cream text-midnight-black font-body">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <AnimatedSection animation="left">
-            <span className="text-xs uppercase tracking-[0.3em] text-sunset-orange font-bold mb-4 block">
+            <span className="hz-eyebrow text-sunset-orange mb-4 block">
               Who We Are
             </span>
-            <h2 className="text-3xl md:text-4xl font-headline font-bold text-safari-brown tracking-[-0.02em] mb-6">
+            <h2 className="hz-display text-3xl md:text-4xl text-midnight-black tracking-[-0.02em] mb-6">
               A Local Nairobi Safari Operator Built on Price Clarity
             </h2>
             <div className="space-y-4 text-safari-brown/85 leading-relaxed font-body">
@@ -159,14 +152,14 @@ export default function AboutPage() {
 
           <AnimatedSection animation="right" className="lg:sticky lg:top-28 self-start">
             <div className="relative max-w-lg mx-auto lg:ml-auto lg:mr-0">
-              <div className="rounded-2xl overflow-hidden relative aspect-[4/5] bg-safari-brown">
+              <div className="rounded-sm overflow-hidden relative aspect-[4/5] bg-safari-brown hz-unveil">
                 <Photo src={sideImg} fill sizes="(max-width: 1024px) 92vw, 40vw" className="w-full h-full" />
               </div>
-              <div className="mt-5 md:mt-0 md:absolute md:-bottom-6 md:-left-6 bg-safari-brown text-sand-cream rounded-xl px-6 py-4">
-                <p className="text-xl font-headline font-bold text-sunrise-yellow">
+              <div className="mt-5 border-t border-[var(--line)] pt-4">
+                <p className="hz-display text-2xl text-midnight-black">
                   City Market, Nairobi
                 </p>
-                <p className="text-xs text-sand-cream/85">
+                <p className="text-sm text-safari-brown/70 mt-1">
                   Direct dispatch · 17 published itineraries
                 </p>
               </div>
@@ -180,10 +173,10 @@ export default function AboutPage() {
         <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
           <AnimatedSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
             <div>
-              <span className="text-xs uppercase tracking-[0.35em] text-sunrise-yellow font-bold block mb-3">
+              <span className="hz-eyebrow text-sunrise-yellow block mb-3">
                 On the road with us
               </span>
-              <h2 id="on-the-road" className="text-3xl md:text-5xl font-headline font-bold tracking-[-0.02em]">
+              <h2 id="on-the-road" className="hz-display text-4xl md:text-6xl">
                 What a day looks like
               </h2>
             </div>
@@ -198,13 +191,10 @@ export default function AboutPage() {
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-12">
             {onTheRoad.map(({ photo, title: t, text }, idx) => (
               <figure key={t} className={idx === 1 ? "md:mt-24" : idx === 2 ? "md:mt-10" : ""}>
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-safari-brown">
+                <div className="relative aspect-[3/4] rounded-sm overflow-hidden bg-safari-brown hz-unveil">
                   <Photo src={photo.src} fill sizes="(max-width: 768px) 92vw, 30vw" className="w-full h-full" />
                 </div>
                 <figcaption className="mt-5">
-                  <p className="font-label text-[11px] font-bold tracking-[0.25em] text-sunrise-yellow tabular-nums mb-1">
-                    {String(idx + 1).padStart(2, "0")}
-                  </p>
                   <h3 className="text-xl font-headline font-bold mb-2">{t}</h3>
                   <p className="text-sm text-sand-cream/75 leading-relaxed max-w-sm">{text}</p>
                 </figcaption>
@@ -216,18 +206,9 @@ export default function AboutPage() {
 
       <section className="py-20 md:py-28 bg-sand-cream">
         <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
-          <AnimatedSection className="text-center mb-16">
-            <span className="text-xs uppercase tracking-[0.3em] text-sunset-orange font-bold mb-3 block">
-              How We Operate
-            </span>
-            <h2 className="text-3xl md:text-4xl font-headline font-bold text-safari-brown tracking-[-0.02em] mb-4">
-              Five Principles Behind Every Departure
-            </h2>
-            <p className="text-safari-brown/80 max-w-2xl mx-auto font-body">
-              From honest seasonal wildlife advice to transparent room rates, these
-              standards govern every trip we dispatch.
-            </p>
-          </AnimatedSection>
+          <SectionHead label="How we operate" title="Five principles behind every departure">
+            <p>From honest seasonal wildlife advice to transparent room rates, these standards govern every trip we dispatch.</p>
+          </SectionHead>
 
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
             {[
@@ -259,14 +240,9 @@ export default function AboutPage() {
             ].map((value, idx) => (
               <div
                 key={idx}
-                className="border-t border-safari-brown/15 pt-7"
+                className="border-t border-[var(--line)] pt-7"
               >
-                <div className="flex items-center gap-3 mb-3 text-sunset-orange">
-                  {value.icon}
-                  <h3 className="text-lg font-headline font-bold text-midnight-black">
-                    {value.title}
-                  </h3>
-                </div>
+                <h3 className="text-xl font-headline font-semibold text-midnight-black mb-3">{value.title}</h3>
                 <p className="text-sm text-safari-brown/85 leading-relaxed font-body">
                   {value.desc}
                 </p>
@@ -276,54 +252,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Section className="py-20 md:py-28 text-center bg-sand-cream">
-        <AnimatedSection>
-          <p className="font-script italic text-3xl text-sunset-orange mb-2">
-            Wild by Nature. Guided by Heart.
-          </p>
-          <h2 className="text-4xl md:text-5xl font-headline font-bold text-safari-brown tracking-[-0.02em] mb-6">
-            Ready to Plan Your East African Safari?
-          </h2>
-          <p className="text-safari-brown/80 text-lg max-w-2xl mx-auto mb-10 font-body">
-            Review our complete 2026–2027 rate card or email{" "}
-            <a
-              href="mailto:cimabravaadventures@gmail.com"
-              className="text-sunset-orange font-semibold underline hover:text-safari-brown"
-            >
-              cimabravaadventures@gmail.com
-            </a>{" "}
-            with your dates and traveller count for a 24-hour quote.
-          </p>
-          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-4">
-            <Link
-              href="/safaris"
-              className="btn-explore inline-flex items-center justify-center gap-3 bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black px-10 py-4 rounded-full font-bold text-lg shadow-lg hover:brightness-105 transition-all active:scale-95"
-            >
-              <span>Explore Trips</span>
-              <ArrowRight size={18} />
-            </Link>
-            <Link
-              href="/destinations"
-              className="btn-destinations inline-flex items-center justify-center gap-3 bg-gradient-to-r from-midnight-black via-safari-brown to-midnight-black text-sand-cream px-10 py-4 rounded-full font-semibold text-lg shadow-md hover:brightness-110 transition-all"
-            >
-              <span>View Destinations</span>
-              <ArrowRight size={18} />
-            </Link>
-            <Link
-              href="/company-profile"
-              className="btn-plan inline-flex items-center justify-center gap-2 border-2 border-savannah-gold text-midnight-black bg-sand-cream px-10 py-4 rounded-full font-bold text-lg hover:bg-savannah-gold/15 transition-all"
-            >
-              <span>Company Profile &amp; Rates</span>
-            </Link>
-            <Link
-              href="/contact"
-              className="btn-plan inline-flex items-center justify-center gap-2 border-2 border-savannah-gold text-midnight-black bg-sand-cream px-10 py-4 rounded-full font-bold text-lg hover:bg-savannah-gold/15 transition-all"
-            >
-              <span>Contact Nairobi Desk</span>
-            </Link>
-          </div>
-        </AnimatedSection>
-      </Section>
+      <ClosingCta
+        title={<>Plan your East<br />African safari</>}
+        lead="Email cimabravaadventures@gmail.com or message us on WhatsApp with your dates and group size for a 24-hour quote."
+      />
     </>
   );
 }

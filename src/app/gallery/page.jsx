@@ -6,6 +6,7 @@ import { PHOTOS as P } from "../../data/photos";
 import { Photo } from "../../components/ui/Photo";
 import { JsonLd } from "../../components/seo/JsonLd";
 import { Section, AnimatedSection, Breadcrumbs } from "../../components/ui";
+import { ClosingCta } from "../../components/ui/ClosingCta";
 import { GalleryGrid } from "../../components/gallery/GalleryGrid";
 
 const heroImg = P.elephantKiliLeft.src;
@@ -108,19 +109,16 @@ export default function GalleryPage() {
       <JsonLd id="page-jsonld" data={ld} />
 
       {/* Contact-sheet hero: the gallery opens on many frames, not one. */}
-      <section className="relative overflow-hidden bg-midnight-black text-sand-cream pt-28 md:pt-36">
-        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 grid md:grid-cols-12 gap-6 items-end">
+      <section className="relative overflow-hidden bg-midnight-black text-sand-cream pt-32 md:pt-40 hz-grain pat pat-rays min-h-[100svh] lg:h-[100svh] flex flex-col" aria-labelledby="gallery-title">
+        <div className="w-full max-w-screen-2xl mx-auto px-6 lg:px-12 grid md:grid-cols-12 gap-6 items-end shrink-0">
           <div className="md:col-span-7">
             <Breadcrumbs crumbs={crumbs} tone="light" className="mb-6" />
-            <span className="text-xs uppercase tracking-[0.4em] text-sunrise-yellow font-bold mb-3 block">
+            <span className="hz-eyebrow text-sunrise-yellow mb-3 block">
               Our Moments
             </span>
-            <h1 className="text-5xl md:text-7xl font-headline font-bold tracking-[-0.02em] leading-[0.98]">
+            <h1 id="gallery-title" className="hz-display hz-ph__title">
               Safari Gallery
             </h1>
-            <p className="font-script italic text-3xl md:text-4xl text-sunrise-yellow mt-3">
-              Wild by Nature. Guided by Heart.
-            </p>
           </div>
           <p className="md:col-span-4 md:col-start-9 text-sand-cream/75 leading-relaxed md:pb-3">
             Lions, cheetahs, leopards and elephants from the Masai Mara,
@@ -131,12 +129,12 @@ export default function GalleryPage() {
 
         <ul
           aria-hidden="true"
-          className="mt-12 md:mt-16 grid grid-cols-3 md:grid-cols-6 gap-3 md:gap-4 px-3 md:px-4 -mb-16 md:-mb-24"
+          className="mt-10 md:mt-14 grid grid-cols-3 md:grid-cols-6 gap-3 md:gap-4 px-3 md:px-4 lg:flex-1 lg:min-h-0 lg:grid-rows-1 lg:pb-0 -mb-16 md:-mb-24 lg:mb-0"
         >
           {heroSheet.map((photo, i) => (
             <li
               key={photo.src}
-              className={`relative aspect-[3/4] rounded-xl overflow-hidden bg-safari-brown ${
+              className={`relative aspect-[3/4] lg:aspect-auto lg:h-[calc(100%+3rem)] rounded-sm overflow-hidden bg-safari-brown ${
                 i % 2 ? "translate-y-8 md:translate-y-12" : ""
               } ${i > 2 ? "hidden md:block" : ""}`}
             >
@@ -151,16 +149,16 @@ export default function GalleryPage() {
             </li>
           ))}
         </ul>
-        <div className="relative h-16 md:h-24 bg-gradient-to-b from-transparent to-midnight-black" />
+        <div className="relative h-16 md:h-24 bg-gradient-to-b from-transparent to-midnight-black lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-28 lg:z-[3]" />
       </section>
 
       <Section className="py-16 md:py-24 bg-sand-cream text-midnight-black font-body">
         <AnimatedSection className="grid md:grid-cols-12 gap-6 items-end mb-10 md:mb-14">
           <div className="md:col-span-7">
-            <span className="text-xs uppercase tracking-[0.35em] text-sunset-orange font-bold block mb-3">
+            <span className="hz-eyebrow text-sunset-orange block mb-3">
               {galleryImages.length} frames · {galleryImages.filter((i) => i.fresh).length} new this season
             </span>
-            <h2 className="text-3xl md:text-5xl font-headline font-bold text-safari-brown tracking-[-0.02em] leading-[1.05]">
+            <h2 className="hz-display text-4xl md:text-6xl text-midnight-black">
               Every frame, uncropped
             </h2>
           </div>
@@ -173,46 +171,22 @@ export default function GalleryPage() {
 
         <GalleryGrid images={galleryImages} filters={GALLERY_FILTERS} />
 
-        <AnimatedSection className="mt-24 pt-14 border-t border-safari-brown/15 text-center">
-          <span className="text-xs uppercase tracking-[0.35em] text-sunset-orange font-bold block mb-3">
-            Follow the Expedition
-          </span>
-          <h2 className="text-3xl md:text-4xl font-headline font-bold text-safari-brown mb-4">
-            See More From the Bush
-          </h2>
-          <p className="text-safari-brown/80 max-w-xl mx-auto mb-8 font-body">
-            Follow @cima_brava_adventures on Instagram and TikTok for daily wildlife
-            sightings, golden hour drives, and behind-the-scenes safari stories.
+        <div className="mt-24 pt-10 border-t border-[var(--line)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <p className="text-safari-brown/80 max-w-xl">
+            Follow @cima_brava_adventures on Instagram and TikTok for daily sightings, golden-hour drives and behind-the-scenes stories.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/safaris"
-              className="btn-explore inline-flex items-center gap-3 bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black font-bold px-8 py-3.5 rounded-full shadow-md hover:brightness-105 transition-all"
-            >
-              <span>Explore Trips</span>
-              <ArrowRight size={18} />
-            </Link>
-            <a
-              href="https://www.instagram.com/cima_brava_adventures?mdxt=MWQ1OHpkOWQ1bHZoaQ%3D%3D&utm_source=qr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-destinations inline-flex items-center gap-2 bg-gradient-to-r from-midnight-black via-safari-brown to-midnight-black text-sand-cream font-semibold px-8 py-3.5 rounded-full shadow-md hover:brightness-110 transition-all"
-            >
-              <Instagram size={18} className="text-sunrise-yellow" />
-              <span>Instagram</span>
+          <div className="flex flex-wrap gap-3">
+            <a href="https://www.instagram.com/cima_brava_adventures" target="_blank" rel="noopener noreferrer" className="btn-destinations px-6 py-3 text-sm">
+              <Instagram size={16} /> Instagram
             </a>
-            <a
-              href="https://www.tiktok.com/@cima_brava_adventures"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-plan inline-flex items-center gap-2 border-2 border-savannah-gold text-midnight-black bg-sand-cream font-bold px-8 py-3.5 rounded-full hover:bg-savannah-gold/15 transition-all"
-            >
-              <span>TikTok</span>
-              <ArrowRight size={16} />
+            <a href="https://www.tiktok.com/@cima_brava_adventures" target="_blank" rel="noopener noreferrer" className="btn-plan px-6 py-3 text-sm text-midnight-black">
+              TikTok
             </a>
           </div>
-        </AnimatedSection>
+        </div>
       </Section>
+
+      <ClosingCta title={<>Take your own<br />frames home</>} />
     </>
   );
 }

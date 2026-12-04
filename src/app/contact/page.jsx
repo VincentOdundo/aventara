@@ -19,6 +19,7 @@ import TripAdvisorIcon from "../../components/ui/TripAdvisorIcon";
 import { SOCIAL_LINKS } from "../../data/company";
 import { JsonLd } from "../../components/seo/JsonLd";
 import { Section, AnimatedSection, Breadcrumbs, FaqSection } from "../../components/ui";
+import { PageHero } from "../../components/ui/PageHero";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
 import { ContactForm } from "../../components/contact/ContactForm";
 
@@ -67,78 +68,31 @@ export default function ContactPage() {
     <>
       <JsonLd id="page-jsonld" data={ld} />
 
-      {/* Desk-card hero: the desk's front page. WhatsApp first, then the real address and hours. */}
-      <section className="bg-sand-cream pt-24 md:pt-28 pb-10 px-4 md:px-6" aria-labelledby="contact-title">
-        <div className="max-w-screen-2xl mx-auto grid lg:grid-cols-12 gap-4 lg:min-h-[78svh]">
-          <div data-component="desk-card" className="lg:col-span-7 bg-midnight-black text-sand-cream rounded-[2rem] p-8 md:p-12 lg:p-16 flex flex-col justify-between gap-10">
-            <div>
-              <Breadcrumbs crumbs={crumbs} tone="light" className="mb-8" />
-              <span className="text-xs uppercase tracking-[0.35em] text-sunrise-yellow font-bold block mb-4">
-                City Market · Nairobi, Kenya
-              </span>
-              <h1 id="contact-title" className="text-4xl md:text-6xl font-headline font-bold tracking-[-0.02em] leading-[1.02]">
-                Contact Cima Brava Adventures
-              </h1>
-              <p className="text-sand-cream/80 font-body max-w-xl mt-5 text-base md:text-lg leading-relaxed">
-                Speak directly with our safari desk in Nairobi for shared 4x4
-                seats, private departures, and custom Kenya or Tanzania quotes.
-              </p>
-            </div>
+      <PageHero
+        id="contact-title"
+        top={<Breadcrumbs crumbs={crumbs} tone="light" />}
+        eyebrow="City Market · Nairobi, Kenya"
+        title="Contact Cima Brava Adventures"
+        ledger={[
+          { label: "Reply", value: "24h" },
+          { label: "Desk", value: "City Market" },
+        ]}
+        lead="Speak directly with our safari desk in Nairobi for shared 4x4 seats, private departures and custom Kenya or Tanzania quotes."
+        actions={
+          <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-explore px-6 py-3 text-sm">
+            <WhatsAppIcon size={18} /> WhatsApp +254 112 346 049
+          </a>
+        }
+      />
 
-            <div>
-              <a
-                href={SOCIAL_LINKS.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 md:gap-4 rounded-full bg-sunrise-yellow text-midnight-black pl-3 pr-5 md:pr-7 py-3 font-bold text-base md:text-lg whitespace-nowrap hover:bg-savannah-gold transition-colors"
-              >
-                <span className="w-12 h-12 rounded-full bg-midnight-black text-sunrise-yellow flex items-center justify-center">
-                  <WhatsAppIcon size={22} />
-                </span>
-                <span className="sm:hidden">WhatsApp us</span>
-                <span className="hidden sm:inline">WhatsApp +254 112 346 049</span>
-                <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
-              </a>
-              <dl className="mt-10 grid sm:grid-cols-2 gap-6 border-t border-sand-cream/15 pt-6 text-sm">
-                <div>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-sunrise-yellow font-bold mb-1">Reply time</dt>
-                  <dd className="text-sand-cream/85">Within 24 hours</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-sunrise-yellow font-bold mb-1">Desk</dt>
-                  <dd className="text-sand-cream/85">City Market, Muindi Mbingu St</dd>
-                </div>
-                <div className="sm:col-span-2">
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-sunrise-yellow font-bold mb-1">Email</dt>
-                  <dd className="text-sand-cream/85 break-words">
-                    <a href="mailto:cimabravaadventures@gmail.com" className="underline decoration-sand-cream/30 underline-offset-4 hover:decoration-sunrise-yellow">
-                      cimabravaadventures@gmail.com
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-
-          <figure className="lg:col-span-5 relative min-h-[46svh] rounded-[2rem] overflow-hidden bg-safari-brown">
-            <Photo src={heroImg} fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="w-full h-full" />
-            <figcaption className="absolute left-5 bottom-5 text-[11px] uppercase tracking-[0.2em] font-bold text-sand-cream bg-midnight-black/55 backdrop-blur-sm px-3 py-1.5 rounded-full">
-              Giraffe silhouette at sunset
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <Section className="py-16 md:py-24 bg-sand-cream text-midnight-black font-body">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+      <Section className="py-20 md:py-28 bg-sand-cream text-midnight-black font-body">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-20">
           <div className="lg:col-span-2">
             <AnimatedSection animation="left">
-              <span className="text-xs uppercase tracking-[0.3em] text-sunset-orange font-bold mb-3 block">
+              <span className="hz-eyebrow text-sunset-orange mb-3 block">
                 Direct Nairobi Safari Desk
               </span>
-              <h2 className="text-3xl font-headline font-bold text-safari-brown mb-6">
-                Request a Confirmed USD Quote
-              </h2>
+              <h2 className="hz-display text-4xl md:text-5xl mb-8">Request a quote</h2>
               <p className="text-safari-brown/85 leading-relaxed mb-8 font-body" data-speakable="true">
                 Cima Brava Adventures operates directly from City Market in central
                 Nairobi without overseas booking brokers. Send your target dates,
@@ -148,11 +102,9 @@ export default function ContactPage() {
                 schedule.
               </p>
 
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sunrise-yellow to-savannah-gold flex items-center justify-center text-midnight-black flex-shrink-0 shadow-sm">
-                    <Phone size={20} />
-                  </div>
+              <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+                <div className="flex items-start gap-4 py-5">
+                  <Phone size={18} strokeWidth={1.5} className="text-sunset-orange mt-1 shrink-0" aria-hidden="true" />
                   <div>
                     <p className="font-bold text-sm text-midnight-black">
                       Phone &amp; WhatsApp Reservations
@@ -166,10 +118,8 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sunrise-yellow to-savannah-gold flex items-center justify-center text-midnight-black flex-shrink-0 shadow-sm">
-                    <Mail size={20} />
-                  </div>
+                <div className="flex items-start gap-4 py-5">
+                  <Mail size={18} strokeWidth={1.5} className="text-sunset-orange mt-1 shrink-0" aria-hidden="true" />
                   <div>
                     <p className="font-bold text-sm text-midnight-black">Email</p>
                     <a
@@ -181,10 +131,8 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sunrise-yellow to-savannah-gold flex items-center justify-center text-midnight-black flex-shrink-0 shadow-sm">
-                    <MapPin size={20} />
-                  </div>
+                <div className="flex items-start gap-4 py-5">
+                  <MapPin size={18} strokeWidth={1.5} className="text-sunset-orange mt-1 shrink-0" aria-hidden="true" />
                   <div>
                     <p className="font-bold text-sm text-midnight-black">Operations Base</p>
                     <p className="text-safari-brown/85 text-sm">
@@ -193,10 +141,8 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sunrise-yellow to-savannah-gold flex items-center justify-center text-midnight-black flex-shrink-0 shadow-sm">
-                    <Clock size={20} />
-                  </div>
+                <div className="flex items-start gap-4 py-5">
+                  <Clock size={18} strokeWidth={1.5} className="text-sunset-orange mt-1 shrink-0" aria-hidden="true" />
                   <div>
                     <p className="font-bold text-sm text-midnight-black">
                       Response Time &amp; Departures
@@ -210,16 +156,16 @@ export default function ContactPage() {
               </div>
 
               <div className="mt-10 grid grid-cols-2 gap-3">
-                <figure className="relative aspect-[3/4] rounded-xl overflow-hidden bg-safari-brown">
+                <figure className="relative aspect-[3/4] rounded-sm overflow-hidden bg-safari-brown hz-unveil">
                   <Photo src={P.giraffePortraitTall.src} fill sizes="(max-width: 1024px) 45vw, 18vw" className="w-full h-full" />
                 </figure>
-                <figure className="relative aspect-[3/4] rounded-xl overflow-hidden bg-safari-brown mt-8">
+                <figure className="relative aspect-[3/4] rounded-sm overflow-hidden bg-safari-brown hz-unveil mt-8">
                   <Photo src={P.cheetahApproachTall.src} fill sizes="(max-width: 1024px) 45vw, 18vw" className="w-full h-full" />
                 </figure>
               </div>
 
-              <div className="mt-10 pt-8 border-t border-savannah-gold/25">
-                <p className="text-xs uppercase tracking-widest text-safari-brown font-bold mb-4">
+              <div className="mt-10 pt-8 border-t border-current/15">
+                <p className="hz-eyebrow text-safari-brown mb-4">
                   Follow Our Field Updates
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -228,7 +174,7 @@ export default function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    className="w-11 h-11 rounded-full bg-safari-brown text-sand-cream flex items-center justify-center hover:bg-gradient-to-b hover:from-sunrise-yellow hover:to-savannah-gold hover:text-midnight-black transition-all shadow-sm"
+                    className="w-11 h-11 rounded-full border border-[var(--line)] text-midnight-black flex items-center justify-center hover:bg-sunrise-yellow hover:border-sunrise-yellow transition-colors"
                   >
                     <Instagram size={18} />
                   </a>
@@ -237,7 +183,7 @@ export default function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="TikTok"
-                    className="w-11 h-11 rounded-full bg-safari-brown text-sand-cream flex items-center justify-center hover:bg-gradient-to-b hover:from-sunrise-yellow hover:to-savannah-gold hover:text-midnight-black transition-all shadow-sm"
+                    className="w-11 h-11 rounded-full border border-[var(--line)] text-midnight-black flex items-center justify-center hover:bg-sunrise-yellow hover:border-sunrise-yellow transition-colors"
                   >
                     <TikTokIcon size={18} />
                   </a>
@@ -246,7 +192,7 @@ export default function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Facebook"
-                    className="w-11 h-11 rounded-full bg-safari-brown text-sand-cream flex items-center justify-center hover:bg-gradient-to-b hover:from-sunrise-yellow hover:to-savannah-gold hover:text-midnight-black transition-all shadow-sm"
+                    className="w-11 h-11 rounded-full border border-[var(--line)] text-midnight-black flex items-center justify-center hover:bg-sunrise-yellow hover:border-sunrise-yellow transition-colors"
                   >
                     <Facebook size={18} />
                   </a>
@@ -256,7 +202,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     aria-label="Find us on TripAdvisor"
                     title="Find us on TripAdvisor"
-                    className="w-11 h-11 rounded-full bg-safari-brown text-sand-cream flex items-center justify-center hover:bg-gradient-to-b hover:from-sunrise-yellow hover:to-savannah-gold hover:text-midnight-black transition-all shadow-sm"
+                    className="w-11 h-11 rounded-full border border-[var(--line)] text-midnight-black flex items-center justify-center hover:bg-sunrise-yellow hover:border-sunrise-yellow transition-colors"
                   >
                     <TripAdvisorIcon size={18} />
                   </a>
@@ -265,7 +211,7 @@ export default function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp"
-                    className="w-11 h-11 rounded-full bg-safari-brown text-sand-cream flex items-center justify-center hover:bg-gradient-to-b hover:from-sunrise-yellow hover:to-savannah-gold hover:text-midnight-black transition-all shadow-sm"
+                    className="w-11 h-11 rounded-full border border-[var(--line)] text-midnight-black flex items-center justify-center hover:bg-sunrise-yellow hover:border-sunrise-yellow transition-colors"
                   >
                     <WhatsAppIcon size={18} />
                   </a>
@@ -277,7 +223,7 @@ export default function ContactPage() {
                   href={generateInquiry("Custom Safari Request")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-destinations w-full inline-flex items-center justify-center gap-3 bg-gradient-to-r from-midnight-black via-safari-brown to-midnight-black text-sand-cream border border-savannah-gold/40 px-8 py-4 rounded-full font-semibold hover:brightness-110 transition-all active:scale-95 shadow-md"
+                  className="btn-destinations w-full inline-flex items-center justify-center gap-3 bg-midnight-black text-sand-cream border border-current/15 px-8 py-4 rounded-full font-semibold  transition-all active:scale-95"
                 >
                   <WhatsAppIcon size={20} className="text-sunrise-yellow" />
                   <span>Chat on WhatsApp</span>
@@ -300,9 +246,9 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-safari-brown/15 pt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="mt-24 border-t border-[var(--line)] pt-12 grid grid-cols-1 md:grid-cols-3 gap-12">
           <div>
-            <h2 className="text-xl font-headline font-bold text-safari-brown mb-3">
+            <h2 className="hz-display text-2xl md:text-3xl mb-4">
               Pickup &amp; Service Areas
             </h2>
             <p className="text-sm text-safari-brown/85 leading-relaxed mb-3">
@@ -319,7 +265,7 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-headline font-bold text-safari-brown mb-3">
+            <h2 className="hz-display text-2xl md:text-3xl mb-4">
               What to Include for a Fast Quote
             </h2>
             <ul className="space-y-2 text-sm text-safari-brown/85">
@@ -343,7 +289,7 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-headline font-bold text-safari-brown mb-3">
+            <h2 className="hz-display text-2xl md:text-3xl mb-4">
               Why Book Directly With Our Nairobi Desk
             </h2>
             <p className="text-sm text-safari-brown/85 leading-relaxed mb-3">

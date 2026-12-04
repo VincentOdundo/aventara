@@ -16,6 +16,13 @@ import { PHOTOS as P } from "../../data/photos";
 import { Photo } from "../../components/ui/Photo";
 import { JsonLd } from "../../components/seo/JsonLd";
 import { Breadcrumbs, FaqSection } from "../../components/ui";
+import { PageHero } from "../../components/ui/PageHero";
+import { SectionHead } from "../../components/ui/SectionHead";
+import { ClosingCta } from "../../components/ui/ClosingCta";
+import { SafariIndex } from "../../components/home/SafariIndex";
+import { SafariMap } from "../../components/map/SafariMap";
+import { mapRoutes } from "../../lib/routes";
+import { getCurrentSeason } from "../../data/safaris";
 
 const heroImg = P.elephantKiliRight.src;
 const kiliImg = P.kilimanjaro.src;
@@ -45,6 +52,9 @@ export default function TanzaniaPage() {
   const breadcrumb = breadcrumbLd(crumbs, "/tanzania");
   const faqs = countryFaqs("tanzania");
   const tanzaniaPackages = allPackages.tanzania;
+  const season = getCurrentSeason();
+  const rows = tanzaniaPackages.map((pkg) => ({ slug: pkg.slug, title: pkg.title, days: pkg.days, parks: pkg.destinations, price: pkg.price[season], photo: { src: pkg.image } }));
+  const routes = mapRoutes([...tanzaniaPackages, ...allPackages.combined]);
 
   const ld = graph(
     webPageLd({
@@ -63,52 +73,31 @@ export default function TanzaniaPage() {
     <div className="bg-sand-cream text-midnight-black font-body">
       <JsonLd id="page-jsonld" data={ld} />
 
-      <section className="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-center bg-midnight-black">
-        <Photo className="absolute inset-0 w-full h-full z-0" fill priority src={heroImg} />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/75 via-midnight-black/20 to-midnight-black/25 z-10"></div>
-        <div className="relative z-20 max-w-screen-2xl mx-auto w-full px-8">
-          <span className="inline-block py-2 px-5 bg-safari-brown/80 border border-savannah-gold/40 backdrop-blur-md text-sunrise-yellow font-body font-bold text-xs uppercase tracking-[0.25em] leading-normal rounded-full mb-6">
-            Northern Circuit Field Guide
-          </span>
-          <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl text-sand-cream font-bold -tracking-[0.03em] leading-tight max-w-4xl">
-            Tanzania Safari Guide
-          </h1>
-          <p className="text-sand-cream/90 font-body text-lg md:text-xl mt-6 max-w-2xl leading-relaxed">
-            Everything you need to plan an Arusha-based Northern Circuit safari
-            across the Serengeti, Ngorongoro Crater, Tarangire, and Lake Manyara
-            — or cross overland from Kenya.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link
-              href="/safaris/tanzania"
-              className="btn-explore bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black font-body font-bold rounded-full px-8 py-4 shadow-lg hover:brightness-105 transition-all inline-flex items-center gap-2"
-            >
-              Tanzania Safari Packages <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/safaris/combined"
-              className="btn-destinations bg-gradient-to-r from-midnight-black via-safari-brown to-midnight-black text-sand-cream border border-savannah-gold/30 font-body font-semibold rounded-full px-8 py-4 hover:brightness-110 transition-all inline-flex items-center gap-2"
-            >
-              Kenya &amp; Tanzania Combined <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/contact"
-              className="btn-plan border-2 border-savannah-gold text-sand-cream hover:bg-savannah-gold/15 font-body font-semibold rounded-full px-8 py-4 transition-all inline-flex items-center gap-2"
-            >
-              Request a Quote
-            </Link>
-          </div>
-          <Breadcrumbs crumbs={crumbs} tone="light" className="mt-6" />
-        </div>
-      </section>
+      <PageHero
+        photo={P.kilimanjaro}
+        top={<Breadcrumbs crumbs={crumbs} tone="light" />}
+        eyebrow="Northern circuit field guide"
+        title="Tanzania safari guide"
+        ledger={[
+          { label: "Packages", value: tanzaniaPackages.length },
+          { label: "From", value: usd(Math.min(...tanzaniaPackages.map((k) => k.price.low))), note: "/person" },
+        ]}
+        lead="Plan an Arusha-based northern circuit safari across the Serengeti, Ngorongoro Crater, Tarangire and Lake Manyara, or cross overland from Kenya."
+        actions={
+          <>
+            <Link href="/safaris/tanzania" className="btn-explore px-6 py-3 text-sm">Tanzania safaris <ArrowRight size={16} /></Link>
+            <Link href="/safaris/combined" className="btn-plan px-6 py-3 text-sm text-sand-cream">Kenya &amp; Tanzania</Link>
+          </>
+        }
+      />
 
-      <section className="py-24 px-8 max-w-screen-xl mx-auto">
+      <section className="py-24 md:py-32 px-6 lg:px-12 max-w-screen-2xl mx-auto">
         <div className="grid md:grid-cols-12 gap-16 items-center">
           <div className="md:col-span-7">
-            <span className="text-sunset-orange font-body font-bold uppercase tracking-widest text-xs mb-4 block">
+            <span className="text-sunset-orange hz-eyebrow mb-4 block">
               Northern Circuit Overview
             </span>
-            <h2 className="font-headline text-4xl md:text-5xl text-safari-brown font-bold mb-6 leading-tight">
+            <h2 className="hz-display text-4xl md:text-6xl mb-8">
               How Northern Tanzania&apos;s Four Parks Connect
             </h2>
             <div className="space-y-5 text-safari-brown/90 text-base leading-relaxed font-body">
@@ -156,11 +145,11 @@ export default function TanzaniaPage() {
             </div>
           </div>
           <div className="md:col-span-5 relative">
-            <div className="aspect-[4/5] bg-surface-container-low relative overflow-hidden rounded-2xl shadow-lg">
+            <div className="aspect-[4/5] bg-surface-container-low relative overflow-hidden rounded-md">
               <Photo className="w-full h-full scale-110" fill sizes="(max-width: 768px) 100vw, 40vw" src={kiliImg} />
             </div>
 
-            <div className="absolute -bottom-8 -left-8 w-48 h-48 bg-safari-brown flex items-center justify-center p-8 rounded-full border-4 border-sand-cream shadow-xl hidden lg:flex">
+            <div className="absolute -bottom-8 -left-8 w-48 h-48 bg-safari-brown flex items-center justify-center p-8 rounded-full border-4 border-sand-cream hidden lg:flex">
               <p className="text-sunrise-yellow text-center font-headline italic text-lg leading-tight">
                 Arusha to Serengeti &amp; Crater.
               </p>
@@ -169,10 +158,19 @@ export default function TanzaniaPage() {
         </div>
       </section>
 
-      <section className="bg-surface-container-low/70 border-y border-safari-brown/12 py-24 px-8">
+      <section className="bg-midnight-black text-sand-cream py-24 md:py-32 pat pat-topo-dark" aria-labelledby="tz-map-title">
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+          <SectionHead label="Routes from Arusha" title="The northern circuit, traced" tone="dark" id="tz-map-title">
+            <p>Tanzania trips leave from Arusha; the combined safaris cross at Namanga from Nairobi. Pick one to trace it.</p>
+          </SectionHead>
+          <SafariMap routes={routes} initial={0} />
+        </div>
+      </section>
+
+      <section className="bg-surface-container-low py-24 md:py-32 px-6 lg:px-12">
         <div className="max-w-screen-2xl mx-auto">
           <div className="mb-16 text-center max-w-3xl mx-auto">
-            <span className="text-sunset-orange font-body font-bold uppercase tracking-widest text-xs mb-3 block">
+            <span className="text-sunset-orange hz-eyebrow mb-3 block">
               Big Five &amp; Migration
             </span>
             <h2 className="font-headline text-4xl md:text-5xl text-safari-brown font-bold mb-6">
@@ -188,7 +186,7 @@ export default function TanzaniaPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-auto md:h-[800px]">
             <Link
               href="/destinations/serengeti"
-              className="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded-2xl cursor-pointer min-h-[280px]"
+              className="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded-md cursor-pointer min-h-[280px]"
             >
               <Photo
                 className="w-full h-full transition-transform duration-700 group-hover:scale-105"
@@ -216,7 +214,7 @@ export default function TanzaniaPage() {
               { img: elephantImg, label: "Tarangire Elephants" },
               { img: rhinoImg, label: "Ngorongoro Rhinos" },
             ].map((item) => (
-              <div key={item.label} className="group relative overflow-hidden rounded-2xl min-h-[220px]">
+              <div key={item.label} className="group relative overflow-hidden rounded-md min-h-[220px]">
                 <Photo
                   className="w-full h-full transition-transform duration-700 group-hover:scale-110"
                   fill
@@ -225,7 +223,7 @@ export default function TanzaniaPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/55 via-transparent to-transparent"></div>
                 <div className="absolute bottom-4 left-4">
-                  <span className="text-sunrise-yellow font-body font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-safari-brown/80 border border-savannah-gold/40 backdrop-blur-md">
+                  <span className="text-sunrise-yellow hz-eyebrow px-3 py-1 rounded-full bg-safari-brown/80 border border-current/15 backdrop-blur-md">
                     {item.label}
                   </span>
                 </div>
@@ -235,16 +233,16 @@ export default function TanzaniaPage() {
         </div>
       </section>
 
-      <section className="py-24 px-8 max-w-screen-xl mx-auto">
+      <section className="py-24 md:py-32 px-6 lg:px-12 max-w-screen-2xl mx-auto">
         <h2 className="font-headline text-4xl md:text-5xl text-safari-brown font-bold mb-16 text-center">
           Best Times to Visit Tanzania
         </h2>
         <div className="relative">
-          <div className="absolute left-1/2 top-0 bottom-0 w-px border-l border-dashed border-savannah-gold/40 hidden md:block"></div>
+          <div className="absolute left-1/2 top-0 bottom-0 w-px border-l border-dashed border-current/15 hidden md:block"></div>
           <div className="space-y-20">
             <div className="relative flex flex-col md:flex-row items-center gap-12">
               <div className="md:w-1/2 md:text-right">
-                <span className="text-sunset-orange font-body font-bold uppercase tracking-widest text-xs mb-2 block">
+                <span className="text-sunset-orange hz-eyebrow mb-2 block">
                   June – October
                 </span>
                 <h3 className="font-headline text-3xl text-safari-brown font-bold mb-4">
@@ -257,11 +255,11 @@ export default function TanzaniaPage() {
                   Serengeti toward the Mara River.
                 </p>
               </div>
-              <div className="relative z-10 w-12 h-12 bg-gradient-to-b from-sunrise-yellow to-savannah-gold rounded-full border-4 border-sand-cream flex items-center justify-center shrink-0 shadow-md">
+              <div className="relative z-10 w-12 h-12 bg-sunrise-yellow rounded-full border-4 border-sand-cream flex items-center justify-center shrink-0">
                 <Sun size={20} className="text-midnight-black" />
               </div>
               <div className="md:w-1/2">
-                <div className="aspect-video relative bg-surface-container-low rounded-2xl overflow-hidden shadow-md">
+                <div className="aspect-video relative bg-surface-container-low rounded-md overflow-hidden">
                   <Photo className="w-full h-full" fill sizes="(max-width: 768px) 100vw, 50vw" src={drySeasonImg} />
                 </div>
               </div>
@@ -269,7 +267,7 @@ export default function TanzaniaPage() {
 
             <div className="relative flex flex-col md:flex-row-reverse items-center gap-12">
               <div className="md:w-1/2 text-left">
-                <span className="text-sunset-orange font-body font-bold uppercase tracking-widest text-xs mb-2 block">
+                <span className="text-sunset-orange hz-eyebrow mb-2 block">
                   December – May
                 </span>
                 <h3 className="font-headline text-3xl text-safari-brown font-bold mb-4">
@@ -283,11 +281,11 @@ export default function TanzaniaPage() {
                   and May.
                 </p>
               </div>
-              <div className="relative z-10 w-12 h-12 bg-safari-brown rounded-full border-4 border-sand-cream flex items-center justify-center shrink-0 shadow-md">
+              <div className="relative z-10 w-12 h-12 bg-safari-brown rounded-full border-4 border-sand-cream flex items-center justify-center shrink-0">
                 <CloudRain size={20} className="text-sunrise-yellow" />
               </div>
               <div className="md:w-1/2">
-                <div className="aspect-video relative bg-surface-container-low rounded-2xl overflow-hidden shadow-md">
+                <div className="aspect-video relative bg-surface-container-low rounded-md overflow-hidden">
                   <Photo className="w-full h-full" fill sizes="(max-width: 768px) 100vw, 50vw" src={greenSeasonImg} />
                 </div>
               </div>
@@ -296,21 +294,21 @@ export default function TanzaniaPage() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-br from-midnight-black via-safari-brown to-midnight-black text-sand-cream py-24 overflow-hidden">
+      <section className="bg-midnight-black text-sand-cream py-24 overflow-hidden">
         <div className="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-16 items-center">
           <div className="relative">
-            <div className="relative z-10 w-full aspect-[3/4] rounded-2xl overflow-hidden editorial-shadow rotate-3 scale-95 origin-bottom-right border border-savannah-gold/30">
+            <div className="relative z-10 w-[78%] aspect-[3/4] rounded-sm overflow-hidden hz-unveil">
               <Photo className="w-full h-full" fill sizes="(max-width: 768px) 100vw, 45vw" src={cultureImg1} />
             </div>
-            <div className="absolute -top-10 -right-10 w-2/3 aspect-square rounded-2xl overflow-hidden border-[10px] border-savannah-gold/30 -rotate-6 z-0">
+            <div className="absolute top-16 right-0 w-[44%] aspect-[4/5] rounded-sm overflow-hidden z-20 ring-8 ring-midnight-black hz-unveil">
               <Photo className="w-full h-full" fill sizes="30vw" src={cultureImg2} />
             </div>
           </div>
           <div>
-            <span className="text-sunrise-yellow font-body font-bold uppercase tracking-widest text-xs mb-6 block">
+            <span className="text-sunrise-yellow hz-eyebrow mb-6 block">
               Practical Tanzania Logistics
             </span>
-            <h2 className="font-headline text-4xl md:text-5xl font-bold mb-8 leading-tight italic text-sand-cream">
+            <h2 className="hz-display text-4xl md:text-6xl mb-10 text-sand-cream">
               Visas, Rim Temperatures &amp; Zanzibar Connections
             </h2>
             <div className="space-y-6">
@@ -325,7 +323,7 @@ export default function TanzaniaPage() {
                   international Yellow Fever certificate.
                 </p>
               </div>
-              <div className="h-px bg-savannah-gold/20 w-full"></div>
+              <div className="h-px bg-sand-cream/15 w-full"></div>
               <div>
                 <h3 className="font-headline font-bold text-xl mb-2 text-sunrise-yellow">
                   Ngorongoro Highlands &amp; Onward Zanzibar Flights
@@ -342,13 +340,13 @@ export default function TanzaniaPage() {
         </div>
       </section>
 
-      <section className="py-20 px-8 max-w-screen-xl mx-auto">
+      <section className="py-24 md:py-32 px-6 lg:px-12 max-w-screen-2xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
           <div>
-            <span className="text-sunset-orange font-body font-bold uppercase tracking-widest text-xs mb-2 block">
+            <span className="text-sunset-orange hz-eyebrow mb-2 block">
               Tanzania Safari Packages &amp; Parks
             </span>
-            <h2 className="font-headline font-bold text-3xl md:text-4xl text-safari-brown">
+            <h2 className="hz-display text-3xl md:text-4xl text-midnight-black">
               Published Northern Circuit Safaris
             </h2>
           </div>
@@ -370,30 +368,8 @@ export default function TanzaniaPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
-          {tanzaniaPackages.map((pkg) => (
-            <Link
-              key={pkg.slug}
-              href={`/safari/${pkg.slug}`}
-              className="bg-surface-container-lowest border border-safari-brown/10 rounded-xl p-5 hover:border-safari-brown/30 transition-all flex flex-col justify-between"
-            >
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-sunset-orange mb-1">
-                  {pkg.days} Days
-                </p>
-                <h3 className="font-headline font-bold text-base text-safari-brown mb-2">
-                  {pkg.title}
-                </h3>
-                <p className="text-xs text-safari-brown/75 mb-3">
-                  {pkg.destinations.join(" · ")}
-                </p>
-              </div>
-              <p className="text-sm font-bold text-safari-brown pt-3 border-t border-safari-brown/10">
-                From {usd(pkg.price.low)} low / {usd(pkg.price.high)} high
-              </p>
-            </Link>
-          ))}
-        </div>
+        <SafariIndex rows={rows} seasonLabel={season === "high" ? "high season" : "low season"} />
+        <div className="h-20" />
 
         <FaqSection
           faqs={faqs}
@@ -402,34 +378,7 @@ export default function TanzaniaPage() {
         />
       </section>
 
-      <section className="py-28 px-8 text-center bg-sand-cream relative overflow-hidden">
-        <div className="relative z-10 max-w-2xl mx-auto">
-          <p className="font-script text-3xl text-sunset-orange italic mb-3">
-            Wild by Nature. Guided by Heart.
-          </p>
-          <h2 className="font-headline text-4xl md:text-5xl text-safari-brown font-bold mb-6">
-            Ready for Northern Tanzania?
-          </h2>
-          <p className="text-safari-brown/80 text-lg font-body mb-10">
-            Compare our Arusha-based 3-to-6-day Northern Circuit packages or
-            combine both countries overland from Nairobi.
-          </p>
-          <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center">
-            <Link
-              href="/safaris/tanzania"
-              className="btn-explore bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black px-10 py-4 rounded-full font-body font-bold text-base hover:brightness-105 transition-all shadow-xl inline-flex items-center gap-2"
-            >
-              Explore Tanzania Trips <ArrowRight size={18} />
-            </Link>
-            <Link
-              href="/contact"
-              className="btn-plan bg-transparent border-2 border-savannah-gold text-midnight-black px-10 py-4 rounded-full font-body font-bold text-base hover:bg-savannah-gold/15 transition-colors inline-flex items-center gap-2"
-            >
-              Request a Quote
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ClosingCta title={<>Ready for northern<br />Tanzania?</>} primary={{ href: "/safaris/tanzania", label: "Explore Tanzania trips" }} />
     </div>
   );
 }

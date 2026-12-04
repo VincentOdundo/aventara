@@ -69,16 +69,15 @@ export function SafarisFilterGrid({ baseSafaris, initialSeason, initialQuery = "
               placeholder="Search package or destination"
               aria-label="Search safaris by package or destination"
               type="search"
-              className="bg-sand-cream text-midnight-black placeholder:text-safari-brown/50 rounded-full pl-9 pr-4 py-2 text-sm font-body font-medium border border-safari-brown/20 focus:outline-none focus:ring-2 focus:ring-savannah-gold w-64 max-w-[80vw]"
+              className="bg-transparent text-midnight-black rounded-full px-4 py-2.5 text-sm font-medium border border-[var(--line)] hover:border-midnight-black/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sunset-orange transition-colors placeholder:text-safari-brown/50 pl-9 w-64 max-w-[80vw]"
             />
           </div>
           <div className="flex items-center gap-2">
-            <Filter size={16} className="text-sunset-orange" />
             <select
               value={daysFilter}
               aria-label="Filter by trip length"
               onChange={(e) => setDaysFilter(e.target.value)}
-              className="bg-sand-cream text-midnight-black rounded-full px-4 py-2 text-sm font-body font-medium border border-safari-brown/20 focus:outline-none focus:ring-2 focus:ring-savannah-gold"
+              className="bg-transparent text-midnight-black rounded-full px-4 py-2.5 text-sm font-medium border border-[var(--line)] hover:border-midnight-black/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sunset-orange transition-colors"
             >
               <option value="all">All Durations</option>
               <option value="0-2">0-2 Days</option>
@@ -91,7 +90,7 @@ export function SafarisFilterGrid({ baseSafaris, initialSeason, initialQuery = "
             value={budgetFilter}
             aria-label="Filter by budget per person"
             onChange={(e) => setBudgetFilter(e.target.value)}
-            className="bg-sand-cream text-midnight-black rounded-full px-4 py-2 text-sm font-body font-medium border border-safari-brown/20 focus:outline-none focus:ring-2 focus:ring-savannah-gold"
+            className="bg-transparent text-midnight-black rounded-full px-4 py-2.5 text-sm font-medium border border-[var(--line)] hover:border-midnight-black/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sunset-orange transition-colors"
           >
             <option value="all">All Budgets</option>
             <option value="0-800">Under $800</option>
@@ -107,7 +106,7 @@ export function SafarisFilterGrid({ baseSafaris, initialSeason, initialQuery = "
                 setBudgetFilter("all");
                 setSearchQuery("");
               }}
-              className="text-xs font-body text-crane-red font-bold flex items-center gap-1 hover:text-sunset-orange transition-colors px-3 py-1.5 rounded-full border border-crane-red/30 bg-crane-red/10"
+              className="text-sm font-medium flex items-center gap-1 text-sunset-orange hover:underline underline-offset-4 px-2 py-2"
             >
               <X size={14} /> Clear
             </button>
@@ -116,7 +115,7 @@ export function SafarisFilterGrid({ baseSafaris, initialSeason, initialQuery = "
       </div>
 
       {filteredSafaris.length === 0 ? (
-        <div className="text-center py-20 bg-surface-container-low/70 rounded-2xl">
+        <div className="text-center py-24 border-y border-[var(--line)]">
           <p className="text-safari-brown font-body text-lg">
             No safaris match your filters.
           </p>
@@ -127,85 +126,37 @@ export function SafarisFilterGrid({ baseSafaris, initialSeason, initialQuery = "
               setBudgetFilter("all");
               setSearchQuery("");
             }}
-            className="mt-4 bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black font-body font-bold px-6 py-2.5 rounded-full shadow-md hover:brightness-105 transition-all"
+            className="mt-6 btn-destinations px-6 py-3 text-sm"
           >
             Clear all filters
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredSafaris.map((safari) => (
-            <Link
-              key={safari.id}
-              href={`/safari/${safari.slug}`}
-              className="group"
-              id={`pkg-${safari.slug}`}
-            >
-              <div className="bg-surface-container-lowest border border-safari-brown/10 rounded-2xl overflow-hidden hover:border-safari-brown/25 hover:shadow-lg transition-all duration-500 h-full flex flex-col">
-                <div className="relative h-56 overflow-hidden">
-                  <Photo
-                    src={safari.image}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="w-full h-full transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-midnight-black/35 via-transparent to-transparent"></div>
-                  <div className="absolute top-4 left-4 flex gap-2">
-                    <span className="bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black px-3 py-1 rounded-full text-xs font-body font-bold shadow-md">
-                      {safari.days === 0.5 ? "Half Day" : `${safari.days} Days`}
-                    </span>
-                    <span className="bg-safari-brown/90 text-sand-cream border border-savannah-gold/30 px-3 py-1 rounded-full text-xs font-body font-bold capitalize">
-                      {safari.country === "combined" ? "KE & TZ" : safari.country}
-                    </span>
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-16">
+          {filteredSafaris.map((safari, i) => (
+            <li key={safari.id} className={i % 3 === 1 ? "lg:mt-20" : ""}>
+              <Link href={`/safari/${safari.slug}`} className="hz-dest group block" id={`pkg-${safari.slug}`}>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-safari-brown">
+                  <Photo src={safari.image} fill sizes="(max-width: 768px) 92vw, 33vw" className="hz-dest__img w-full h-full" />
+                  <span className="absolute left-4 top-4 bg-midnight-black/70 backdrop-blur-sm text-sand-cream hz-eyebrow px-3 py-1.5 rounded-sm">
+                    {safari.days === 0.5 ? "Half day" : `${safari.days} days`} · {safari.country === "combined" ? "KE & TZ" : safari.country === "nairobi" ? "Nairobi" : safari.country[0].toUpperCase() + safari.country.slice(1)}
+                  </span>
+                </div>
+                <div className="mt-4 border-t border-[var(--line)] pt-4 grid grid-cols-[1fr_auto] gap-x-6 items-start">
+                  <div className="min-w-0">
+                    <p className="hz-eyebrow text-sunset-orange truncate">{safari.destinations.slice(0, 3).join(" · ")}</p>
+                    <h2 className="hz-display text-2xl md:text-[1.75rem] mt-2 group-hover:text-sunset-orange transition-colors">{safari.title}</h2>
+                    <p className="text-sm text-safari-brown/75 mt-2 line-clamp-2">{safari.subtitle}</p>
+                  </div>
+                  <div className="text-right">
+                    <span className="block hz-eyebrow text-safari-brown/60">From</span>
+                    <span className="hz-num text-xl font-semibold text-sunset-orange">${safari.price[season].toLocaleString()}</span>
                   </div>
                 </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <div className="flex items-center gap-2 mb-2">
-                    <MapPin size={14} className="text-sunset-orange" />
-                    <span className="text-xs uppercase tracking-wider text-sunset-orange font-body font-bold">
-                      {safari.destinations.slice(0, 3).join(" · ")}
-                    </span>
-                  </div>
-                  <h2 className="text-xl font-headline font-bold text-safari-brown group-hover:text-sunset-orange transition-colors mb-1">
-                    {safari.title}
-                  </h2>
-                  <p className="text-sm font-body text-safari-brown/80 mb-4 flex-grow">
-                    {safari.subtitle}
-                  </p>
-                  <div className="flex items-center gap-4 mb-4 text-xs font-body text-safari-brown/75">
-                    <span className="flex items-center gap-1">
-                      <Calendar size={12} className="text-savannah-gold" />{" "}
-                      {safari.days === 0.5 ? "Half Day" : `${safari.days} Days`}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <MapPin size={12} className="text-savannah-gold" />{" "}
-                      {safari.destinations.length} Parks
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center pt-4 border-t border-safari-brown/10">
-                    <div>
-                      <span className="text-2xl font-headline font-bold text-safari-brown">
-                        ${safari.price[season].toLocaleString()}
-                      </span>
-                      <span className="text-xs font-body text-safari-brown/70 ml-1">
-                        /pp
-                      </span>
-                      {safari.singlePrice &&
-                        safari.singlePrice[season] !== safari.price[season] && (
-                          <span className="block text-[11px] font-body text-safari-brown/65">
-                            Single: ${safari.singlePrice[season].toLocaleString()}
-                          </span>
-                        )}
-                    </div>
-                    <span className="bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black px-4 py-2 rounded-full text-xs font-body font-bold uppercase tracking-wider shadow-md group-hover:brightness-105 flex items-center gap-1.5 transition-all">
-                      Explore Trip <ArrowRight size={14} />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </Link>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </>
   );

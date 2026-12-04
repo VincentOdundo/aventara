@@ -46,11 +46,11 @@ export default function SitemapPage() {
   );
 
   return (
-    <Section className="pt-32 pb-20 bg-sand-cream text-midnight-black font-body">
+    <Section className="pt-40 md:pt-48 pb-28 bg-sand-cream text-midnight-black font-body pat pat-topo">
       <JsonLd id="page-jsonld" data={ld} />
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl">
         <Breadcrumbs crumbs={crumbs} className="mb-6" />
-        <h1 className="text-4xl md:text-5xl font-headline font-bold text-safari-brown mb-4">
+        <h1 className="hz-display hz-ph__title text-midnight-black mb-8">
           Sitemap &amp; Page Directory
         </h1>
         <p className="text-safari-brown/85 text-base max-w-2xl mb-12" data-speakable="true">
@@ -60,8 +60,8 @@ export default function SitemapPage() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div className="border-t border-safari-brown/15 pt-6">
-            <h2 className="text-xl font-headline font-bold text-safari-brown mb-4">
+          <div className="border-t border-[var(--line)] pt-6">
+            <h2 className="hz-display text-2xl md:text-3xl mb-5">
               Safari Collections &amp; Country Guides
             </h2>
             <ul className="space-y-2.5 text-sm">
@@ -102,8 +102,8 @@ export default function SitemapPage() {
             </ul>
           </div>
 
-          <div className="border-t border-safari-brown/15 pt-6">
-            <h2 className="text-xl font-headline font-bold text-safari-brown mb-4">
+          <div className="border-t border-[var(--line)] pt-6">
+            <h2 className="hz-display text-2xl md:text-3xl mb-5">
               Company &amp; Machine-Readable Maps
             </h2>
             <ul className="space-y-2.5 text-sm">
@@ -151,8 +151,8 @@ export default function SitemapPage() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-safari-brown/15 pt-6">
-          <h2 className="text-xl font-headline font-bold text-safari-brown mb-4">
+        <div className="mt-10 border-t border-[var(--line)] pt-6">
+          <h2 className="hz-display text-2xl md:text-3xl mb-5">
             Safari Packages ({safariPackages.length})
           </h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-sm">
@@ -170,8 +170,8 @@ export default function SitemapPage() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div className="border-t border-safari-brown/15 pt-6">
-            <h2 className="text-xl font-headline font-bold text-safari-brown mb-4">
+          <div className="border-t border-[var(--line)] pt-6">
+            <h2 className="hz-display text-2xl md:text-3xl mb-5">
               Kenya Parks &amp; Reserves ({kenyaParks.length})
             </h2>
             <ul className="space-y-2 text-sm">
@@ -185,8 +185,8 @@ export default function SitemapPage() {
             </ul>
           </div>
 
-          <div className="border-t border-safari-brown/15 pt-6">
-            <h2 className="text-xl font-headline font-bold text-safari-brown mb-4">
+          <div className="border-t border-[var(--line)] pt-6">
+            <h2 className="hz-display text-2xl md:text-3xl mb-5">
               Tanzania Parks &amp; Reserves ({tanzaniaParks.length})
             </h2>
             <ul className="space-y-2 text-sm">

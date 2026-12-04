@@ -15,6 +15,8 @@ import { HUB_CONTENT } from "../../data/hubContent";
 import { PHOTOS as P } from "../../data/photos";
 import { JsonLd } from "../seo/JsonLd";
 import { SafarisFilterGrid } from "./SafarisFilterGrid";
+import { PageHero } from "../ui/PageHero";
+import { ClosingCta } from "../ui/ClosingCta";
 
 const HERO_BY_COUNTRY = {
   kenya: P.elephantKiliLeft,
@@ -99,47 +101,57 @@ export function SafarisHubView({ country = null }) {
     <>
       <JsonLd id="page-jsonld" data={ld} />
 
-      {/* Ledger hero: prices written plainly in the margin. */}
-      <section className="bg-sand-cream pt-32 md:pt-40 pb-14 md:pb-20" aria-labelledby="hub-title">
-        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
+      <PageHero
+        id="hub-title"
+        photo={heroPhoto}
+        top={<Breadcrumbs crumbs={crumbs} tone="light" />}
+        eyebrow={`${country ? (country === "combined" ? "Cross-border" : country.charAt(0).toUpperCase() + country.slice(1)) : "East Africa"} · ${baseSafaris.length} package${baseSafaris.length === 1 ? "" : "s"}`}
+        title={pageTitle}
+        ledger={[
+          { label: "From", value: "$" + fromPrice(baseSafaris).toLocaleString(), note: "/person" },
+          { label: "Season", value: season === "high" ? "High" : "Low" },
+        ]}
+        lead={pageDesc}
+        actions={<a href="#packages" className="btn-explore px-6 py-3 text-sm">See the packages</a>}
+      />
+
+      {/* Guide + price ledger */}
+      <section className="bg-sand-cream text-midnight-black py-20 md:py-28">
+        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-6">
-            <Breadcrumbs crumbs={crumbs} className="mb-8" />
-            <span className="text-xs uppercase tracking-[0.35em] text-sunset-orange font-body font-bold mb-4 block">
-              {country
-                ? country === "combined"
-                  ? "Cross-Border"
-                  : country.charAt(0).toUpperCase() + country.slice(1)
-                : "East Africa"}{" "}
-              · {baseSafaris.length} package{baseSafaris.length === 1 ? "" : "s"}
-            </span>
-            <h1 id="hub-title" className="text-4xl md:text-6xl font-headline font-bold text-safari-brown tracking-[-0.02em] leading-[1.02]">
-              {pageTitle}
-            </h1>
-            <p className="text-safari-brown/80 font-body mt-5 max-w-xl leading-relaxed">{pageDesc}</p>
+            <h2 className="hz-display text-4xl md:text-5xl mb-8">{hubGuide.heading}</h2>
+            <div className="space-y-4 text-safari-brown/85 leading-relaxed">
+              {hubGuide.paragraphs.map((p, idx) => (
+                <p key={idx} data-speakable={idx === 0 ? "true" : undefined}>{p}</p>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {hubGuide.quickLinks.map((ql) => (
+                <Link key={ql.to} href={ql.to} className="font-semibold text-sunset-orange hover:underline underline-offset-4">
+                  {ql.label} &rarr;
+                </Link>
+              ))}
+            </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <p className="font-label text-[11px] font-bold uppercase tracking-[0.25em] text-safari-brown/80 mb-3">
+          <div className="lg:col-span-5 lg:col-start-8">
+            <p className="hz-eyebrow text-safari-brown/65 mb-4">
               Price ledger · per person · {season === "high" ? "high" : "low"} season
             </p>
-            <ul className="border-t border-safari-brown/20">
+            <ul className="border-t border-[var(--line)]">
               {ledger.map((row) => {
                 const current = (row.key === "all" && !country) || row.key === country;
                 return (
-                  <li key={row.key} className="border-b border-safari-brown/20">
+                  <li key={row.key} className="border-b border-[var(--line)]">
                     <Link
                       href={row.to}
                       aria-current={current ? "page" : undefined}
-                      className={`group grid grid-cols-[1fr_auto_auto] items-baseline gap-4 py-4 transition-colors hover:text-sunset-orange ${
-                        current ? "text-sunset-orange" : "text-midnight-black"
-                      }`}
+                      className={`group grid grid-cols-[1fr_auto_auto] items-baseline gap-4 py-4 transition-colors hover:text-sunset-orange ${current ? "text-sunset-orange" : "text-midnight-black"}`}
                     >
-                      <span className="font-headline font-bold text-xl md:text-2xl">{row.label}</span>
-                      <span className="text-xs text-safari-brown/80 tabular-nums">
-                        {row.count} trip{row.count === 1 ? "" : "s"}
-                      </span>
-                      <span className="font-headline font-bold text-xl md:text-2xl tabular-nums text-right min-w-[6.5rem]">
-                        <span className="text-xs font-body font-semibold text-safari-brown/80 mr-1">from</span>${row.from.toLocaleString()}
+                      <span className="hz-display text-2xl">{row.label}</span>
+                      <span className="text-xs text-safari-brown/70 hz-num">{row.count} trip{row.count === 1 ? "" : "s"}</span>
+                      <span className="hz-num text-xl font-semibold text-right min-w-[6.5rem]">
+                        <span className="text-xs font-medium text-safari-brown/70 mr-1">from</span>${row.from.toLocaleString()}
                       </span>
                     </Link>
                   </li>
@@ -150,46 +162,18 @@ export function SafarisHubView({ country = null }) {
         </div>
       </section>
 
-
-      {/* Unique Collection Editorial Guide */}
-      <section className="bg-sand-cream border-b border-savannah-gold/20">
-        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 py-10">
-          <div className="max-w-4xl">
-            <h2 className="text-2xl md:text-3xl font-headline font-bold text-safari-brown mb-4">
-              {hubGuide.heading}
-            </h2>
-            <div className="space-y-3 text-sm md:text-[15px] font-body text-safari-brown/85 leading-relaxed">
-              {hubGuide.paragraphs.map((p, idx) => (
-                <p key={idx} data-speakable={idx === 0 ? "true" : undefined}>
-                  {p}
-                </p>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-body">
-              {hubGuide.quickLinks.map((ql) => (
-                <Link
-                  key={ql.to}
-                  href={ql.to}
-                  className="font-bold text-sunset-orange hover:underline underline-offset-2"
-                >
-                  {ql.label} &rarr;
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Filters + Grid */}
-      <Section className="py-16 md:py-20 bg-sand-cream">
+      <Section id="packages" className="py-20 md:py-28 bg-surface-container-low scroll-mt-20">
         <SafarisFilterGrid baseSafaris={baseSafaris} initialSeason={season} />
 
         <FaqSection
           faqs={faqs}
           title={`${pageTitle}: questions and answers`}
-          className="mt-20 max-w-4xl"
+          className="mt-24 max-w-4xl"
         />
       </Section>
+
+      <ClosingCta />
     </>
   );
 }

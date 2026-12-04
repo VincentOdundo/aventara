@@ -1,172 +1,116 @@
 "use client";
 import { useState } from "react";
-import { Calendar, MapPin, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { SEASONS } from "../../data/safaris";
 import { SeasonBadge, PriceDisplay } from "../ui/SeasonPrice";
 import { WhatsAppBookButton } from "../ui/WhatsAppCTA";
 
+/**
+ * The booking "ticket": the one dusk-dark object in the cream reading column.
+ * Season + traveller count drive the quote; the WhatsApp message carries both.
+ */
 export function SafariBookingCard({ safari, initialSeason }) {
   const [selectedSeason, setSelectedSeason] = useState(initialSeason);
   const seasonLabel = SEASONS[selectedSeason].label;
   const [guests, setGuests] = useState(2);
 
   const isSingle = guests === 1 && Boolean(safari.singlePrice);
-  const price = isSingle
-    ? safari.singlePrice[selectedSeason]
-    : safari.price[selectedSeason];
+  const price = isSingle ? safari.singlePrice[selectedSeason] : safari.price[selectedSeason];
   const totalPrice = price * guests;
+  const label = "hz-eyebrow text-sand-cream/55 block mb-3";
 
   return (
     <div
       id="booking"
-      className="sticky under-header-tabs bg-surface-container-lowest border border-safari-brown/12 rounded-2xl shadow-md p-7 md:p-8 scroll-mt-[120px] lg:scroll-mt-[136px]"
+      className="sticky under-header-tabs bg-midnight-black text-sand-cream rounded-md overflow-hidden scroll-mt-[120px] lg:scroll-mt-[136px] hz-grain"
     >
-      <SeasonBadge className="mb-4" />
-      <PriceDisplay
-        safari={safari}
-        season={selectedSeason}
-        guests={guests}
-        className="mb-5"
-      />
+      <div className="relative z-[2] p-7 md:p-8">
+        <div className="flex items-center justify-between gap-3 mb-5">
+          <span className="hz-eyebrow text-sand-cream/55">Your quote</span>
+          <SeasonBadge />
+        </div>
+        <PriceDisplay safari={safari} season={selectedSeason} guests={guests} tone="dark" className="mb-7" />
 
-      {/* Season Toggle */}
-      <div className="mb-5">
-        <label className="text-xs uppercase tracking-wider text-safari-brown/80 font-body font-bold block mb-2">
-          Travel Season
-        </label>
-        <div className="grid grid-cols-2 gap-2">
-          {["low", "high"].map((sKey) => (
+        <fieldset className="mb-6">
+          <legend className={label}>Travel season</legend>
+          <div className="grid grid-cols-2 border border-sand-cream/15 rounded-md overflow-hidden">
+            {["low", "high"].map((sKey) => (
+              <button
+                key={sKey}
+                type="button"
+                aria-pressed={selectedSeason === sKey}
+                onClick={() => setSelectedSeason(sKey)}
+                className={`px-3.5 py-3 text-left text-xs transition-colors duration-300 ${
+                  selectedSeason === sKey ? "bg-sunrise-yellow text-midnight-black" : "text-sand-cream/80 hover:bg-sand-cream/5"
+                }`}
+              >
+                <span className="block font-semibold text-sm">{SEASONS[sKey].label}</span>
+                <span className="block text-[11px] opacity-75 mt-0.5">{SEASONS[sKey].dates}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <div className="mb-6">
+          <span className={label} id="guests-label">Travellers</span>
+          <div className="flex items-center justify-between border-y border-sand-cream/15 py-3" role="group" aria-labelledby="guests-label">
             <button
-              key={sKey}
               type="button"
-              onClick={() => setSelectedSeason(sKey)}
-              className={`px-3 py-2 rounded-xl text-left border text-xs font-body transition-all ${
-                selectedSeason === sKey
-                  ? "bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black border-savannah-gold font-bold shadow-sm"
-                  : "bg-sand-cream text-safari-brown border-savannah-gold/30 hover:border-savannah-gold"
-              }`}
+              aria-label="One fewer traveller"
+              onClick={() => setGuests(Math.max(1, guests - 1))}
+              className="w-10 h-10 rounded-full border border-sand-cream/25 flex items-center justify-center text-lg hover:bg-sand-cream hover:text-midnight-black transition-colors"
             >
-              <span className="block font-bold">{SEASONS[sKey].label}</span>
-              <span className="block text-[11px] opacity-80">
-                {SEASONS[sKey].dates}
-              </span>
+              −
             </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Room Rate Breakdown when singlePrice exists */}
-      {safari.singlePrice && (
-        <div className="mb-5 rounded-xl bg-surface-container-low/80 p-3.5 text-xs font-body space-y-1.5">
-          <div className="flex justify-between items-center">
-            <span className="text-safari-brown/80">2+ People (Sharing)</span>
-            <span className="font-bold text-safari-brown">
-              ${safari.price[selectedSeason].toLocaleString()}/pp
-            </span>
+            <span className="hz-display hz-num text-4xl" aria-live="polite">{guests}</span>
+            <button
+              type="button"
+              aria-label="One more traveller"
+              onClick={() => setGuests(Math.min(20, guests + 1))}
+              className="w-10 h-10 rounded-full border border-sand-cream/25 flex items-center justify-center text-lg hover:bg-sand-cream hover:text-midnight-black transition-colors"
+            >
+              +
+            </button>
           </div>
-          <div className="flex justify-between items-center">
-            <span className="text-safari-brown/80">Single (1 Private Room)</span>
-            <span className="font-bold text-safari-brown">
-              ${safari.singlePrice[selectedSeason].toLocaleString()}/pp
-            </span>
-          </div>
-        </div>
-      )}
-
-      {/* Guest Selector */}
-      <div className="mb-6">
-        <label className="text-xs uppercase tracking-wider text-safari-brown/80 font-body font-bold block mb-2">
-          Number of Travelers
-        </label>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setGuests(Math.max(1, guests - 1))}
-            className="w-10 h-10 rounded-full bg-gradient-to-r from-midnight-black via-safari-brown to-safari-brown text-sand-cream flex items-center justify-center font-bold text-lg hover:brightness-110 transition-all shadow-sm"
-          >
-            −
-          </button>
-          <span className="text-2xl font-headline font-bold text-safari-brown w-12 text-center">
-            {guests}
-          </span>
-          <button
-            type="button"
-            onClick={() => setGuests(Math.min(20, guests + 1))}
-            className="w-10 h-10 rounded-full bg-gradient-to-r from-midnight-black via-safari-brown to-safari-brown text-sand-cream flex items-center justify-center font-bold text-lg hover:brightness-110 transition-all shadow-sm"
-          >
-            +
-          </button>
-        </div>
-        {safari.singlePrice && (
-          <p className="text-[11px] font-body text-safari-brown/70 mt-1.5">
-            {isSingle
-              ? "Single room rate applied for 1 traveler"
-              : "Sharing room rate applied for 2+ travelers"}
-          </p>
-        )}
-      </div>
-
-      {/* Total */}
-      <div className="border-y border-safari-brown/12 py-4 mb-6">
-        <div className="flex justify-between items-center mb-2 font-body">
-          <span className="text-sm text-safari-brown/80">
-            ${price.toLocaleString()} × {guests} person{guests > 1 ? "s" : ""}
-          </span>
-          <span className="font-bold text-safari-brown">
-            ${totalPrice.toLocaleString()}
-          </span>
-        </div>
-        <div className="flex justify-between items-center pt-2 border-t border-safari-brown/10">
-          <span className="font-body font-bold text-lg text-safari-brown">
-            Total
-          </span>
-          <span className="text-2xl font-headline font-bold text-sunset-orange">
-            ${totalPrice.toLocaleString()}
-          </span>
-        </div>
-      </div>
-
-      <WhatsAppBookButton
-        safari={safari}
-        season={seasonLabel}
-        price={price}
-        guests={guests}
-        className="w-full"
-      />
-
-      <a
-        href={`mailto:cimabravaadventures@gmail.com?subject=${encodeURIComponent(`Safari Inquiry: ${safari.title} (${seasonLabel})`)}`}
-        className="mt-3 w-full py-3 px-6 border-2 border-savannah-gold text-safari-brown hover:bg-savannah-gold/15 font-body font-bold text-sm rounded-full flex items-center justify-center gap-2 transition-all"
-      >
-        <Mail size={16} className="text-sunset-orange" />
-        Inquire via Email
-      </a>
-
-      <p className="text-xs font-body text-safari-brown/70 text-center mt-4">
-        Children under 4 travel free · Free cancellation up to 30 days before
-        departure
-      </p>
-
-      {/* Quick Info */}
-      <div className="mt-8 pt-6 border-t border-safari-brown/12 space-y-4 font-body">
-        <div className="flex items-center gap-3 text-sm">
-          <Calendar size={16} className="text-sunset-orange" />
-          <div>
-            <p className="font-bold text-safari-brown">Duration</p>
-            <p className="text-safari-brown/80">
-              {safari.days === 0.5
-                ? "Half Day Tour"
-                : `${safari.days} Days / ${safari.days - 1} Nights`}
+          {safari.singlePrice && (
+            <p className="text-[11px] text-sand-cream/55 mt-2">
+              {isSingle ? "Single-room rate for 1 traveller" : "Sharing rate for 2+ travellers"}
             </p>
-          </div>
+          )}
         </div>
-        <div className="flex items-center gap-3 text-sm">
-          <MapPin size={16} className="text-sunset-orange" />
+
+        <dl className="mb-7 text-sm">
+          <div className="flex justify-between py-1.5 text-sand-cream/70">
+            <dt>${price.toLocaleString()} × {guests} {guests > 1 ? "people" : "person"}</dt>
+            <dd className="hz-num">${totalPrice.toLocaleString()}</dd>
+          </div>
+          <div className="flex justify-between items-baseline pt-3 mt-1.5 border-t border-sand-cream/15">
+            <dt className="font-semibold">Total</dt>
+            <dd className="hz-display hz-num text-3xl text-sunrise-yellow">${totalPrice.toLocaleString()}</dd>
+          </div>
+        </dl>
+
+        <WhatsAppBookButton safari={safari} season={seasonLabel} price={price} guests={guests} size="md" className="w-full" />
+        <a
+          href={`mailto:cimabravaadventures@gmail.com?subject=${encodeURIComponent(`Safari Inquiry: ${safari.title} (${seasonLabel})`)}`}
+          className="btn-plan mt-3 w-full py-3 px-6 text-sm text-sand-cream"
+        >
+          <Mail size={16} />
+          Enquire by email
+        </a>
+
+        <p className="text-xs text-sand-cream/55 text-center mt-5 leading-relaxed">
+          Children under 4 travel free · Free cancellation up to 30 days before departure
+        </p>
+
+        <div className="mt-7 pt-5 border-t border-sand-cream/15 grid grid-cols-2 gap-4 text-sm">
           <div>
-            <p className="font-bold text-safari-brown">Destinations</p>
-            <p className="text-safari-brown/80">
-              {[...new Set(safari.destinations)].join(", ")}
-            </p>
+            <p className="hz-eyebrow text-sand-cream/50 mb-1">Duration</p>
+            <p>{safari.days === 0.5 ? "Half day" : `${safari.days} days / ${safari.days - 1} nights`}</p>
+          </div>
+          <div>
+            <p className="hz-eyebrow text-sand-cream/50 mb-1">Parks</p>
+            <p>{[...new Set(safari.destinations)].join(", ")}</p>
           </div>
         </div>
       </div>

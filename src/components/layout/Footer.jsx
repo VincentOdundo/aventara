@@ -22,47 +22,21 @@ const PARTNER_LOGOS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-b from-safari-brown to-midnight-black text-sand-cream border-t border-savannah-gold/25">
-      {/* Signature Safari Banner Strip */}
-      <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 pt-16">
-        <div className="relative rounded-3xl overflow-hidden border border-savannah-gold/30 bg-gradient-to-r from-midnight-black to-safari-brown p-8 md:p-12 editorial-shadow flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="space-y-3 text-center md:text-left">
-            <p className="text-xs font-label uppercase tracking-[0.25em] text-sunrise-yellow">
-              Cima Brava Adventures
-            </p>
-            <div className="inline-block">
-              <p className="text-3xl md:text-4xl lg:text-5xl text-sand-cream font-script italic tracking-wide">
-                Wild by Nature. Guided by Heart.
-              </p>
-              <svg
-                viewBox="0 0 320 18"
-                className="w-56 md:w-72 h-4 mt-1 mx-auto md:mx-0 text-sunrise-yellow"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 13C78 4 195 3 316 9"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
+    <footer className="relative bg-midnight-black text-sand-cream overflow-hidden">
+      {/* CTA row (hidden on the home page, which ends on its own sunrise CTA) */}
+      <div className="ft-cta max-w-screen-2xl mx-auto px-6 lg:px-12 pt-20 md:pt-28">
+        <div className="grid grid-cols-12 gap-x-6 gap-y-8 items-end pb-16 border-b border-sand-cream/10">
+          <div className="col-span-12 lg:col-span-7">
+            <p className="font-script text-2xl md:text-3xl text-sunrise-yellow">Wild by Nature. Guided by Heart.</p>
+            <p className="hz-display text-[clamp(2.4rem,5vw,5rem)] mt-3">Plan your safari</p>
           </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/safaris"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full btn-explore bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black font-bold text-sm hover:brightness-105 transition-all"
-            >
-              Explore Trips
+          <div className="col-span-12 lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
+            <Link href="/safaris" className="btn-explore px-7 py-3.5 text-sm">
+              Explore trips
               <ArrowRight size={16} />
             </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-savannah-gold text-sand-cream font-bold text-sm hover:bg-savannah-gold/15 transition-all"
-            >
-              Plan Your Adventure
+            <Link href="/contact" className="btn-plan px-7 py-3.5 text-sm text-sand-cream">
+              Plan a custom trip
             </Link>
           </div>
         </div>
@@ -90,7 +64,7 @@ export default function Footer() {
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-full bg-sand-cream/10 border border-savannah-gold/30 text-sunrise-yellow flex items-center justify-center hover:bg-gradient-to-b hover:from-sunrise-yellow hover:to-savannah-gold hover:text-midnight-black transition-all duration-300"
+                className="w-11 h-11 rounded-full border border-sand-cream/20 text-sand-cream/85 flex items-center justify-center hover:bg-sunrise-yellow hover:border-sunrise-yellow hover:text-midnight-black transition-colors duration-300"
                 aria-label="Instagram"
               >
                 <Instagram size={18} />
@@ -99,7 +73,7 @@ export default function Footer() {
                 href={SOCIAL_LINKS.tiktok}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-full bg-sand-cream/10 border border-savannah-gold/30 text-sunrise-yellow flex items-center justify-center hover:bg-gradient-to-b hover:from-sunrise-yellow hover:to-savannah-gold hover:text-midnight-black transition-all duration-300"
+                className="w-11 h-11 rounded-full border border-sand-cream/20 text-sand-cream/85 flex items-center justify-center hover:bg-sunrise-yellow hover:border-sunrise-yellow hover:text-midnight-black transition-colors duration-300"
                 aria-label="TikTok"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -110,7 +84,7 @@ export default function Footer() {
                 href={SOCIAL_LINKS.tripadvisor}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-full bg-sand-cream/10 border border-savannah-gold/30 text-sunrise-yellow flex items-center justify-center hover:bg-gradient-to-b hover:from-sunrise-yellow hover:to-savannah-gold hover:text-midnight-black transition-all duration-300"
+                className="w-11 h-11 rounded-full border border-sand-cream/20 text-sand-cream/85 flex items-center justify-center hover:bg-sunrise-yellow hover:border-sunrise-yellow hover:text-midnight-black transition-colors duration-300"
                 aria-label="Find us on TripAdvisor"
                 title="Find us on TripAdvisor"
               >
@@ -120,14 +94,14 @@ export default function Footer() {
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-full bg-sand-cream/10 border border-savannah-gold/30 text-sunrise-yellow flex items-center justify-center hover:bg-gradient-to-b hover:from-sunrise-yellow hover:to-savannah-gold hover:text-midnight-black transition-all duration-300"
+                className="w-11 h-11 rounded-full border border-sand-cream/20 text-sand-cream/85 flex items-center justify-center hover:bg-sunrise-yellow hover:border-sunrise-yellow hover:text-midnight-black transition-colors duration-300"
                 aria-label="WhatsApp"
               >
                 <WhatsAppIcon size={18} />
               </a>
               <a
                 href="mailto:cimabravaadventures@gmail.com"
-                className="w-11 h-11 rounded-full bg-sand-cream/10 border border-savannah-gold/30 text-sunrise-yellow flex items-center justify-center hover:bg-gradient-to-b hover:from-sunrise-yellow hover:to-savannah-gold hover:text-midnight-black transition-all duration-300"
+                className="w-11 h-11 rounded-full border border-sand-cream/20 text-sand-cream/85 flex items-center justify-center hover:bg-sunrise-yellow hover:border-sunrise-yellow hover:text-midnight-black transition-colors duration-300"
                 aria-label="Email Cima Brava Adventures"
               >
                 <Mail size={18} />
@@ -137,7 +111,7 @@ export default function Footer() {
 
           {/* Safari Links */}
           <div className="lg:col-span-2">
-            <p className="font-headline font-bold text-sm uppercase tracking-widest mb-6 text-sunrise-yellow">
+            <p className="hz-eyebrow mb-6 text-sand-cream/50">
               Safaris
             </p>
             <ul className="space-y-3">
@@ -156,7 +130,7 @@ export default function Footer() {
                     {link.label}
                     <ArrowUpRight
                       size={12}
-                      className="opacity-0 group-hover:opacity-100 text-savannah-gold transition-opacity"
+                      className="opacity-0 group-hover:opacity-100 text-sunrise-yellow/80 transition-opacity"
                     />
                   </Link>
                 </li>
@@ -166,7 +140,7 @@ export default function Footer() {
 
           {/* Destinations */}
           <div className="lg:col-span-2">
-            <p className="font-headline font-bold text-sm uppercase tracking-widest mb-6 text-sunrise-yellow">
+            <p className="hz-eyebrow mb-6 text-sand-cream/50">
               Destinations
             </p>
             <ul className="space-y-3">
@@ -193,7 +167,7 @@ export default function Footer() {
 
           {/* Company */}
           <div className="lg:col-span-2">
-            <p className="font-headline font-bold text-sm uppercase tracking-widest mb-6 text-sunrise-yellow">
+            <p className="hz-eyebrow mb-6 text-sand-cream/50">
               Company
             </p>
             <ul className="space-y-3">
@@ -227,12 +201,12 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div className="lg:col-span-2">
-            <p className="font-headline font-bold text-sm uppercase tracking-widest mb-6 text-sunrise-yellow">
+            <p className="hz-eyebrow mb-6 text-sand-cream/50">
               Get in Touch
             </p>
             <ul className="space-y-4 text-sm text-sand-cream/80">
               <li className="flex items-start gap-3">
-                <Phone size={16} className="mt-0.5 flex-shrink-0 text-savannah-gold" />
+                <Phone size={16} className="mt-0.5 flex-shrink-0 text-sunrise-yellow/80" />
                 <a
                   href="tel:+254112346049"
                   className="hover:text-sunrise-yellow transition-colors"
@@ -241,7 +215,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Mail size={16} className="mt-0.5 flex-shrink-0 text-savannah-gold" />
+                <Mail size={16} className="mt-0.5 flex-shrink-0 text-sunrise-yellow/80" />
                 <a
                   href="mailto:cimabravaadventures@gmail.com"
                   className="hover:text-sunrise-yellow transition-colors break-all"
@@ -250,7 +224,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin size={16} className="mt-0.5 flex-shrink-0 text-savannah-gold" />
+                <MapPin size={16} className="mt-0.5 flex-shrink-0 text-sunrise-yellow/80" />
                 <span>City Market, Nairobi, Kenya</span>
               </li>
             </ul>
@@ -260,8 +234,8 @@ export default function Footer() {
 
       {/* Destination marks */}
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 pb-12 print:hidden">
-        <div className="border-t border-savannah-gold/15 pt-10 flex flex-col items-center gap-6">
-          <p className="text-xs font-label uppercase tracking-[0.3em] text-sunrise-yellow/90">
+        <div className="border-t border-sand-cream/10 pt-10 flex flex-col items-center gap-6">
+          <p className="hz-eyebrow text-sand-cream/50">
             Destinations we proudly showcase
           </p>
           <ul className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
@@ -272,7 +246,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener"
                   aria-label={p.name}
-                  className="flex h-20 md:h-24 items-center justify-center rounded-2xl bg-white px-6 border border-savannah-gold/40 shadow-md hover:-translate-y-0.5 hover:border-savannah-gold transition-all duration-300"
+                  className="flex h-20 md:h-24 items-center justify-center rounded-md bg-sand-cream px-6 hover:-translate-y-0.5 transition-transform duration-300"
                 >
                   <Image
                     src={p.src}
@@ -286,8 +260,13 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Wordmark on the horizon */}
+      <p aria-hidden="true" className="hz-display select-none text-center whitespace-nowrap text-[15.5vw] leading-[0.78] text-sand-cream/[0.06] -mb-[2.2vw] print:hidden">
+        Cima Brava
+      </p>
+
       {/* Bottom Bar */}
-      <div className="border-t border-savannah-gold/15 bg-midnight-black">
+      <div className="relative border-t border-sand-cream/10 bg-midnight-black">
         <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-sand-cream/60">
             &copy; {new Date().getFullYear()} Cima Brava Adventures. All rights

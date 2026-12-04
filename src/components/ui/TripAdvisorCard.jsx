@@ -22,7 +22,7 @@ export function TripAdvisorCard({ variant = "banner", className = "" }) {
     <div
       className={`${
         isBanner
-          ? "rounded-xl bg-surface-container-low/85 border-y border-safari-brown/12 py-8 px-6 md:px-10"
+          ? "rounded-md bg-surface-container-low/85 border-y border-safari-brown/12 py-8 px-6 md:px-10"
           : "border-t border-safari-brown/15 pt-8"
       } ${className}`}
     >
@@ -56,7 +56,7 @@ export function TripAdvisorCard({ variant = "banner", className = "" }) {
             href={TRIPADVISOR_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-sunrise-yellow to-savannah-gold text-midnight-black px-6 py-3 font-body font-bold text-sm shadow-sm hover:brightness-105 transition-all"
+            className="inline-flex items-center gap-2 rounded-full bg-sunrise-yellow text-midnight-black px-6 py-3 font-body font-bold text-sm  transition-all"
           >
             <TripAdvisorIcon size={18} />
             <span>Find us on TripAdvisor</span>

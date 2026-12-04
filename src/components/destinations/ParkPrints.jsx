@@ -28,7 +28,7 @@ export function ParkPrints({ images, name }) {
             className={`${l.cls} ${l.offset} park-print`}
             style={{ "--rot": l.rot, "--depth": l.depth }}
           >
-            <figure className={`relative ${l.aspect} rounded-xl overflow-hidden bg-safari-brown ring-[6px] md:ring-8 ring-surface-container-lowest`}>
+            <figure className={`relative ${l.aspect} rounded-md overflow-hidden bg-safari-brown ring-[6px] md:ring-8 ring-surface-container-lowest`}>
               <Photo src={src} fill sizes="(max-width: 768px) 50vw, 40vw" className="w-full h-full" />
             </figure>
           </li>
